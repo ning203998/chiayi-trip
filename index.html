@@ -209,19 +209,19 @@ body{overflow-x:hidden}
 <div class="card"><h3>⏰ 出發倒數 <span class="float" style="display:inline-block">🚗</span></h3>
 <div class="count" id="countdown"><div><b id="cdD">–</b><small>天</small></div><div><b id="cdH">–</b><small>小時</small></div><div><b id="cdM">–</b><small>分鐘</small></div><div><b id="cdS">–</b><small>秒</small></div></div>
 <p id="cdMsg" style="text-align:center;color:var(--mut);margin:10px 0 0"></p></div>
-<div class="card"><h3>🧭 這頁怎麼用？功能分配</h3><div class="fnmap">
+<nav class="tabs" aria-label="行程分頁">
+<button data-tab="stay" class="on">🚗<br>交通</button><button data-tab="days">🗓<br>行程</button><button data-tab="prep">🎒<br>準備</button><button data-tab="list">✅<br>清單</button><button data-tab="money">🧾<br>記帳</button><button data-tab="fun">🎲<br>好玩</button></nav>
+
+<section class="panel on" id="panel-stay"><h2>🚗 住宿交通</h2>
+<p class="lead"><b>這頁功能：</b>只看「幾點出發、住哪裡、哪裡集合」。帶什麼去看🎒行前準備。去程慢慢開、回程不趕路。黃色標籤＝還沒跟大家確認，先不要當定案。</p>
+<details class="card fnwrap"><summary style="cursor:pointer;font-weight:800;font-size:18px;min-height:52px;display:flex;align-items:center">🧭 這頁怎麼用？功能分配（點開看）</summary><div class="fnmap" style="margin-top:12px">
 <button data-goto="stay"><b>🚗 住宿交通</b><span>幾點出發、住哪、停車、集合方案</span></button>
 <button data-goto="days"><b>🗓 每日行程</b><span>Day 1／Day 2 幾點去哪</span></button>
 <button data-goto="prep"><b>🎒 行前準備</b><span>帶什麼、帶多少、誰帶（照著打包）</span></button>
 <button data-goto="list"><b>✅ 清單打勾</b><span>出發前最後確認，打勾保存</span></button>
 <button data-goto="money"><b>🧾 記帳分帳</b><span>誰先付、誰欠誰、自動結算</span></button>
 <button data-goto="fun"><b>🎲 好玩</b><span>吃什麼抽籤、蓋章、小任務、照片</span></button>
-</div><p style="color:var(--mut);font-size:13.5px;margin:10px 0 0">上面「新增旅行」是換下一趟用；倒數是看還剩多久出發。其他功能都在下面六個分頁，不用找。</p></div>
-<nav class="tabs" aria-label="行程分頁">
-<button data-tab="stay" class="on">🚗<br>交通</button><button data-tab="days">🗓<br>行程</button><button data-tab="prep">🎒<br>準備</button><button data-tab="list">✅<br>清單</button><button data-tab="money">🧾<br>記帳</button><button data-tab="fun">🎲<br>好玩</button></nav>
-
-<section class="panel on" id="panel-stay"><h2>🚗 住宿交通</h2>
-<p class="lead"><b>這頁功能：</b>只看「幾點出發、住哪裡、哪裡集合」。帶什麼去看🎒行前準備。去程慢慢開、回程不趕路。黃色標籤＝還沒跟大家確認，先不要當定案。</p>
+</div><p style="color:var(--mut);font-size:13.5px;margin:10px 0 0">上面「新增旅行」是換下一趟用；倒數是看還剩多久出發。其他功能都在下面六個分頁，不用找。</p></details>
 <div class="card"><h3>⚙️ 設定（試算表即時讀取）</h3><div class="sheetcards" id="sheetSettings"><p class="sheetstatus">讀取中…讀不到就用下方預設內容。</p></div><p class="sheetstatus">試算表「設定」分頁格式：第1欄「項目」、第2欄「內容」，一列一項（例：集合時間｜方案A 09:00）。改完重新整理這頁就更新。</p></div><div class="editbar"><b>✏️ 出發時間／集合／住宿（會變動的在試算表改）</b><p>改「設定」分頁的內容欄，不用重上架網頁。</p><a href="https://docs.google.com/spreadsheets/d/1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4/edit" target="_blank" rel="noopener">在試算表修改「設定」分頁 →</a></div><div class="card"><div class="big"><div><span class="place">屏東</span><small>集合出發</small><span class="time">12:30</span></div><div class="arrow">🚗<br>→</div><div><span class="place">故宮南院</span><small>嘉義太保</small><span class="time">14:30</span></div></div><hr class="sep">
 <div class="kv"><span>出發時間</span><b>1/1 12:30（建議）<span class="badge b-wait">待確認</span></b></div>
 <div class="kv"><span>車程預留</span><b>約 2–2.5 小時</b></div>
