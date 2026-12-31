@@ -170,6 +170,12 @@ h2{font-size:28px}.lead{font-size:16.5px}
 .wiznav button:disabled{opacity:.4}
 .confirmsum{background:#fbfdfe;border:2px solid var(--line);border-radius:20px;padding:18px;font-size:18px;line-height:1.9}
 .confirmsum .bigamt{font-size:40px;font-weight:900}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}.hero svg .train,.float{animation:none}}
+body{overflow-x:hidden}
+@media(max-width:380px){.names{grid-template-columns:1fr}.chipgrid{grid-template-columns:1fr 1fr}.stat b{font-size:17px}.amtdisp{font-size:42px}}
 .savedmsg{background:var(--green);color:var(--greenink);border-radius:16px;padding:16px;font-weight:800;font-size:17px;margin:12px 0;display:none}
 </style></head><body><main>
 <div class="topbar"><b>🚂 嘉義・眠月線小旅行</b><a href="https://docs.google.com/spreadsheets/d/1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4/edit" target="_blank" rel="noopener">✏️ 改試算表</a></div>
@@ -381,13 +387,13 @@ h2{font-size:28px}.lead{font-size:16.5px}
 
 
 <section class="panel" id="panel-money"><h2>🧾 記帳分帳</h2>
-<p class="lead">誰先付、跟誰分，記下來自動算誰該給誰。後台是 Google 試算表：可從試算表讀取；寫入需先部署 Apps Script（見 Code.gs），未設定時先存這支手機。</p>
+<p class="lead">誰先付、跟誰分，記下來自動算誰該給誰。後台是 Google 試算表：網頁新增會寫進試算表，試算表改了重新整理也會同步。</p>
 <div class="stats"><div class="stat"><small>總花費</small><b id="mTotal">NT$0</b></div>
 <div class="stat"><small>每人平均</small><b id="mAvg">NT$0</b></div>
 <div class="stat"><small>記帳筆數</small><b id="mCount">0 筆</b></div></div>
 
 <div class="editbar"><b>✏️ 記帳（會變動的在試算表改）</b><p>記帳明細在試算表「expenses」分頁，也可用下方「從試算表同步」讀回來。</p><a href="https://docs.google.com/spreadsheets/d/1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4/edit" target="_blank" rel="noopener">在試算表修改「expenses」分頁 →</a></div><div class="card"><h3>成員名字</h3><p>先改成大家的名字，之後選付款人比較清楚。</p>
-<div class="names" id="nameInputs"></div></div>
+<div class="names" id="nameInputs"></div><div class="btnrow"><button class="btn" id="addMemberBtn">＋ 新增成員</button><button class="btn ghost" id="delMemberBtn">－ 移除最後一位</button></div><p style="color:var(--mut);font-size:13.5px">人數不限，2 人、10 人都可以；改完會同步到試算表「成員」分頁，在試算表加減名字重新整理也會變。</p></div>
 
 <button class="bigstart" id="startExpBtn">🧾 開始記帳</button>
 <div class="savedmsg" id="savedMsg"></div>
@@ -433,7 +439,7 @@ h2{font-size:28px}.lead{font-size:16.5px}
 <section class="panel" id="panel-fun"><h2>好玩專區 🎲</h2>
 <p class="lead">吃什麼吵不完就抽籤，走到哪就蓋章。</p>
 <div class="card"><h3>🍚 今天吃什麼？抽籤決定</h3>
-<div class="lotres" id="lotRes">按下去，命運決定晚餐</div>
+<div class="lotres" id="lotRes" aria-live="polite">按下去，命運決定晚餐</div>
 <button class="funbtn" id="lotBtn">🎲 抽一間</button>
 <p style="color:var(--mut);font-size:13.5px;text-align:center">抽到不喜歡可以重抽，抽到第三次就要接受 😏</p></div>
 
@@ -441,10 +447,17 @@ h2{font-size:28px}.lead{font-size:16.5px}
 <div class="stamps" id="stampBox"></div><p id="stampMsg" style="text-align:center;font-weight:700"></p></div>
 
 <div class="card"><h3>🎯 每日小任務</h3><div id="missionBox"></div></div>
+<div class="card"><h3>🍀 今日幸運小語＋誰請客</h3>
+<div class="lotres" id="fortuneRes" aria-live="polite">點一下，看看今天的旅行運</div>
+<div class="btnrow"><button class="funbtn" id="fortuneBtn" style="flex:1">🍀 抽幸運小語</button><button class="funbtn" id="treatBtn" style="flex:1;background:linear-gradient(135deg,#14707a,#0d5a63)">🧋 誰請飲料</button></div>
+<p style="color:var(--mut);font-size:13.5px;text-align:center">誰請飲料從目前成員抽，抽到的人請大家一杯 😏</p></div>
+<div class="card"><h3>📸 合照姿勢抽籤</h3>
+<div class="lotres" id="poseRes" aria-live="polite">不知道怎麼拍？抽一個姿勢</div>
+<button class="funbtn" id="poseBtn">📸 抽姿勢</button></div>
 
-<div class="card"><h3>📸 照片牆</h3><p>選照片放上來預覽（只存在這支手機，不會上傳）。</p>
+<div class="card"><h3>📸 照片牆</h3><p>大家拍的照片上傳到這裡，存到你的 Google 雲端，大家都看得到、你也能下載全部。</p><p id="photoStatus" style="font-weight:800" aria-live="polite"></p>
 <div class="photos" id="photoWall"><figure>故宮南院<br>等你來拍</figure><figure>文化路夜市<br>等你來拍</figure><figure>眠月車站<br>等你來拍</figure></div>
-<div class="btnrow"><label class="btn" style="cursor:pointer">＋ 加照片<input type="file" id="photoIn" accept="image/*" multiple hidden></label></div></div>
+<div class="btnrow"><label class="btn" style="cursor:pointer">📸 上傳大家的照片<input type="file" id="photoIn" accept="image/*" multiple hidden></label></div></div>
 </section>
 <footer>行程時間為預估，依交通、天氣與大家狀況彈性調整；故宮南院開放、林鐵時刻與步道狀況以官方公告為準。黃色「待確認」項目確認後記得更新這頁。這頁可重複使用：上方「新增旅行」建立新趟，行程／清單／記帳各自獨立；後台試算表分頁為 trips、itinerary、expenses、checklist。</footer>
 </main><script>
@@ -455,7 +468,7 @@ const SHEET_ID='1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4';
 // 必須部署同資料夾的 Code.gs 為 Apps Script 網頁應用程式（以擁有者身分執行），
 // 把部署後的 /exec 網址貼到這裡，新增旅行／行程／記帳／清單才會同步寫進試算表。
 // 留空 = 只存這支手機的 localStorage（功能照常，只是不同步、換手機看不到）。
-const APPS_SCRIPT_URL='';
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxfzY2gNcWCHWBccFJ9jVKAbcaoiO4OxWjLotU6-vSoRYPrU-E807Xo-qhImiJO4sFL/exec';
 
 const $=id=>document.querySelector(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -542,7 +555,7 @@ async function syncFromSheet(){
     if(iSplit>=0&&r[iSplit]){const s=String(r[iSplit]).split(/[,、\/]/).map(x=>t.members.indexOf(x.trim())).filter(i=>i>=0);if(s.length)split=s}
     imported.push({item,amt,payer,split});
   });
-  if(imported.length){t.expenses=imported;saveState();renderMoney()}
+  if(imported.length){t.expenses=imported;saveState();renderMoney()}else{syncStatus('☁️ 試算表目前沒有這趟的記帳，本機 '+t.expenses.length+' 筆保留不動');return}
   syncStatus('☁️ 已從試算表同步 '+imported.length+' 筆記帳（'+new Date().toLocaleTimeString('zh-TW')+'）');
 }
 
@@ -588,13 +601,14 @@ $('#ntCreate').onclick=()=>{
   $('#newTripForm').style.display='none';
   ['ntName','ntStart','ntEnd','ntMembers'].forEach(id=>$('#'+id).value='');
   sheetWrite('addTrip',{trip:{id:t.id,name,start,end,members:members.join(',')}});
-  
+  renderAll();
+};
 
 // 功能分配地圖跳轉 + 行前準備打勾
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
   const t=document.querySelector('nav.tabs button[data-tab="'+b.dataset.goto+'"]');if(t)t.click()});
 (function(){
-  let done=[];try{done=JSON.parse(localStorage.getItem('tripPrepChecks'))||[]}catch(e){}
+  const pkey=()=>'tripPrepChecks:'+trip().id;let done=[];try{done=JSON.parse(localStorage.getItem(pkey()))||JSON.parse(localStorage.getItem('tripPrepChecks'))||[]}catch(e){}
   const boxes=[...document.querySelectorAll('.prepchk')];
   function paint(){
     boxes.forEach(c=>{c.checked=done.includes(c.dataset.prep);
@@ -605,8 +619,8 @@ document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
     if(prog)prog.textContent='打包進度 '+n+' / '+boxes.length+(n===boxes.length?'，全部帶齊，可以出發了 🎉':'');
   }
   boxes.forEach(c=>c.onchange=()=>{done=c.checked?[...done,c.dataset.prep]:done.filter(x=>x!==c.dataset.prep);
-    try{localStorage.setItem('tripPrepChecks',JSON.stringify(done))}catch(e){}paint()});
-  paint();
+    try{localStorage.setItem(pkey(),JSON.stringify(done))}catch(e){}paint()});
+  paint();window.__repaintPrep=()=>{try{done=JSON.parse(localStorage.getItem(pkey()))||[]}catch(e){done=[]}paint()};
 })();
 
 // ===== 試算表可變資料：設定 / 行程 / 準備（gviz 讀取，讀不到用預設）=====
@@ -639,7 +653,7 @@ async function loadSheetVariable(){
     if(ok){
       setEl.innerHTML=d.rows.map(r=>sheetCard(r[0]||'項目','',r[1]||'')).join('');
       const titleRow=d.rows.find(r=>/旅行名稱|標題/.test(r[0]||''));
-      if(titleRow&&titleRow[1]){const h=$('#heroTitle');if(h)h.textContent=titleRow[1]}
+      if(titleRow&&titleRow[1]&&isDefault()){const h=$('#heroTitle');if(h)h.textContent=titleRow[1]}
     }else setEl.innerHTML='<p class="sheetstatus">試算表還沒有「設定」分頁，先用下方預設（12:30 出發、方案A 09:00／B 09:30 集合、旅居文旅嘉義館）。建好「設定」分頁後重新整理就會讀到。</p>';
   }
   // 行程：日期|時間|地點/事項|備註
@@ -669,11 +683,6 @@ async function loadSheetVariable(){
     }else prEl.innerHTML='<p class="sheetstatus">試算表還沒有「準備」分頁，先用下方 53 項具體清單。建好後重新整理就會讀到。</p>';
   }
 }
-loadSheetVariable();
-
-renderAll();
-};
-
 // ===== 行程（可新增，存本機＋同步試算表 itinerary 分頁）=====
 function renderItinerary(){
   const t=trip(),box=$('#itinList');box.innerHTML='';
@@ -730,21 +739,29 @@ $('#shareBtn').onclick=async()=>{const data={title:document.title,text:trip().na
 function renderNames(){
   const t=trip(),ni=$('#nameInputs');ni.innerHTML='';
   t.members.forEach((nm,i)=>{const inp=document.createElement('input');inp.value=nm;inp.placeholder='成員'+(i+1);
-    inp.onchange=()=>{t.members[i]=inp.value.trim()||('成員'+(i+1));saveState();renderNames();renderMoney();renderHero()};
+    inp.onchange=()=>{t.members[i]=inp.value.trim()||('成員'+(i+1));try{localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}saveState();renderNames();renderMoney();renderHero();sheetWrite('setMembers',{members:t.members})};
     ni.append(inp)});
   if(typeof renderWizChips==='function')renderWizChips();
 }
+$('#addMemberBtn').onclick=()=>{const t=trip();t.members.push('朋友'+(t.members.length+1));try{localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}saveState();renderNames();renderMoney();renderHero();sheetWrite('addMember',{name:t.members[t.members.length-1],members:t.members})};
+$('#delMemberBtn').onclick=()=>{const t=trip();if(t.members.length<=1)return;const gone=t.members.length-1;
+if(!confirm('移除 '+t.members[gone]+'？他參與的記帳分攤會一併調整'))return;
+t.expenses=t.expenses.map(e=>{let split=e.split.filter(i=>i!==gone);let payer=e.payer===gone?0:e.payer;if(!split.length)split=[payer];return{...e,payer,split}}).filter(e=>e.split.length);
+t.members.pop();try{localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}saveState();renderNames();renderMoney();renderHero();sheetWrite('setMembers',{members:t.members})};
+async function loadMembersFromSheet(){try{if(!isDefault())return;const last=+localStorage.getItem('tripMemberEditAt')||0;if(Date.now()-last<120000)return;
+const d=await sheetReadTab(['成員']);if(d&&d.cols.some(c=>/姓名|name/i.test(c))){const names=d.rows.map(r=>r[0]).filter(Boolean);
+if(names.length&&names.join(',')!==trip().members.join(',')){trip().members=names;saveState();renderNames();renderMoney();renderHero()}}}catch(e){}}
 function renderMoney(){
-  const t=trip(),names=t.members,exps=t.expenses,N=names.length;
+  const t=trip(),names=t.members,N=names.length;const exps=t.expenses.filter(e=>e&&e.amt>0&&Array.isArray(e.split)&&e.split.length);
   const total=exps.reduce((s,e)=>s+e.amt,0);
   $('#mTotal').textContent=fmt(total);$('#mAvg').textContent=fmt(N?total/N:0);$('#mCount').textContent=exps.length+' 筆';
   const list=$('#expList');list.innerHTML=exps.length?'':'<p class="empty">還沒有記帳，第一筆從晚餐開始 🍚</p>';
   exps.forEach((e,idx)=>{const d=document.createElement('div');d.className='exp';
     const left=document.createElement('div');const tt=document.createElement('b');tt.textContent=e.item;
     const sm=document.createElement('small');
-    sm.textContent=(names[e.payer]||'?')+' 先付 · 分給 '+e.split.map(i=>names[i]||'?').join('、')+'（每人 '+fmt(e.amt/e.split.length)+'）';
+    sm.textContent=(names[e.payer]||'成員')+' 先付 · 分給 '+e.split.map(i=>names[i]||'成員').join('、')+'（每人 '+fmt(e.amt/e.split.length)+'）';
     const del=document.createElement('button');del.className='del';del.textContent='刪除';
-    del.onclick=()=>{exps.splice(idx,1);saveState();renderMoney()};
+    del.onclick=()=>{const ix=t.expenses.indexOf(e);if(ix>=0)t.expenses.splice(ix,1);saveState();renderMoney()};
     left.append(tt,sm,del);
     const amt=document.createElement('div');amt.className='amt';amt.textContent=fmt(e.amt);
     d.append(left,amt);list.append(d)});
@@ -770,13 +787,13 @@ function renderMoney(){
 }
 // ===== 記帳精靈：金額大鍵盤 → 項目 → 誰付錢 → 分給誰 → 確認 =====
 let wizStep=1;
-const draft={amt:'',item:'',payer:0,split:new Set()};
+const draft={amt:'',item:'',payer:0,split:new Set(),splitInit:false};
 function draftAmt(){return parseInt(draft.amt||'0',10)||0}
 function renderWizChips(){
   const t=trip();
   if(draft.payer>=t.members.length)draft.payer=0;
   draft.split=new Set([...draft.split].filter(i=>i<t.members.length));
-  if(!draft.split.size)t.members.forEach((_,i)=>draft.split.add(i));
+  if(!draft.splitInit){t.members.forEach((_,i)=>draft.split.add(i));draft.splitInit=true}
   const pc=$('#payerChips');if(!pc)return;pc.innerHTML='';
   t.members.forEach((nm,i)=>{const b=document.createElement('button');b.className='mchip'+(draft.payer===i?' on':'');
     b.textContent=nm;b.onclick=()=>{draft.payer=i;renderWizChips()};pc.append(b)});
@@ -808,7 +825,7 @@ function showStep(n){
 }
 function resetDraft(){
   draft.amt='';draft.item='';draft.payer=0;
-  draft.split=new Set(trip().members.map((_,i)=>i));
+  draft.split=new Set(trip().members.map((_,i)=>i));draft.splitInit=true;
   $('#amtDisp').textContent='0';$('#wizItem').value='';renderWizChips();
 }
 // 大鍵盤
@@ -832,7 +849,7 @@ function resetDraft(){
     b.onclick=()=>{$('#wizItem').value=x;draft.item=x};iq.append(b)});
   $('#wizItem').addEventListener('input',e=>draft.item=e.target.value.trim());
   $('#splitAll').onclick=()=>{draft.split=new Set(trip().members.map((_,i)=>i));renderWizChips()};
-  $('#splitNone').onclick=()=>{draft.split=new Set();renderWizChips()};
+  $('#splitNone').onclick=()=>{draft.split=new Set();draft.splitInit=true;renderWizChips()};
 })();
 $('#startExpBtn').onclick=()=>{
   resetDraft();$('#savedMsg').style.display='none';
@@ -874,21 +891,21 @@ $('#exportCsv').onclick=()=>{
   a.download=t.name+'記帳.csv';a.click();URL.revokeObjectURL(a.href)};
 $('#syncBtn').onclick=syncFromSheet;
 
-function renderAll(){renderHero();renderItinerary();renderChecklist();renderNames();renderMoney();
-  if(!APPS_SCRIPT_URL)syncStatus('💾 目前存這支手機；設定 Apps Script 後可同步試算表，點「從試算表同步」可讀取後台記帳')}
+function renderAll(){renderHero();renderItinerary();renderChecklist();renderNames();renderMoney();if(window.__repaintPrep)window.__repaintPrep();if(window.__repaintFun)window.__repaintFun();if(window.__tickCountdown)window.__tickCountdown();
+  syncStatus('☁️ 已連接試算表：網頁新增行程／成員／記帳會寫進後台')}
 // ===== 好玩專區 =====
 (function(){
   // 倒數到 2027-01-01 12:30（屏東出發）
-  const target=new Date('2027-01-01T12:30:00+08:00');
   function tick(){
+    const t=trip();const target=isDefault()?new Date('2027-01-01T12:30:00+08:00'):new Date((t.start||'2027-01-01')+'T09:00:00+08:00');
     let diff=target-new Date(); const msg=$('#cdMsg');
     if(diff<=0){$('#cdD').textContent='0';$('#cdH').textContent='0';$('#cdM').textContent='0';$('#cdS').textContent='0';
       msg.textContent='🎉 出發啦！祝旅途愉快、平安回家';return}
     const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
     $('#cdD').textContent=d;$('#cdH').textContent=h;$('#cdM').textContent=m;$('#cdS').textContent=sec;
-    msg.textContent=d>0?'距離屏東出發還有 '+d+' 天，先把清單打勾 ✅':'就是今天！檢查證件、許可證、頭燈 🎒';
+    msg.textContent=d>0?'距離「'+t.name+'」出發還有 '+d+' 天，先把清單打勾 ✅':'不到 1 天了！檢查證件、許可證、頭燈 🎒';
   }
-  tick();setInterval(tick,1000);
+  window.__tickCountdown=tick;tick();setInterval(tick,1000);
 
   // 抽籤吃什麼
   const foods=['林聰明沙鍋魚頭 🐟','慶昇小館 🍳','郭家雞肉飯 🍚','阿宏師火雞肉飯 🦃','羅山生炒鱔魚麵 🍜','西市魯熟肉 🍖','文化路夜市隨意吃 🌃','源興御香屋先喝再說 🧋','阿娥豆漿豆花當結尾 🍮','阿岸米糕 🍙'];
@@ -897,19 +914,21 @@ function renderAll(){renderHero();renderItinerary();renderChecklist();renderName
     const res=$('#lotRes');res.classList.add('spin');let n=0;
     const iv=setInterval(()=>{res.textContent=foods[Math.floor(Math.random()*foods.length)];n++;
       if(n>14){clearInterval(iv);res.classList.remove('spin');draws++;
-        res.textContent=foods[Math.floor(Math.random()*foods.length)]+(draws>=3?'（第三次了，就它！😏）':'');}},70);
+        res.textContent=foods[Math.floor(Math.random()*foods.length)]+(draws>=3?'（第三次了，就它！😏）':'');
+        if(draws>=3){confetti();draws=0;$('#lotBtn').textContent='🎲 再抽一輪'}else $('#lotBtn').textContent='🎲 不服，再抽（'+draws+'/3）';}},70);
   };
 
   // 打卡蓋章
   const spots=[['🏛️','故宮南院'],['🌃','文化路夜市'],['🧋','御香屋'],['🚂','沼平站'],['🌲','塔山站'],['🌙','眠月車站']];
-  let got=[];try{got=JSON.parse(localStorage.getItem('tripStamps'))||[]}catch(e){}
+  const skey=()=>'tripStamps:'+trip().id;let got=[];try{got=JSON.parse(localStorage.getItem(skey()))||JSON.parse(localStorage.getItem('tripStamps'))||[]}catch(e){}
   function renderStamps(){
     const box=$('#stampBox');box.innerHTML='';
     spots.forEach(([ic,nm],i)=>{
       const d=document.createElement('div');d.className='stamp'+(got.includes(i)?' got':'');
       d.innerHTML='<span class="ic">'+ic+'</span>'+nm+(got.includes(i)?'<br>✓ 已打卡':'');
       d.onclick=()=>{got=got.includes(i)?got.filter(x=>x!==i):[...got,i];
-        try{localStorage.setItem('tripStamps',JSON.stringify(got))}catch(e){}renderStamps()};
+        try{localStorage.setItem(skey(),JSON.stringify(got))}catch(e){}renderStamps();if(got.length===spots.length)confetti()};
+      d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','打卡 '+nm);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click()}};
       box.append(d);
     });
     $('#stampMsg').textContent=got.length===spots.length?'🏆 全集滿！這趟圓滿了':('已集 '+got.length+' / '+spots.length+' 個章');
@@ -918,29 +937,59 @@ function renderAll(){renderHero();renderItinerary();renderChecklist();renderName
 
   // 每日小任務
   const missions=['📸 幫大家拍一張全員合照','🧋 買一杯沒喝過的飲料分著喝','🌲 在眠月線找到最美的一棵樹拍照','🤝 跟怕高的人一起走完一段鐵道','🍚 晚餐每個人點一道沒吃過的','⭐ 睡前說一件今天最開心的事'];
-  let mdone=[];try{mdone=JSON.parse(localStorage.getItem('tripMissions'))||[]}catch(e){}
+  const mkey=()=>'tripMissions:'+trip().id;let mdone=[];try{mdone=JSON.parse(localStorage.getItem(mkey()))||JSON.parse(localStorage.getItem('tripMissions'))||[]}catch(e){}
   function renderMissions(){
     const box=$('#missionBox');box.innerHTML='';
     missions.forEach((m,i)=>{
       const l=document.createElement('label');l.className='mission'+(mdone.includes(i)?' done':'');
       const c=document.createElement('input');c.type='checkbox';c.checked=mdone.includes(i);
       c.onchange=()=>{mdone=c.checked?[...mdone,i]:mdone.filter(x=>x!==i);
-        try{localStorage.setItem('tripMissions',JSON.stringify(mdone))}catch(e){}renderMissions()};
+        try{localStorage.setItem(mkey(),JSON.stringify(mdone))}catch(e){}renderMissions();if(mdone.length===missions.length)confetti()};
       const sp=document.createElement('span');sp.textContent=m;l.append(c,sp);box.append(l);
     });
   }
-  renderMissions();
+  renderMissions();window.__repaintFun=()=>{try{got=JSON.parse(localStorage.getItem(skey()))||[]}catch(e){got=[]}try{mdone=JSON.parse(localStorage.getItem(mkey()))||[]}catch(e){mdone=[]}renderStamps();renderMissions()};
 
-  // 照片牆（本機預覽，不上傳）
-  $('#photoIn').onchange=e=>{
-    const wall=$('#photoWall');
-    [...e.target.files].slice(0,9).forEach(f=>{
-      const fig=document.createElement('figure');const img=document.createElement('img');
-      img.src=URL.createObjectURL(f);img.alt=f.name;fig.append(img);wall.prepend(fig);
-    });
-  };
+  window.confetti=function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const box=document.createElement('div');box.className='confetti';
+    const cols=['#e8873a','#14707a','#e9c46a','#7fb5ad','#b94725'];
+    for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'vw';
+      p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.35)+'s';
+      p.style.transform='rotate('+(Math.random()*360)+'deg)';box.append(p)}
+    document.body.append(box);setTimeout(()=>box.remove(),2600)};
+  const fortunes=['🌤️ 今天適合慢慢走，美好回憶在路上','🍚 吃到好吃的機率 99%，記得分食','📸 今天會拍到一張超喜歡的合照','🌲 山上的空氣會把煩惱吹走','🧋 飲料抽到誰請，誰就是今日幸運星','🚂 火車、鐵道、笑聲，今天都到位','⭐ 睡前說一件開心的事，明天會更好','🎒 裝備帶齊的人，運氣都不差'];
+  $('#fortuneBtn').onclick=()=>{$('#fortuneRes').textContent=fortunes[Math.floor(Math.random()*fortunes.length)];confetti()};
+  $('#treatBtn').onclick=()=>{const ms=trip().members;$('#fortuneRes').textContent='🧋 今天請飲料的是：'+ms[Math.floor(Math.random()*ms.length)]+'！';confetti()};
+  const poses=['🚂 全員假裝開火車，一個接一個','🌲 每個人抱一棵樹探頭出來','✌️ 跳起來拍，落地前比 YA','🎒 背包排一排，人站在後面揮手','🌙 指著眠月車站牌子一起看鏡頭','🍚 拿著食物乾杯拍一張','🧢 帽子全部反戴耍帥','🤝 兩兩比愛心，最後全員大愛心'];
+  $('#poseBtn').onclick=()=>{$('#poseRes').textContent=poses[Math.floor(Math.random()*poses.length)]};
+  // 照片牆：上傳到 Google Drive（Apps Script），大家都看得到
+  const pStatus=m=>{const el=$('#photoStatus');if(el)el.textContent=m};
+  function showPhoto(url,name){const wall=$('#photoWall');const fig=document.createElement('figure');
+    const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+    const img=document.createElement('img');img.src=url;img.alt=name||'旅行照片';img.loading='lazy';
+    a.append(img);fig.append(a);wall.prepend(fig)}
+  window.__tripPhotos=d=>{if(d&&d.photos&&d.photos.length){$('#photoWall').innerHTML='';
+    d.photos.slice().reverse().forEach(ph=>showPhoto(ph.thumb||ph.url,ph.name));
+    pStatus('📸 共 '+d.photos.length+' 張，大家的照片都在這裡'+(d.folderUrl?'（點照片可開原圖）':''))}};
+  function loadPhotos(){const sc=document.createElement('script');
+    sc.src=APPS_SCRIPT_URL+'?action=photos&callback=__tripPhotos&t='+Date.now();
+    sc.onerror=()=>pStatus('照片清單讀取失敗，重新整理再試');document.body.append(sc)}
+  async function compress(f){
+    try{const bmp=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
+    return c.toDataURL('image/jpeg',0.82).split(',')[1]}
+    catch(e){if(f.size>8*1024*1024)throw e;return await new Promise((res,rej)=>{const r=new FileReader();
+      r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)})}}
+  $('#photoIn').onchange=async e=>{
+    const files=[...e.target.files].slice(0,20);if(!files.length)return;
+    let ok=0;for(const f of files){pStatus('📸 上傳中 '+(ok+1)+' / '+files.length+'…不要關頁面');
+      try{const b64=await compress(f);
+        await fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({action:'uploadPhoto',name:f.name,mime:'image/jpeg',data:b64,trip:trip().name})});ok++}catch(err){}}
+    pStatus(ok?'✅ 已送出 '+ok+' 張，正在更新照片牆（出現才算存好）…':'⚠️ 上傳失敗，換 JPG 再試');if(ok)confetti();setTimeout(loadPhotos,2500);e.target.value=''};
+  loadPhotos();
 })();
 
-renderAll();
-
+renderAll();loadSheetVariable();loadMembersFromSheet();
 </script></body></html>
