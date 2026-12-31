@@ -95,6 +95,19 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 .opt .card{margin:0}.opt .rec{border:2px solid var(--teal)}
 @media(max-width:520px){.opt{grid-template-columns:1fr}}
 @media print{nav.tabs,.btnrow{display:none}section.panel,.day{display:block}}
+
+nav.tabs button small{display:block;font-size:11px;font-weight:600;opacity:.75;margin-top:1px}
+.fnmap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fnmap button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.fnmap button b{display:block;font-size:15px}.fnmap button span{color:var(--mut);font-size:13px}
+.prepitem{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.prepitem:last-child{border-bottom:0}.prepitem input{width:21px;height:21px;margin-top:2px;accent-color:var(--teal);flex:none}
+.prepitem.done .pname{color:var(--mut);text-decoration:line-through}
+.pname{font-weight:800}.qty{display:inline-block;background:var(--amber);color:var(--amberink);font-weight:800;font-size:12.5px;border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
+.pnote{display:block;color:var(--mut);font-size:13.5px;font-weight:400}
+.who{display:inline-block;background:var(--soft);color:var(--teal2);font-weight:700;font-size:12.5px;border-radius:999px;padding:1px 9px;margin-left:6px}
+.subhead{margin:16px 0 2px;font-size:16px;color:var(--teal2)}
+.forget{background:var(--red);border-radius:14px;padding:12px 14px;color:var(--redink)}
 </style></head><body><main>
 <header class="hero">
 <svg viewBox="0 0 760 240" role="img" aria-label="阿里山森林與眠月線鐵道插畫"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ef"/><stop offset="1" stop-color="#eef8f3"/></linearGradient></defs>
@@ -126,11 +139,19 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <div class="card"><h3>⏰ 出發倒數 <span class="float" style="display:inline-block">🚗</span></h3>
 <div class="count" id="countdown"><div><b id="cdD">–</b><small>天</small></div><div><b id="cdH">–</b><small>小時</small></div><div><b id="cdM">–</b><small>分鐘</small></div><div><b id="cdS">–</b><small>秒</small></div></div>
 <p id="cdMsg" style="text-align:center;color:var(--mut);margin:10px 0 0"></p></div>
+<div class="card"><h3>🧭 這頁怎麼用？功能分配</h3><div class="fnmap">
+<button data-goto="stay"><b>🚗 住宿交通</b><span>幾點出發、住哪、停車、集合方案</span></button>
+<button data-goto="days"><b>🗓 每日行程</b><span>Day 1／Day 2 幾點去哪</span></button>
+<button data-goto="prep"><b>🎒 行前準備</b><span>帶什麼、帶多少、誰帶（照著打包）</span></button>
+<button data-goto="list"><b>✅ 清單打勾</b><span>出發前最後確認，打勾保存</span></button>
+<button data-goto="money"><b>🧾 記帳分帳</b><span>誰先付、誰欠誰、自動結算</span></button>
+<button data-goto="fun"><b>🎲 好玩</b><span>吃什麼抽籤、蓋章、小任務、照片</span></button>
+</div><p style="color:var(--mut);font-size:13.5px;margin:10px 0 0">上面「新增旅行」是換下一趟用；倒數是看還剩多久出發。其他功能都在下面六個分頁，不用找。</p></div>
 <nav class="tabs" aria-label="行程分頁">
-<button data-tab="stay" class="on">🚗 住宿交通</button><button data-tab="days">🗓 每日行程</button><button data-tab="prep">🎒 行前準備</button><button data-tab="list">✅ 清單</button><button data-tab="money">🧾 記帳</button><button data-tab="fun">🎲 好玩</button></nav>
+<button data-tab="stay" class="on">🚗 住宿交通<small>出發・住宿・集合</small></button><button data-tab="days">🗓 每日行程<small>Day1／Day2</small></button><button data-tab="prep">🎒 行前準備<small>帶什麼・多少・誰帶</small></button><button data-tab="list">✅ 清單打勾<small>出發前確認</small></button><button data-tab="money">🧾 記帳分帳<small>誰付・誰欠誰</small></button><button data-tab="fun">🎲 好玩<small>抽籤・蓋章・任務</small></button></nav>
 
-<section class="panel on" id="panel-stay"><h2>住宿交通</h2>
-<p class="lead">去程慢慢開、回程不趕路。黃色標籤＝還沒跟大家確認，先不要當定案。</p>
+<section class="panel on" id="panel-stay"><h2>🚗 住宿交通</h2>
+<p class="lead"><b>這頁功能：</b>只看「幾點出發、住哪裡、哪裡集合」。帶什麼去看🎒行前準備。去程慢慢開、回程不趕路。黃色標籤＝還沒跟大家確認，先不要當定案。</p>
 <div class="card"><div class="big"><div><span class="place">屏東</span><small>集合出發</small><span class="time">12:30</span></div><div class="arrow">🚗<br>→</div><div><span class="place">故宮南院</span><small>嘉義太保</small><span class="time">14:30</span></div></div><hr class="sep">
 <div class="kv"><span>出發時間</span><b>1/1 12:30（建議）<span class="badge b-wait">待確認</span></b></div>
 <div class="kv"><span>車程預留</span><b>約 2–2.5 小時</b></div>
@@ -169,8 +190,8 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <a class="linkbtn" href="https://afrch.forest.gov.tw/0000708">阿里山林鐵<small>沼平線時刻表</small></a>
 </div></div></section>
 
-<section class="panel" id="panel-days"><h2>每日行程</h2>
-<p class="lead">時間都是預估，塞車就縮短戶外行程，不用趕。</p>
+<section class="panel" id="panel-days"><h2>🗓 每日行程</h2>
+<p class="lead"><b>這頁功能：</b>只看「Day 1／Day 2 幾點去哪」。時間都是預估，塞車就縮短戶外行程，不用趕。</p>
 <div class="daysel"><button data-day="d1" class="on">Day 1<small>01/01（五）嘉義散步</small></button><button data-day="d2">Day 2<small>01/02（六）眠月線</small></button></div>
 
 <div class="day on" id="d1"><div class="tl">
@@ -205,15 +226,88 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <div class="btnrow"><button class="btn" id="addItin">＋ 加入行程</button></div></div>
 </section>
 
-<section class="panel" id="panel-prep"><h2>行前準備</h2><p class="lead">山上冷、路長，準備好就不狼狽。</p>
-<div class="card"><h3>穿什麼</h3><p>保暖中層＋防風防水外套、毛帽、手套、厚襪、好走的登山鞋。嘉義市約 13–21°C，阿里山 3–8°C，兩套溫度都要顧。</p></div>
-<div class="card"><h3>帶什麼</h3><p>頭燈（清晨與隧道用）、行動電源、飲水、行動糧、雨衣、衛生紙、個人藥品、身分證件、許可證影本。</p></div>
-<div class="card"><h3>許可與規定<span class="badge b-ok">已通過</span></h3><p>臺灣一葉蘭自然保留區許可證已申請通過。印出許可證、帶證件，副聯投眠月線信箱。不走營運中的祝山線，不偏離步道。</p></div>
-<div class="card"><h3>還沒確認的事<span class="badge b-wait">待確認</span></h3><p>① 6 人是否同意 12:30 出發＋故宮南院<br>② 旅居文旅分館地址與停車<br>③ 兩台車誰開、集合點<br>④ 1/1 晚餐店家元旦有沒有開</p></div>
-<div class="card"><h3>小撇步</h3><p>・前一晚把登山包放門口，早上抓了就走。<br>・水帶夠，山上補水點少。<br>・拍照停下來拍，不要邊走邊滑手機，鐵道段注意腳下。<br>・怕高的人走中間，前後都有人陪。</p></div>
+<section class="panel" id="panel-prep"><h2>🎒 行前準備</h2>
+<p class="lead"><b>這頁功能：</b>照著打包。每項都寫了<b>帶什麼、帶多少、誰帶</b>，打勾會存在這支手機。分三組：<b>人人必帶</b>（每人自己）、<b>車上共用</b>（每車 1 份）、<b>領隊帶</b>（只 1 人）。</p>
+<div class="card"><div class="forget"><b>⚠️ 最常忘記的 8 樣，出門前先摸口袋確認：</b><br>① 身分證正本　② 許可證紙本 2 份　③ 頭燈＋備用電池　④ 備用厚襪 1 雙　⑤ 暖暖包 2 包　⑥ 現金零錢　⑦ 充電線（不是只有行動電源）　⑧ 雨衣（不是只有雨傘）</div>
+<div class="progress"><i id="prepBar"></i></div><p id="prepProg" style="color:var(--mut);font-size:14px"></p></div>
+
+<div class="card"><h3>🗓 Day 1（1/1）怎麼準備</h3>
+<p><b>隨身小包（放車上，不要放後車廂）：</b>身分證、現金 NT$1,000、悠遊卡、手機、行動電源、充電線、衛生紙、濕紙巾、護唇膏。</p>
+<p><b>行李箱／大包（放後車廂）：</b>換洗衣物 1 套、盥洗用品、Day 2 保暖衣物、登山鞋、頭燈、雨衣。</p>
+<p><b>1/1 晚上超商採買（6 人份，一次買齊）：</b>飯糰 12 個、水 750ml×12 瓶（或每人湊滿 1,500ml）、能量棒 12 條、暖暖包沒帶的人補 2 包／人、隔天早餐飲料 6 瓶。清晨不要再繞去買。</p>
+<p><b>1/1 睡前做完：</b>Day 2 登山包打包好放門口、手機＋行動電源＋頭燈充電、保溫瓶裝熱水、衣服放床邊、設 06:00／06:30 鬧鐘。</p></div>
+
+<div class="card"><h3>⛰️ Day 2（1/2）早上只做這 5 件事</h3>
+<p>① 穿保暖中層＋防水外套＋厚襪＋登山鞋　② 頭燈放口袋　③ 飯糰 2 個＋水 1,500ml 放登山包　④ 身分證＋許可證確認在領隊身上　⑤ 早餐帶上車吃，不要等到阿里山才買。</p>
+<p><b>登山包裡只放：</b>水 1,500ml、飯糰 2 個、能量棒 2 條、暖暖包 2 包、雨衣、備用厚襪、衛生紙、濕紙巾、垃圾袋 2 個、行動電源、護唇膏。大行李留車上，不要背上山。</p></div>
+
+<div class="card"><h3>👤 人人必帶<span class="who">每人自己 1 份 × 6 人</span></h3>
+<p style="color:var(--mut)">下面每一項都是「每個人都要有」，不是 6 人共用 1 份。</p>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p0"><span><span class="pname">身分證正本</span><span class="qty">每人 1 張</span><span class="pnote">放錢包，不要只帶手機照片；健保卡或駕照也帶 1 張備用</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p1"><span><span class="pname">現金</span><span class="qty">每人 NT$1,000</span><span class="pnote">百元鈔 5 張＋零錢 NT$100＋千元鈔找開用；夜市、停車、小吃攤不一定能刷卡</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p2"><span><span class="pname">悠遊卡／一卡通</span><span class="qty">每人 1 張</span><span class="pnote">先儲值到至少 NT$200，買林鐵票、超商都方便</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p3"><span><span class="pname">手機＋充電線</span><span class="qty">每人 1 組</span><span class="pnote">線要能充自己的手機，不要只帶插頭忘記線</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p4"><span><span class="pname">行動電源</span><span class="qty">每人 1 顆</span><span class="pnote">至少 10,000mAh，12/31 睡前充到 100%</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p5"><span><span class="pname">小背包（Day 2 登山包）</span><span class="qty">每人 1 個</span><span class="pnote">15–20L 就好；Day 2 只背這個，大行李留車上／旅館</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p6"><span><span class="pname">防水防風外套</span><span class="qty">每人 1 件</span><span class="pnote">要有帽子；例：軟殼／防水風衣。不要只帶薄外套或雨傘</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p7"><span><span class="pname">保暖中層</span><span class="qty">每人 1 件</span><span class="pnote">刷毛外套或輕羽絨；阿里山 3–8°C，嘉義市穿了熱可以脫</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p8"><span><span class="pname">毛帽</span><span class="qty">每人 1 頂</span><span class="pnote">蓋住耳朵的那種</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p9"><span><span class="pname">手套</span><span class="qty">每人 1 雙</span><span class="pnote">觸控手套最好，拍照不用一直脫</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p10"><span><span class="pname">圍巾／脖圍</span><span class="qty">每人 1 條</span><span class="pnote">脖子暖了全身差很多</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p11"><span><span class="pname">登山鞋／防滑運動鞋</span><span class="qty">每人 1 雙</span><span class="pnote">穿舊的、好走的；不要穿新鞋、平底帆布鞋、拖鞋上山</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p12"><span><span class="pname">厚襪</span><span class="qty">每人 2 雙</span><span class="pnote">穿 1 雙、備用 1 雙放背包，濕了馬上換</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p13"><span><span class="pname">換洗衣物</span><span class="qty">每人 1 套</span><span class="pnote">內衣褲 1 套＋睡衣 1 套＋Day 2 上衣 1 件，用夾鏈袋分裝</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p14"><span><span class="pname">頭燈</span><span class="qty">每人 1 個</span><span class="pnote">清晨上車、隧道段要用；不要只靠手機手電筒</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p15"><span><span class="pname">頭燈備用電池／充電線</span><span class="qty">每人 1 組</span><span class="pnote">電池式帶備用電池 1 組，充電式前一晚充滿</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p16"><span><span class="pname">飲水</span><span class="qty">每人 1,500ml</span><span class="pnote">例：750ml×2 瓶，或 600ml＋900ml；山上補水點少，不要只帶 600ml</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p17"><span><span class="pname">保溫瓶熱水</span><span class="qty">每人 500ml（建議）</span><span class="pnote">1/1 晚在旅館裝熱水，山上喝熱的差很多</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p18"><span><span class="pname">飯糰</span><span class="qty">每人 2 個</span><span class="pnote">1 個 Day 2 早餐、1 個中午；1/1 晚超商買，6 人共 12 個</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p19"><span><span class="pname">能量棒／巧克力</span><span class="qty">每人 2 條</span><span class="pnote">走累了馬上補，不要只帶餅乾</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p20"><span><span class="pname">堅果／糖果</span><span class="qty">每人 1 小包</span><span class="pnote">例：綜合堅果 1 包＋喉糖／軟糖幾顆</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p21"><span><span class="pname">暖暖包</span><span class="qty">每人 2 包</span><span class="pnote">1 包貼身上／放口袋、1 包備用；手腳冰的人帶 4 包</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p22"><span><span class="pname">雨衣</span><span class="qty">每人 1 件</span><span class="pnote">輕便雨衣或兩截式；鐵道段撐傘不方便，不要只帶傘</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p23"><span><span class="pname">衛生紙＋濕紙巾</span><span class="qty">每人各 1 包</span><span class="pnote">小包隨身，廁所不一定有紙</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p24"><span><span class="pname">垃圾袋</span><span class="qty">每人 2 個</span><span class="pnote">1 個裝垃圾、1 個裝濕衣服／髒襪子；山上垃圾自己帶下山</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p25"><span><span class="pname">護唇膏＋防曬</span><span class="qty">每人各 1 支</span><span class="pnote">山上風大又乾，嘴唇會裂；防曬出發前擦 1 次</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p26"><span><span class="pname">暈車藥</span><span class="qty">會暈的人 2 顆</span><span class="pnote">上山前 30 分鐘吃 1 顆，回程再 1 顆；不要上車才吃</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p27"><span><span class="pname">個人藥品</span><span class="qty">每人 1 份</span><span class="pnote">常備藥、止痛藥 2 顆、OK 繃 3 片</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p28"><span><span class="pname">盥洗用品</span><span class="qty">每人 1 組</span><span class="pnote">牙刷、牙膏、毛巾、洗面乳；隱形眼鏡的人帶眼鏡＋藥水備用</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="p29"><span><span class="pname">夾鏈袋</span><span class="qty">每人 2 個</span><span class="pnote">裝證件防水、裝濕紙巾垃圾</span></span></label></div>
+
+<div class="card"><h3>🚗 車上共用<span class="who">每車 1 份 × 2 台車</span></h3>
+<p style="color:var(--mut)">兩台車各準備 1 份，不要全部放同一台，走散了另一台什麼都沒有。</p>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c0"><span><span class="pname">車鑰匙</span><span class="qty">每車 1 把</span><span class="pnote">駕駛本人帶，不要放行李箱；出發前確認油量至少 3/4</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c1"><span><span class="pname">停車費／過路費</span><span class="qty">每車先備 NT$500</span><span class="pnote">零錢 NT$100＋百元鈔；ETC 先確認有餘額</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c2"><span><span class="pname">車用充電線</span><span class="qty">每車 2 條</span><span class="pnote">Type-C、Lightning 各 1 條，後座的人也要充</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c3"><span><span class="pname">手機架＋導航地址</span><span class="qty">每車 1 組</span><span class="pnote">故宮南院、旅館、阿里山停車場地址先存好，不要上路才查</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c4"><span><span class="pname">大瓶水</span><span class="qty">每車 2,000ml×1 桶</span><span class="pnote">或 600ml×6 瓶放後車廂，誰的水喝完馬上補</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c5"><span><span class="pname">大垃圾袋</span><span class="qty">每車 3 個</span><span class="pnote">吃完的飯糰包裝、飲料杯不要塞門邊</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c6"><span><span class="pname">面紙＋大包濕紙巾</span><span class="qty">每車各 1 包</span><span class="pnote">放前座伸手拿得到的地方</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c7"><span><span class="pname">暈車袋</span><span class="qty">每車 5 個</span><span class="pnote">山路前先發給會暈的人，不要等想吐才找</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c8"><span><span class="pname">薄荷糖／口香糖</span><span class="qty">每車 1 包</span><span class="pnote">暈車、想睡時用</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c9"><span><span class="pname">毛毯／頸枕</span><span class="qty">每車 1 組</span><span class="pnote">後座補眠用，清晨出發很需要</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c10"><span><span class="pname">簡易急救包</span><span class="qty">每車 1 包</span><span class="pnote">OK 繃、優碘棉片、彈性繃帶、止痛藥</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c11"><span><span class="pname">雨傘</span><span class="qty">每車 2 把</span><span class="pnote">市區下車用；上山還是穿雨衣</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="c12"><span><span class="pname">塑膠袋裝鞋</span><span class="qty">每車 3 個</span><span class="pnote">鞋子濕了／沾泥不要直接放車上</span></span></label></div>
+
+<div class="card"><h3>🧭 領隊帶<span class="who">只 1 人，先講好是誰</span></h3>
+<p style="color:var(--mut)">出發前在群組講清楚領隊是誰，不要大家都以為別人有帶。</p>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l0"><span><span class="pname">眠月線許可證紙本</span><span class="qty">列印 2 份</span><span class="pnote">1 份副聯投眠月線信箱、1 份隨身帶；手機再截圖備份 1 張</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l1"><span><span class="pname">6 人名單＋電話</span><span class="qty">1 份</span><span class="pnote">姓名、手機、緊急聯絡人，存在手機也印 1 張放車上</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l2"><span><span class="pname">住宿訂房資訊</span><span class="qty">截圖 1 份</span><span class="pnote">旅居文旅分館名稱、地址、停車方式、訂房編號，導航前先確認</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l3"><span><span class="pname">集合方案確認</span><span class="qty">出發前定案</span><span class="pnote">方案 A 09:00 集合／方案 B 09:30 集合，只能選一個，傳到群組</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l4"><span><span class="pname">鬧鐘提醒</span><span class="qty">設 3 個</span><span class="pnote">12:30 折返、15:00 回沼平、15:50 末班車，領隊手機先設好</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l5"><span><span class="pname">公費現金</span><span class="qty">建議每人先交 NT$1,000</span><span class="pnote">油錢、停車、門票先用公費付，記帳頁記 1 筆就好，少找錢</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l6"><span><span class="pname">備用頭燈</span><span class="qty">1 個</span><span class="pnote">有人忘記帶或壞掉馬上補</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l7"><span><span class="pname">備用暖暖包</span><span class="qty">6 包</span><span class="pnote">每人再多 1 包，山上比想像冷</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l8"><span><span class="pname">備用水＋行動糧</span><span class="qty">水 1,000ml＋能量棒 6 條</span><span class="pnote">有人帶不夠時補，不要等口渴才發現沒水</span></span></label>
+<label class="prepitem"><input type="checkbox" class="prepchk" data-prep="l9"><span><span class="pname">膠帶／束帶</span><span class="qty">各 1 份</span><span class="pnote">鞋底開口、背包帶斷掉時救急</span></span></label></div>
+
+<div class="card"><h3>許可與規定<span class="badge b-ok">已通過</span></h3><p>臺灣一葉蘭自然保留區許可證已申請通過。領隊印 2 份、每人帶身分證正本，副聯投眠月線信箱。不走營運中的祝山線，不偏離步道，垃圾全部帶下山。</p></div>
+<div class="card"><h3>還沒確認的事<span class="badge b-wait">待確認</span></h3><p>① 6 人同意 12:30 出發＋故宮南院嗎<br>② 旅居文旅哪一館、地址、停車<br>③ 兩台車誰開、哪裡集合、領隊是誰<br>④ Day 2 選方案 A（09:00 集合）還是 B（09:30 集合）<br>⑤ 1/1 晚餐店家元旦有沒有開</p></div>
 </section>
 
-<section class="panel" id="panel-list"><h2>清單</h2><p class="lead">打勾會存在這支手機裡，關掉再開還在。</p>
+<section class="panel" id="panel-list"><h2>✅ 清單打勾</h2><p class="lead"><b>這頁功能：</b>出發前最後確認，有做完就打勾。詳細帶什麼、多少在🎒行前準備。打勾會存在這支手機裡，關掉再開還在。</p>
 <div class="card"><h3>出發前打勾</h3><div class="progress"><i id="bar"></i></div><p id="prog" style="color:var(--mut);font-size:14px"></p><div id="checks"></div>
 <div class="field" style="margin-top:14px"><label for="newCheck">新增清單項目</label>
 <input type="text" id="newCheck" placeholder="例如：帶充電線"></div>
@@ -222,7 +316,7 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 </section>
 
 
-<section class="panel" id="panel-money"><h2>旅費記帳</h2>
+<section class="panel" id="panel-money"><h2>🧾 記帳分帳</h2>
 <p class="lead">誰先付、跟誰分，記下來自動算誰該給誰。後台是 Google 試算表：可從試算表讀取；寫入需先部署 Apps Script（見 Code.gs），未設定時先存這支手機。</p>
 <div class="stats"><div class="stat"><small>總花費</small><b id="mTotal">NT$0</b></div>
 <div class="stat"><small>每人平均</small><b id="mAvg">NT$0</b></div>
@@ -282,7 +376,7 @@ const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // state = { currentId, trips:[{id,name,start,end,members:[],itinerary:[{date,time,title,note}],
 //                              expenses:[{item,amt,payer,split:[idx]}], checklist:[{text,done}]}] }
 // 對應試算表分頁：trips / itinerary / expenses / checklist（欄位見 Code.gs 的 setup()）
-const DEFAULT_CHECKLIST=['確認 6 人同意 12:30 出發與故宮南院','確認旅居文旅分館、地址與停車','兩台車駕駛與集合點講好','印出眠月線許可證＋帶證件','頭燈、行動電源充滿','保暖衣物、毛帽、手套','防風防水外套、雨衣','登山鞋、厚襪','1/2 早餐與登山糧食（1/1 晚買）','飲水帶夠','個人藥品、衛生紙','出發前看天氣與路況'];
+const DEFAULT_CHECKLIST=['身分證正本 1 張放錢包（不要只帶照片）','現金 NT$1,000＋零錢、悠遊卡儲值至少 NT$200','領隊：許可證列印 2 份＋手機截圖','頭燈 1 個＋備用電池／充電線，前一晚充滿','防水防風外套、保暖中層、毛帽、手套、圍巾','登山鞋穿舊的、厚襪 2 雙（穿1備1）','水 1,500ml＋保溫瓶熱水 500ml','飯糰 2 個＋能量棒 2 條（1/1 晚買，6人共12個）','暖暖包 2 包、雨衣 1 件（不是只有傘）','行動電源 10,000mAh 充滿＋充電線','衛生紙、濕紙巾、垃圾袋 2 個','護唇膏、防曬、暈車藥（上山前30分鐘吃）','換洗衣物 1 套＋盥洗用品','確認旅館分館地址與停車、兩台車駕駛與集合點','確認 Day2 方案 A 09:00／B 09:30 集合，只選一個','每車：車鑰匙、油量3/4、停車費NT$500、暈車袋5個','出發前看天氣與路況、設12:30折返鬧鐘'];
 function defaultTrip(){
   let names=['我','朋友2','朋友3','朋友4','朋友5','朋友6'],exps=[];
   try{const n=JSON.parse(localStorage.getItem('mianyueNames'));if(Array.isArray(n)&&n.length===6)names=n}catch(e){}
@@ -310,6 +404,8 @@ function saveState(){try{localStorage.setItem('tripAppV2',JSON.stringify(state))
 // 舊版時間遷移：Day2 改晚出發
 try{const _d=state.trips.find(t=>t.id==='chiayi-mianyue-20270101');
 if(_d&&_d.itinerary.some(i=>i.time==='05:30')){_d.itinerary=defaultTrip().itinerary;saveState()}}catch(e){}
+try{const _c=state.trips.find(t=>t.id==='chiayi-mianyue-20270101');
+if(_c&&_c.checklist.some(c=>c.text==='頭燈、行動電源充滿')){_c.checklist=DEFAULT_CHECKLIST.map(text=>({text,done:false}));saveState()}}catch(e){}
 const trip=()=>state.trips.find(t=>t.id===state.currentId)||state.trips[0];
 const isDefault=()=>trip().id==='chiayi-mianyue-20270101';
 
@@ -403,6 +499,25 @@ $('#ntCreate').onclick=()=>{
   ['ntName','ntStart','ntEnd','ntMembers'].forEach(id=>$('#'+id).value='');
   sheetWrite('addTrip',{trip:{id:t.id,name,start,end,members:members.join(',')}});
   
+
+// 功能分配地圖跳轉 + 行前準備打勾
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
+  const t=document.querySelector('nav.tabs button[data-tab="'+b.dataset.goto+'"]');if(t)t.click()});
+(function(){
+  let done=[];try{done=JSON.parse(localStorage.getItem('tripPrepChecks'))||[]}catch(e){}
+  const boxes=[...document.querySelectorAll('.prepchk')];
+  function paint(){
+    boxes.forEach(c=>{c.checked=done.includes(c.dataset.prep);
+      c.closest('.prepitem').classList.toggle('done',c.checked)});
+    const n=boxes.filter(c=>c.checked).length;
+    const bar=document.querySelector('#prepBar'),prog=document.querySelector('#prepProg');
+    if(bar)bar.style.width=(boxes.length?n/boxes.length*100:0)+'%';
+    if(prog)prog.textContent='打包進度 '+n+' / '+boxes.length+(n===boxes.length?'，全部帶齊，可以出發了 🎉':'');
+  }
+  boxes.forEach(c=>c.onchange=()=>{done=c.checked?[...done,c.dataset.prep]:done.filter(x=>x!==c.dataset.prep);
+    try{localStorage.setItem('tripPrepChecks',JSON.stringify(done))}catch(e){}paint()});
+  paint();
+})();
 renderAll();
 };
 
