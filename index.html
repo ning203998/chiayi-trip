@@ -1,1 +1,469 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>嘉義小旅行・2027 元旦</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#303c35;font:16px/1.7 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px}header{background:#dce5d6;border-radius:24px;padding:32px}h1{font-size:clamp(32px,7vw,52px);line-height:1.15;margin:12px 0}small{letter-spacing:2px}article{background:white;border-radius:16px;padding:20px;margin:12px 0;display:grid;grid-template-columns:100px 1fr;gap:12px}h2,h3,p{margin:0 0 8px}h2{margin-top:30px}time{font-weight:700;color:#526b53}a{color:#365c42}button,.btn{display:inline-block;border:0;background:#45624b;color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font:inherit;cursor:pointer}label{display:block;padding:9px;border-bottom:1px solid #ddd}input{accent-color:#45624b}footer{font-size:13px;color:#657168;margin-top:25px}@media(max-width:450px){main{padding:14px}article{grid-template-columns:78px 1fr;padding:14px}}@media print{button,.btn{display:none}}</style><main><header><small>2027 / 01 / 01–02 ・ 6 人旅行</small><h1>嘉義小旅行<br>元旦散步，隔天上山</h1><p>屏東出發 → 故宮南院 → 嘉義市 → 眠月線</p><button onclick="if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(()=>{})}else{window.print()}">分享／列印行程</button></header><h2>01.01 星期五 · 嘉義散步</h2><article><time>12:30</time><div><h3>屏東出發</h3><p>先吃午餐，假日車程預留 2–2.5 小時。</p></div></article><article><time>14:30–16:45</time><div><h3>故宮南院</h3><p>常設展、郵票展、至善湖拍照。元旦免費及展覽資訊請以館方公告為準；若塞車則縮短戶外行程。</p><a href="https://south.npm.gov.tw/">館方資訊</a> · <a href="https://www.google.com/maps/search/?api=1&query=故宮南院">導航</a></div></article><article><time>17:30</time><div><h3>旅居文旅</h3><p>入住、放行李。分館待確認。</p></div></article><article><time>18:00–19:30</time><div><h3>文化路夜市</h3><p>火雞肉飯、砂鍋魚頭、涼麵、豆花。六人自由分食。</p><a href="https://www.google.com/maps/search/?api=1&query=嘉義文化路夜市">導航</a></div></article><article><time>19:30–20:00</time><div><h3>超商補給</h3><p>買早餐、飲水、登山糧食。</p></div></article><article><time>20:00–21:30</time><div><h3>回旅館休息</h3><p>洗澡、整理裝備、早點睡。</p></div></article><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=屏東市&destination=嘉義文化路夜市&waypoints=故宮南院&travelmode=driving">開啟全程導航</a><h2>01.02 星期六 · 眠月線</h2><article><time>05:30</time><div><h3>出發前往阿里山</h3><p>登山時間與集合地點待確認。出發前確認步道開放、入山及相關許可、天氣與交通。</p></div></article><h2>出發前打勾</h2><section id="checks"></section><footer>行程時間為預估，依交通、天氣及團員狀況彈性調整。此頁為離線行程檔，尚未發布至公開網站。</footer></main><script>const items=['確認六人是否同意故宮南院','確認旅館分館及停車','確認眠月線相關許可與開放狀況','早餐、飲水、行動糧','頭燈與備用電力','保暖衣物、手套、雨具','登山鞋及個人用品'];items.forEach((s,i)=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';try{c.checked=localStorage.getItem('trip'+i)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('trip'+i,c.checked?'1':'0')}catch(e){}};l.append(c,' '+s);document.querySelector('#checks').append(l)})</script></html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>嘉義・眠月線小旅行｜2027/01/01–01/02</title>
+<meta name="description" content="6人2車，元旦嘉義散步，隔天眠月線。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#173b3a;--mut:#5d7a78;--teal:#14707a;--teal2:#0d5a63;--line:#d7e7e7;--soft:#e3f0f0;--amber:#fff3d6;--amberink:#8a5a00;--green:#e4f3e6;--greenink:#27633a;--red:#fde8e4;--redink:#9c3423}
+body{margin:0;background:linear-gradient(180deg,#e8f4f6,#f4f9f8 420px);color:var(--ink);font:16px/1.65 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:14px 14px 48px}a{color:var(--teal2);text-underline-offset:3px}
+.hero{border-radius:26px;overflow:hidden;background:#cfe8ec;box-shadow:0 10px 30px rgba(20,90,100,.14)}
+.hero svg{display:block;width:100%;height:auto}.hero-in{padding:20px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.25),#fff)}
+.kicker{font-size:13px;letter-spacing:2.5px;color:var(--teal);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(30px,8vw,44px);line-height:1.18;letter-spacing:1px}.sub{color:var(--mut);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:var(--soft);color:var(--teal2);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}.chip.warn{background:var(--amber);color:var(--amberink)}
+nav.tabs{position:sticky;top:8px;z-index:20;display:flex;gap:6px;background:rgba(227,240,240,.93);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:6px;margin:16px 0}
+nav.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:15px;padding:10px 2px;border-radius:13px;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(20,90,100,.14)}
+section.panel{display:none}section.panel.on{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+h2{font-size:26px;margin:8px 2px 2px;letter-spacing:1px}.lead{color:var(--mut);margin:0 2px 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 16px rgba(20,90,100,.06)}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:4px 0;color:#33514f}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:2px;margin-left:6px}
+.b-ok{background:var(--green);color:var(--greenink)}.b-wait{background:var(--amber);color:var(--amberink)}.b-hot{background:var(--red);color:var(--redink)}
+.big{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:center}
+.big .place{font-size:24px;font-weight:800;line-height:1.3}.big .time{font-size:30px;font-weight:800}.big small{color:var(--mut);display:block}.arrow{color:var(--teal);font-size:22px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:6px 0}.kv span:first-child{color:var(--mut)}.kv b{text-align:right}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;color:#2c5552;margin-top:12px}.note.warn{background:var(--amber);color:#6d4c08}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linkbtn{display:block;background:var(--soft);border-radius:14px;padding:13px 14px;text-decoration:none;font-weight:700;color:var(--teal2)}
+.linkbtn small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.daysel{display:flex;gap:8px;margin:4px 0 6px}
+.daysel button{flex:1;border:1px solid var(--line);background:#fff;color:var(--mut);font:inherit;font-weight:800;font-size:16px;border-radius:16px;padding:12px 4px;cursor:pointer;line-height:1.35}
+.daysel button small{display:block;font-size:13px;font-weight:600}.daysel button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.day{display:none}.day.on{display:block;animation:fade .25s}
+.tl{position:relative;margin:6px 0 0 8px;padding-left:22px}.tl:before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--teal),#bcdcdc)}
+.stop{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 4px 14px rgba(20,90,100,.05)}
+.stop:before{content:"";position:absolute;left:-23px;top:20px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.stop.key:before{background:var(--teal)}.stop time{font-weight:800;color:var(--teal2)}
+.stop h3{margin:2px 0 4px;font-size:18px}.stop p{margin:3px 0;color:#33514f}.stop .go{font-size:14px;font-weight:700}
+label.chk{display:flex;gap:11px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+label.chk:last-child{border-bottom:0}label.chk input{width:21px;height:21px;margin-top:2px;accent-color:var(--teal);flex:none}
+label.chk.done span{color:var(--mut);text-decoration:line-through}
+.progress{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 4px}.progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+.btnrow{display:flex;gap:10px;margin-top:14px}.btn{flex:1;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-align:center;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal2);border:1px solid var(--line)}
+footer{color:var(--mut);font-size:13.5px;margin:26px 4px 0;line-height:1.7}
+
+nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}nav.tabs button{min-width:82px}
+.field{margin:12px 0}.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text],.field input[type=number],.field input[type=date],.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 13px;font:inherit;background:#fbfdfe;color:var(--ink)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.people label{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:11px;padding:9px 10px;font-size:14.5px;cursor:pointer}
+.people input{width:18px;height:18px;accent-color:var(--teal)}
+.names{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.names input{border:1px solid var(--line);border-radius:11px;padding:10px;font:inherit;width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 10px;text-align:center}
+.stat small{color:var(--mut);display:block}.stat b{font-size:20px}
+.exp{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.exp:last-child{border-bottom:0}.exp .amt{font-weight:800;white-space:nowrap}.exp small{color:var(--mut);display:block}
+.del{border:0;background:var(--red);color:var(--redink);border-radius:9px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-top:5px}
+.bal{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line)}.bal:last-child{border-bottom:0}
+.pos{color:var(--greenink);font-weight:800}.neg{color:var(--redink);font-weight:800}
+.settle{background:var(--soft);border-radius:13px;padding:11px 13px;margin:8px 0;font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:18px 0}
+.tripbar{display:flex;gap:10px;align-items:center}.tripbar select{flex:1;border:1px solid var(--line);border-radius:13px;padding:12px;font:inherit;font-weight:700;background:#fff;color:var(--ink)}
+.tripbar .btn{flex:none;padding:12px 16px}
+#syncStatus{color:var(--mut);font-size:13.5px;margin:8px 2px 0}
+@media(max-width:430px){.big .place{font-size:20px}.big .time{font-size:25px}nav.tabs button{font-size:14px}}
+@media print{nav.tabs,.btnrow{display:none}section.panel,.day{display:block}}
+</style></head><body><main>
+<header class="hero">
+<svg viewBox="0 0 760 240" role="img" aria-label="阿里山森林與眠月線鐵道插畫"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ef"/><stop offset="1" stop-color="#eef8f3"/></linearGradient></defs>
+<rect width="760" height="240" fill="url(#sky)"/><circle cx="640" cy="52" r="30" fill="#fff3c4"/><circle cx="640" cy="52" r="44" fill="#fff3c4" opacity=".35"/>
+<path d="M0 170 L150 78 L300 168 L430 66 L580 164 L760 84 L760 240 L0 240Z" fill="#7fb5ad"/>
+<path d="M0 205 L190 118 L360 202 L520 112 L760 196 L760 240 L0 240Z" fill="#3e7d72"/>
+<g fill="#26594f"><path d="M70 240 l16-58 16 58Z"/><path d="M120 240 l13-46 13 46Z"/><path d="M600 240 l16-60 16 60Z"/><path d="M655 240 l13-46 13 46Z"/><path d="M700 240 l15-54 15 54Z"/></g>
+<path d="M180 240 Q380 176 560 240" stroke="#5b4632" stroke-width="7" fill="none"/><path d="M180 240 Q380 176 560 240" stroke="#d9c7a7" stroke-width="2.5" stroke-dasharray="10 8" fill="none"/>
+<g><rect x="330" y="168" width="96" height="34" rx="9" fill="#b94725"/><rect x="340" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><rect x="364" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><rect x="388" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><circle cx="352" cy="206" r="8" fill="#333"/><circle cx="404" cy="206" r="8" fill="#333"/></g></svg>
+<div class="hero-in"><div class="kicker" id="heroKicker">2027-01-01 – 2027-01-02</div>
+<h1 id="heroTitle">嘉義・眠月線小旅行</h1>
+<p class="sub" id="heroSub">元旦先散步吃好吃的，隔天上山走眠月線。希望能有美好回憶。</p>
+<div class="chips" id="heroChips"><span class="chip">6 人</span><span class="chip">2 台車自駕</span><span class="chip">屏東出發</span><span class="chip">許可證已通過 ✓</span><span class="chip warn">出發時間待大家確認</span></div></div></header>
+
+
+<div class="card"><div class="tripbar"><select id="tripSel" aria-label="選擇旅行"></select>
+<button class="btn" id="newTripBtn">＋ 新增旅行</button></div>
+<p id="syncStatus"></p>
+<div id="newTripForm" style="display:none">
+<div class="field"><label for="ntName">旅行名稱</label><input type="text" id="ntName" placeholder="例如：台南吃吃喝喝"></div>
+<div class="grid2"><div class="field"><label for="ntStart">出發日期</label><input type="date" id="ntStart"></div>
+<div class="field"><label for="ntEnd">結束日期</label><input type="date" id="ntEnd"></div></div>
+<div class="field"><label for="ntMembers">成員（用逗號分開）</label><input type="text" id="ntMembers" placeholder="我, 寶貝, 家萱"></div>
+<p id="ntErr" style="color:var(--redink);font-weight:700"></p>
+<div class="btnrow"><button class="btn" id="ntCreate">建立旅行</button><button class="btn ghost" id="ntCancel">取消</button></div>
+<p style="color:var(--mut);font-size:13.5px">新旅行的行程、清單、記帳會跟其他趟分開存；設定好 Apps Script 後也會寫進試算表後台，之後一直延續用。</p>
+</div></div>
+<nav class="tabs" aria-label="行程分頁">
+<button data-tab="stay" class="on">🚗 住宿交通</button><button data-tab="days">🗓 每日行程</button><button data-tab="prep">🎒 行前準備</button><button data-tab="list">✅ 清單</button><button data-tab="money">🧾 記帳</button></nav>
+
+<section class="panel on" id="panel-stay"><h2>住宿交通</h2>
+<p class="lead">去程慢慢開、回程不趕路。黃色標籤＝還沒跟大家確認，先不要當定案。</p>
+<div class="card"><div class="big"><div><span class="place">屏東</span><small>集合出發</small><span class="time">12:30</span></div><div class="arrow">🚗<br>→</div><div><span class="place">故宮南院</span><small>嘉義太保</small><span class="time">14:30</span></div></div><hr class="sep">
+<div class="kv"><span>出發時間</span><b>1/1 12:30（建議）<span class="badge b-wait">待確認</span></b></div>
+<div class="kv"><span>車程預留</span><b>約 2–2.5 小時</b></div>
+<div class="kv"><span>午餐</span><b>出發前在屏東吃，或車上吃</b></div>
+<div class="note">北上路段元旦未列壅塞，不用提早出發；出發前再看一次即時路況。兩台車先約好中途休息點，山路那段換不暈車的人開。</div></div>
+
+<div class="card"><h3>今晚住宿<span class="badge b-ok">已訂</span></h3><p><b>旅居文旅嘉義館</b>，1/1 入住一晚。</p>
+<div class="kv"><span>預計抵達</span><b>約 17:30 放行李</b></div>
+<div class="kv"><span>分館／地址／停車</span><b><span class="badge b-wait">待確認</span></b></div>
+<div class="note warn">導航前先確認是哪一館、地址與停車方式，不要直接搜「旅居文旅」就開過去。</div>
+<div class="btnrow"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%E6%97%85%E5%B1%85%E6%96%87%E6%97%85%E5%98%89%E7%BE%A9%E9%A4%A8">地圖搜尋</a></div></div>
+
+<div class="card"><div class="big"><div><span class="place">嘉義</span><small>1/2 清晨出發</small><span class="time">05:30</span></div><div class="arrow">⛰️<br>→</div><div><span class="place">阿里山</span><small>沼平站起走</small><span class="time">約 08:30</span></div></div><hr class="sep">
+<div class="kv"><span>起床</span><b>04:50</b></div><div class="kv"><span>早餐</span><b>前一晚先買好，車上吃</b></div>
+<div class="kv"><span>沼平線末班車</span><b>沼平 → 阿里山 15:50<span class="badge b-hot">最重要</span></b></div>
+<div class="note warn">回程末班是 <b>15:50</b>，不是 16:00。寧可早點折返，也不要賭最後一班。</div></div>
+
+<div class="card"><h3>實用連結</h3><div class="grid2">
+<a class="linkbtn" href="https://south.npm.gov.tw/">故宮南院<small>館方公告與開放時間</small></a>
+<a class="linkbtn" href="https://www.google.com/maps/search/?api=1&query=%E6%95%85%E5%AE%AE%E5%8D%97%E9%99%A2">故宮南院導航<small>Google 地圖</small></a>
+<a class="linkbtn" href="https://www.google.com/maps/search/?api=1&query=%E5%98%89%E7%BE%A9%E6%96%87%E5%8C%96%E8%B7%AF%E5%A4%9C%E5%B8%82">文化路夜市<small>晚餐散步</small></a>
+<a class="linkbtn" href="https://afrch.forest.gov.tw/0000708">阿里山林鐵<small>沼平線時刻表</small></a>
+</div></div></section>
+
+<section class="panel" id="panel-days"><h2>每日行程</h2>
+<p class="lead">時間都是預估，塞車就縮短戶外行程，不用趕。</p>
+<div class="daysel"><button data-day="d1" class="on">Day 1<small>01/01（五）嘉義散步</small></button><button data-day="d2">Day 2<small>01/02（六）眠月線</small></button></div>
+
+<div class="day on" id="d1"><div class="tl">
+<article class="stop"><time>11:00</time><h3>午餐先吃飽</h3><p>在屏東吃完再出發，或買上車吃。不要餓著開長途。</p></article>
+<article class="stop key"><time>12:30</time><span class="badge b-wait">待大家確認</span><h3>屏東出發 🚗🚗</h3><p>6 人 2 台車，北上往嘉義。先講好領隊車與休息站，免得走散。</p></article>
+<article class="stop key"><time>14:30–16:45</time><span class="badge b-wait">待大家確認</span><h3>故宮南院</h3><p>1/1 免費入館日，展廳 09:00–18:00（以館方公告為準）。看展＋至善湖拍照，慢慢逛約 2 小時剛好。</p><a class="go" href="https://www.google.com/maps/search/?api=1&query=%E6%95%85%E5%AE%AE%E5%8D%97%E9%99%A2">導航 →</a></article>
+<article class="stop"><time>17:30</time><h3>旅居文旅嘉義館入住</h3><p>放行李、休息一下。分館與停車待確認。</p></article>
+<article class="stop key"><time>18:00–19:30</time><h3>文化路夜市晚餐 🍚</h3><p>六個人分食最划算。口袋名單首選：<b>林聰明沙鍋魚頭</b>；備案慶昇小館。飲料：源興御香屋。甜點：阿娥豆漿豆花。雞肉飯可吃郭家／阿宏師。</p><p>⚠️ 元旦營業時間多半未公告，到了先看有沒有開，沒開就夜市隨意吃。</p><a class="go" href="https://www.google.com/maps/search/?api=1&query=%E6%9E%97%E8%81%B0%E6%98%8E%E6%B2%99%E9%8D%8B%E9%AD%9A%E9%A0%AD">林聰明導航 →</a></article>
+<article class="stop"><time>19:30–20:00</time><h3>超商補給</h3><p>買 1/2 早餐、飲水、登山糧食（飯糰、麵包、能量棒）。清晨不要繞進市區買早餐。</p></article>
+<article class="stop"><time>20:00 後</time><h3>回旅館，早點休息 🌙</h3><p>洗澡、整理裝備、把隔天衣服放床邊。04:50 要起床，今晚不熬夜。</p></article>
+</div><div class="card"><h3>今晚住宿</h3><p>旅居文旅嘉義館（第 1 晚）</p></div></div>
+
+<div class="day" id="d2"><div class="tl">
+<article class="stop"><time>04:50</time><h3>起床、退房</h3><p>穿好保暖層，頭燈放口袋。早餐帶上車吃。</p></article>
+<article class="stop key"><time>05:30</time><h3>出發前往阿里山 ⛰️</h3><p>山路彎，怕暈車的坐前座、少滑手機。天還沒亮，開慢一點。</p></article>
+<article class="stop"><time>約 07:50–08:10</time><h3>抵達阿里山、停車</h3><p>上廁所、補水、確認許可證與證件都在身上。</p></article>
+<article class="stop key"><time>08:30–09:00</time><h3>沼平站集合，開始走眠月線</h3><p>臺灣一葉蘭自然保留區許可證已通過 ✓。把許可證副聯投進眠月線信箱，證件隨身帶。</p></article>
+<article class="stop"><time>上午</time><h3>塔山 → 眠月 → 石猴</h3><p>全程來回約 18 公里、6–8 小時，依大家體力調整。廁所在塔山、眠月、石猴站。不要走還在營運的祝山線。</p></article>
+<article class="stop key"><time>最晚 12:40</time><span class="badge b-hot">折返底線</span><h3>石猴折返</h3><p>12:40 還沒到石猴就直接折返。體力不夠的人可在塔山站先休息等大家。</p></article>
+<article class="stop key"><time>15:50</time><span class="badge b-hot">末班車</span><h3>沼平 → 阿里山末班車</h3><p>錯過就得走回去。目標 15:20 前回到沼平站，留緩衝。</p></article>
+<article class="stop"><time>傍晚</time><h3>下山、回家</h3><p>累了就中途休息吃東西，不要硬撐開車。平安到家最重要。</p></article>
+</div><div class="card"><h3>天氣提醒 ❄️</h3><p>阿里山 1/2 約 3–8°C，體感更冷，山上跟嘉義市完全是兩個世界。帽子、手套、防風防水外套、雨具都要帶。出發前一天再看一次最新預報。</p></div></div>
+
+<div class="card"><h3>我新增的行程</h3><div id="itinList"></div>
+<hr class="sep"><h3>新增行程</h3>
+<div class="grid2"><div class="field"><label for="itDate">日期</label><input type="date" id="itDate"></div>
+<div class="field"><label for="itTime">時間</label><input type="text" id="itTime" placeholder="例如：14:30"></div></div>
+<div class="field"><label for="itTitle">去哪／做什麼</label><input type="text" id="itTitle" placeholder="例如：文化路夜市晚餐"></div>
+<div class="field"><label for="itNote">備註（可留空）</label><input type="text" id="itNote" placeholder="例如：先訂位、帶傘"></div>
+<p id="itErr" style="color:var(--redink);font-weight:700"></p>
+<div class="btnrow"><button class="btn" id="addItin">＋ 加入行程</button></div></div>
+</section>
+
+<section class="panel" id="panel-prep"><h2>行前準備</h2><p class="lead">山上冷、路長，準備好就不狼狽。</p>
+<div class="card"><h3>穿什麼</h3><p>保暖中層＋防風防水外套、毛帽、手套、厚襪、好走的登山鞋。嘉義市約 13–21°C，阿里山 3–8°C，兩套溫度都要顧。</p></div>
+<div class="card"><h3>帶什麼</h3><p>頭燈（清晨與隧道用）、行動電源、飲水、行動糧、雨衣、衛生紙、個人藥品、身分證件、許可證影本。</p></div>
+<div class="card"><h3>許可與規定<span class="badge b-ok">已通過</span></h3><p>臺灣一葉蘭自然保留區許可證已申請通過。印出許可證、帶證件，副聯投眠月線信箱。不走營運中的祝山線，不偏離步道。</p></div>
+<div class="card"><h3>還沒確認的事<span class="badge b-wait">待確認</span></h3><p>① 6 人是否同意 12:30 出發＋故宮南院<br>② 旅居文旅分館地址與停車<br>③ 兩台車誰開、集合點<br>④ 1/1 晚餐店家元旦有沒有開</p></div>
+<div class="card"><h3>小撇步</h3><p>・前一晚把登山包放門口，早上抓了就走。<br>・水帶夠，山上補水點少。<br>・拍照停下來拍，不要邊走邊滑手機，鐵道段注意腳下。<br>・怕高的人走中間，前後都有人陪。</p></div>
+</section>
+
+<section class="panel" id="panel-list"><h2>清單</h2><p class="lead">打勾會存在這支手機裡，關掉再開還在。</p>
+<div class="card"><h3>出發前打勾</h3><div class="progress"><i id="bar"></i></div><p id="prog" style="color:var(--mut);font-size:14px"></p><div id="checks"></div>
+<div class="field" style="margin-top:14px"><label for="newCheck">新增清單項目</label>
+<input type="text" id="newCheck" placeholder="例如：帶充電線"></div>
+<div class="btnrow"><button class="btn ghost" id="addCheck">＋ 加入清單</button></div>
+<div class="btnrow"><button class="btn" id="shareBtn">分享行程</button><button class="btn ghost" onclick="window.print()">列印</button></div></div>
+</section>
+
+
+<section class="panel" id="panel-money"><h2>旅費記帳</h2>
+<p class="lead">誰先付、跟誰分，記下來自動算誰該給誰。後台是 Google 試算表：可從試算表讀取；寫入需先部署 Apps Script（見 Code.gs），未設定時先存這支手機。</p>
+<div class="stats"><div class="stat"><small>總花費</small><b id="mTotal">NT$0</b></div>
+<div class="stat"><small>每人平均</small><b id="mAvg">NT$0</b></div>
+<div class="stat"><small>記帳筆數</small><b id="mCount">0 筆</b></div></div>
+
+<div class="card"><h3>成員名字</h3><p>先改成大家的名字，之後選付款人比較清楚。</p>
+<div class="names" id="nameInputs"></div></div>
+
+<div class="card"><h3>新增一筆花費</h3>
+<div class="field"><label for="eItem">消費項目</label><input type="text" id="eItem" placeholder="例如：林聰明晚餐、油錢、門票"></div>
+<div class="field"><label for="eAmt">金額（NT$）</label><input type="number" id="eAmt" inputmode="decimal" min="0" placeholder="例如：1200"></div>
+<div class="field"><label for="ePayer">誰先付的</label><select id="ePayer"></select></div>
+<div class="field"><label>跟誰分（預設全部分）</label><div class="people" id="splitBox"></div></div>
+<div class="btnrow"><button class="btn" id="addExp">＋ 加入記帳</button></div>
+<p id="eErr" style="color:var(--redink);font-weight:700"></p></div>
+
+<div class="card"><h3>花費明細</h3><div id="expList"><p class="empty">還沒有記帳，第一筆從晚餐開始 🍚</p></div>
+<div class="btnrow"><button class="btn ghost" id="syncBtn">☁️ 從試算表同步</button><button class="btn ghost" id="exportCsv">匯出 CSV</button><button class="btn ghost" id="clearExp">清空全部</button></div></div>
+
+<div class="card"><h3>每人結算</h3><div id="balList"></div>
+<h3 style="margin-top:18px">誰給誰</h3><div id="settleList"><p class="empty">記帳後這裡會算好怎麼還錢</p></div></div>
+</section>
+<footer>行程時間為預估，依交通、天氣與大家狀況彈性調整；故宮南院開放、林鐵時刻與步道狀況以官方公告為準。黃色「待確認」項目確認後記得更新這頁。這頁可重複使用：上方「新增旅行」建立新趟，行程／清單／記帳各自獨立；後台試算表分頁為 trips、itinerary、expenses、checklist。</footer>
+</main><script>
+// ===== 後台設定 =====
+// 試算表（後台）ID：讀取走 gviz（試算表需開啟「知道連結的人可檢視」）
+const SHEET_ID='1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4';
+// 寫入限制：靜態網頁（GitHub Pages）沒有登入身分，無法直接寫入 Google 試算表。
+// 必須部署同資料夾的 Code.gs 為 Apps Script 網頁應用程式（以擁有者身分執行），
+// 把部署後的 /exec 網址貼到這裡，新增旅行／行程／記帳／清單才會同步寫進試算表。
+// 留空 = 只存這支手機的 localStorage（功能照常，只是不同步、換手機看不到）。
+const APPS_SCRIPT_URL='';
+
+const $=id=>document.querySelector(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'NT$'+Math.round(n).toLocaleString('zh-TW');
+const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+// ===== 資料模型（可延續使用：多趟旅行共用同一份資料）=====
+// state = { currentId, trips:[{id,name,start,end,members:[],itinerary:[{date,time,title,note}],
+//                              expenses:[{item,amt,payer,split:[idx]}], checklist:[{text,done}]}] }
+// 對應試算表分頁：trips / itinerary / expenses / checklist（欄位見 Code.gs 的 setup()）
+const DEFAULT_CHECKLIST=['確認 6 人同意 12:30 出發與故宮南院','確認旅居文旅分館、地址與停車','兩台車駕駛與集合點講好','印出眠月線許可證＋帶證件','頭燈、行動電源充滿','保暖衣物、毛帽、手套','防風防水外套、雨衣','登山鞋、厚襪','1/2 早餐與登山糧食（1/1 晚買）','飲水帶夠','個人藥品、衛生紙','出發前看天氣與路況'];
+function defaultTrip(){
+  let names=['我','朋友2','朋友3','朋友4','朋友5','朋友6'],exps=[];
+  try{const n=JSON.parse(localStorage.getItem('mianyueNames'));if(Array.isArray(n)&&n.length===6)names=n}catch(e){}
+  try{const x=JSON.parse(localStorage.getItem('mianyueExpenses'));if(Array.isArray(x))exps=x}catch(e){}
+  const checklist=DEFAULT_CHECKLIST.map((text,i)=>{let done=false;try{done=localStorage.getItem('mianyue'+i)==='1'}catch(e){}return{text,done}});
+  return{id:'chiayi-mianyue-20270101',name:'嘉義・眠月線小旅行',start:'2027-01-01',end:'2027-01-02',
+    members:names,expenses:exps,checklist,
+    itinerary:[
+      {date:'2027-01-01',time:'12:30',title:'屏東出發（待大家確認）',note:'6 人 2 台車北上'},
+      {date:'2027-01-01',time:'14:30–16:45',title:'故宮南院（待大家確認）',note:'1/1 免費入館日'},
+      {date:'2027-01-01',time:'17:30',title:'旅居文旅嘉義館入住',note:'分館／停車待確認'},
+      {date:'2027-01-01',time:'18:00–19:30',title:'文化路夜市晚餐',note:'林聰明沙鍋魚頭首選'},
+      {date:'2027-01-02',time:'05:30',title:'出發前往阿里山',note:'04:50 起床，早餐車上吃'},
+      {date:'2027-01-02',time:'08:30–09:00',title:'沼平站集合，走眠月線',note:'許可證已通過，副聯投信箱'},
+      {date:'2027-01-02',time:'最晚 12:40',title:'石猴折返底線',note:'沒到就折返'},
+      {date:'2027-01-02',time:'15:50',title:'沼平 → 阿里山末班車',note:'目標 15:20 前回沼平站'}]};
+}
+let state;
+try{state=JSON.parse(localStorage.getItem('tripAppV2'))}catch(e){}
+if(!state||!Array.isArray(state.trips)||!state.trips.length){
+  const d=defaultTrip();state={currentId:d.id,trips:[d]};saveState();
+}
+function saveState(){try{localStorage.setItem('tripAppV2',JSON.stringify(state))}catch(e){}}
+const trip=()=>state.trips.find(t=>t.id===state.currentId)||state.trips[0];
+const isDefault=()=>trip().id==='chiayi-mianyue-20270101';
+
+// ===== 試算表同步 =====
+function syncStatus(msg){const el=$('#syncStatus');if(el)el.textContent=msg}
+async function sheetWrite(action,payload){
+  if(!APPS_SCRIPT_URL){syncStatus('💾 目前只存這支手機（尚未設定 Apps Script，無法寫入試算表）');return false}
+  try{
+    await fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action,...payload})});
+    syncStatus('☁️ 已送出同步到試算表（'+new Date().toLocaleTimeString('zh-TW')+'）');return true;
+  }catch(e){syncStatus('⚠️ 同步失敗，資料已存在這支手機，之後可再同步');return false}
+}
+// 讀取：gviz JSON。先試 expenses 分頁，沒有就讀第一個分頁（目前只有記帳表頭的那張）
+async function sheetReadExpenses(){
+  const urls=[
+    'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&sheet=expenses',
+    'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json'];
+  for(const url of urls){
+    try{
+      const txt=await(await fetch(url)).text();
+      const json=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+      const cols=json.table.cols.map(c=>(c.label||'').trim());
+      const rows=json.table.rows.map(r=>r.c.map(c=>c?(c.f??c.v??''):'')); 
+      if(cols.some(c=>/項目|金額/.test(c))||rows.length)return{cols,rows};
+    }catch(e){/* 試下一個 */}
+  }
+  return null;
+}
+async function syncFromSheet(){
+  syncStatus('☁️ 正在從試算表讀取記帳…');
+  const data=await sheetReadExpenses();
+  if(!data){syncStatus('⚠️ 讀不到試算表：請確認共用設定為「知道連結的人可檢視」');return}
+  const t=trip(),idx=name=>data.cols.findIndex(c=>c.includes(name));
+  const iTrip=idx('trip'),iItem=idx('項目'),iAmt=idx('金額'),iPayer=idx('付款'),iSplit=idx('分攤');
+  if(iItem<0||iAmt<0){syncStatus('⚠️ 試算表欄位對不上（需要「項目」「金額」欄），先跑 Code.gs 的 setup()');return}
+  const imported=[];
+  data.rows.forEach(r=>{
+    if(iTrip>=0&&r[iTrip]&&String(r[iTrip])!==t.id&&String(r[iTrip])!==t.name)return;
+    const item=String(r[iItem]||'').trim(),amt=parseFloat(String(r[iAmt]).replace(/[^0-9.]/g,''));
+    if(!item||!(amt>0))return;
+    let payer=t.members.indexOf(String(r[iPayer]||'').trim());if(payer<0)payer=0;
+    let split=t.members.map((_,i)=>i);
+    if(iSplit>=0&&r[iSplit]){const s=String(r[iSplit]).split(/[,、\/]/).map(x=>t.members.indexOf(x.trim())).filter(i=>i>=0);if(s.length)split=s}
+    imported.push({item,amt,payer,split});
+  });
+  if(imported.length){t.expenses=imported;saveState();renderMoney()}
+  syncStatus('☁️ 已從試算表同步 '+imported.length+' 筆記帳（'+new Date().toLocaleTimeString('zh-TW')+'）');
+}
+
+// ===== 分頁切換 =====
+const tabs=document.querySelectorAll('nav.tabs button');
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('on',p.id==='panel-'+b.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'})});
+const days=document.querySelectorAll('.daysel button');
+days.forEach(b=>b.onclick=()=>{days.forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.day').forEach(d=>d.classList.toggle('on',d.id===b.dataset.day))});
+
+// ===== 旅行切換 / 新增旅行 =====
+function renderHero(){
+  const t=trip();
+  $('#heroTitle').textContent=t.name;
+  $('#heroKicker').textContent=(t.start||'')+(t.end&&t.end!==t.start?' – '+t.end:'');
+  $('#heroSub').textContent=isDefault()?'元旦先散步吃好吃的，隔天上山走眠月線。希望能有美好回憶。':t.members.length+' 人一起出發，行程與記帳都在這頁。';
+  $('#heroChips').innerHTML='<span class="chip">'+t.members.length+' 人</span>'+
+    (isDefault()?'<span class="chip">2 台車自駕</span><span class="chip">屏東出發</span><span class="chip">許可證已通過 ✓</span><span class="chip warn">出發時間待大家確認</span>':'');
+  document.title=t.name+'｜旅行小幫手';
+  // 靜態詳細時間軸只屬於預設這趟；其他旅行顯示自己新增的行程
+  document.querySelectorAll('.daysel,.day').forEach(el=>el.style.display=isDefault()?'':'none');
+  const sel=$('#tripSel');sel.innerHTML='';
+  state.trips.forEach(tr=>{const o=document.createElement('option');o.value=tr.id;
+    o.textContent=tr.name+(tr.start?'（'+tr.start+'）':'');sel.append(o)});
+  sel.value=t.id;
+}
+$('#tripSel').onchange=e=>{state.currentId=e.target.value;saveState();renderAll()};
+$('#newTripBtn').onclick=()=>{$('#newTripForm').style.display='block';$('#ntName').focus()};
+$('#ntCancel').onclick=()=>{$('#newTripForm').style.display='none'};
+$('#ntCreate').onclick=()=>{
+  const name=$('#ntName').value.trim(),start=$('#ntStart').value,end=$('#ntEnd').value||start;
+  const members=$('#ntMembers').value.split(/[,、\n]/).map(s=>s.trim()).filter(Boolean);
+  const err=$('#ntErr');
+  if(!name){err.textContent='先填旅行名稱喔';return}
+  if(!start){err.textContent='選一下出發日期';return}
+  if(!members.length){err.textContent='至少填一位成員（用逗號分開）';return}
+  err.textContent='';
+  const t={id:uid(),name,start,end,members,itinerary:[],expenses:[],
+    checklist:[{text:'訂住宿與交通',done:false},{text:'確認集合時間與地點',done:false},{text:'看天氣、打包行李',done:false}]};
+  state.trips.push(t);state.currentId=t.id;saveState();
+  $('#newTripForm').style.display='none';
+  ['ntName','ntStart','ntEnd','ntMembers'].forEach(id=>$('#'+id).value='');
+  sheetWrite('addTrip',{trip:{id:t.id,name,start,end,members:members.join(',')}});
+  renderAll();
+};
+
+// ===== 行程（可新增，存本機＋同步試算表 itinerary 分頁）=====
+function renderItinerary(){
+  const t=trip(),box=$('#itinList');box.innerHTML='';
+  if(!t.itinerary.length){box.innerHTML='<p class="empty">還沒有行程，在下面新增第一個吧 🗓</p>';return}
+  const sorted=[...t.itinerary].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  let lastDate='';
+  sorted.forEach(it=>{
+    if(it.date!==lastDate){lastDate=it.date;const h=document.createElement('h3');
+      h.style.margin='16px 0 4px';h.textContent=it.date;box.append(h)}
+    const d=document.createElement('div');d.className='exp';
+    const left=document.createElement('div');
+    left.innerHTML='<b>'+esc(it.time)+'　'+esc(it.title)+'</b>'+(it.note?'<small>'+esc(it.note)+'</small>':'');
+    const del=document.createElement('button');del.className='del';del.textContent='刪除';
+    del.onclick=()=>{t.itinerary.splice(t.itinerary.indexOf(it),1);saveState();renderItinerary()};
+    d.append(left,del);box.append(d);
+  });
+}
+$('#addItin').onclick=()=>{
+  const t=trip(),date=$('#itDate').value,time=$('#itTime').value.trim(),
+        title=$('#itTitle').value.trim(),note=$('#itNote').value.trim(),err=$('#itErr');
+  if(!date){err.textContent='選一下日期';return}
+  if(!title){err.textContent='填一下要去哪／做什麼';return}
+  err.textContent='';
+  const item={date,time,title,note};t.itinerary.push(item);saveState();renderItinerary();
+  sheetWrite('addItinerary',{tripId:t.id,...item});
+  $('#itTime').value='';$('#itTitle').value='';$('#itNote').value='';$('#itTitle').focus();
+};
+
+// ===== 清單（每趟旅行各自一份）=====
+function renderChecklist(){
+  const t=trip(),box=$('#checks');box.innerHTML='';
+  const done=t.checklist.filter(c=>c.done).length;
+  $('#bar').style.width=(t.checklist.length?done/t.checklist.length*100:0)+'%';
+  $('#prog').textContent=done+' / '+t.checklist.length+' 完成'+(t.checklist.length&&done===t.checklist.length?'，可以出發了 🎉':'');
+  t.checklist.forEach((c,i)=>{
+    const l=document.createElement('label');l.className='chk'+(c.done?' done':'');
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=c.done;
+    cb.onchange=()=>{c.done=cb.checked;saveState();renderChecklist();
+      sheetWrite('toggleChecklist',{tripId:t.id,text:c.text,done:c.done})};
+    const sp=document.createElement('span');sp.textContent=c.text;l.append(cb,sp);box.append(l);
+  });
+}
+$('#addCheck').onclick=()=>{
+  const v=$('#newCheck').value.trim();if(!v)return;
+  trip().checklist.push({text:v,done:false});saveState();renderChecklist();
+  sheetWrite('addChecklist',{tripId:trip().id,text:v,done:false});
+  $('#newCheck').value='';
+};
+$('#shareBtn').onclick=async()=>{const data={title:document.title,text:trip().name,url:location.href};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);alert('連結已複製')}catch(e){alert(location.href)}}};
+
+// ===== 記帳分帳（成員數依旅行而定）=====
+function renderNames(){
+  const t=trip(),ni=$('#nameInputs');ni.innerHTML='';
+  t.members.forEach((nm,i)=>{const inp=document.createElement('input');inp.value=nm;inp.placeholder='成員'+(i+1);
+    inp.onchange=()=>{t.members[i]=inp.value.trim()||('成員'+(i+1));saveState();renderNames();renderMoney();renderHero()};
+    ni.append(inp)});
+  const sel=$('#ePayer'),cur=sel.value;sel.innerHTML='';
+  t.members.forEach((nm,i)=>{const o=document.createElement('option');o.value=i;o.textContent=nm;sel.append(o)});
+  if(cur!==''&&+cur<t.members.length)sel.value=cur;
+  const sb=$('#splitBox');sb.innerHTML='';
+  t.members.forEach((nm,i)=>{const l=document.createElement('label');const c=document.createElement('input');
+    c.type='checkbox';c.checked=true;c.value=i;c.className='splitChk';l.append(c,document.createTextNode(nm));sb.append(l)});
+}
+function renderMoney(){
+  const t=trip(),names=t.members,exps=t.expenses,N=names.length;
+  const total=exps.reduce((s,e)=>s+e.amt,0);
+  $('#mTotal').textContent=fmt(total);$('#mAvg').textContent=fmt(N?total/N:0);$('#mCount').textContent=exps.length+' 筆';
+  const list=$('#expList');list.innerHTML=exps.length?'':'<p class="empty">還沒有記帳，第一筆從晚餐開始 🍚</p>';
+  exps.forEach((e,idx)=>{const d=document.createElement('div');d.className='exp';
+    const left=document.createElement('div');const tt=document.createElement('b');tt.textContent=e.item;
+    const sm=document.createElement('small');
+    sm.textContent=(names[e.payer]||'?')+' 先付 · 分給 '+e.split.map(i=>names[i]||'?').join('、')+'（每人 '+fmt(e.amt/e.split.length)+'）';
+    const del=document.createElement('button');del.className='del';del.textContent='刪除';
+    del.onclick=()=>{exps.splice(idx,1);saveState();renderMoney()};
+    left.append(tt,sm,del);
+    const amt=document.createElement('div');amt.className='amt';amt.textContent=fmt(e.amt);
+    d.append(left,amt);list.append(d)});
+  const paid=Array(N).fill(0),share=Array(N).fill(0);
+  exps.forEach(e=>{if(paid[e.payer]!==undefined)paid[e.payer]+=e.amt;
+    e.split.forEach(i=>{if(share[i]!==undefined)share[i]+=e.amt/e.split.length})});
+  const bal=names.map((nm,i)=>({i,nm,paid:paid[i],share:share[i],net:paid[i]-share[i]}));
+  const bl=$('#balList');bl.innerHTML='';
+  bal.forEach(b=>{const d=document.createElement('div');d.className='bal';
+    const l=document.createElement('span');l.textContent=b.nm+'（付 '+fmt(b.paid)+'／應分 '+fmt(b.share)+'）';
+    const r=document.createElement('span');r.className=b.net>=0?'pos':'neg';
+    r.textContent=b.net>=0?'應收 '+fmt(b.net):'應付 '+fmt(-b.net);d.append(l,r);bl.append(d)});
+  const debt=bal.filter(b=>b.net<-0.5).map(b=>({nm:b.nm,amt:-b.net})).sort((a,b)=>b.amt-a.amt);
+  const cred=bal.filter(b=>b.net>0.5).map(b=>({nm:b.nm,amt:b.net})).sort((a,b)=>b.amt-a.amt);
+  const sl=$('#settleList');sl.innerHTML='';
+  if(!debt.length)sl.innerHTML='<p class="empty">'+(exps.length?'大家剛好打平，不用互相給錢 🎉':'記帳後這裡會算好怎麼還錢')+'</p>';
+  let di=0,ci=0;
+  while(di<debt.length&&ci<cred.length){const pay=Math.min(debt[di].amt,cred[ci].amt);
+    if(pay>=1){const d=document.createElement('div');d.className='settle';
+      d.textContent=debt[di].nm+' → 給 '+cred[ci].nm+'　'+fmt(pay);sl.append(d)}
+    debt[di].amt-=pay;cred[ci].amt-=pay;
+    if(debt[di].amt<0.5)di++;if(cred[ci].amt<0.5)ci++}
+}
+$('#addExp').onclick=()=>{
+  const t=trip(),item=$('#eItem').value.trim(),amt=parseFloat($('#eAmt').value),
+        payer=parseInt($('#ePayer').value,10),
+        split=[...document.querySelectorAll('.splitChk:checked')].map(c=>parseInt(c.value,10)),
+        err=$('#eErr');
+  if(!item){err.textContent='先填消費項目喔';return}
+  if(!(amt>0)){err.textContent='金額要大於 0';return}
+  if(!split.length){err.textContent='至少選一個人分';return}
+  err.textContent='';
+  t.expenses.push({item,amt,payer,split});saveState();renderMoney();
+  sheetWrite('addExpense',{tripId:t.id,date:new Date().toISOString().slice(0,10),item,amt,
+    payer:t.members[payer],split:split.map(i=>t.members[i]).join(',')});
+  $('#eItem').value='';$('#eAmt').value='';$('#eItem').focus()};
+$('#clearExp').onclick=()=>{const t=trip();
+  if(t.expenses.length&&confirm('確定清空這趟旅行的全部記帳？（試算表上的不會刪）')){
+    t.expenses=[];saveState();renderMoney()}};
+$('#exportCsv').onclick=()=>{
+  const t=trip(),rows=[['項目','金額','付款人','分攤者','每人分攤']];
+  t.expenses.forEach(e=>rows.push([e.item,e.amt,t.members[e.payer],
+    e.split.map(i=>t.members[i]).join('/'),Math.round(e.amt/e.split.length)]));
+  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=t.name+'記帳.csv';a.click();URL.revokeObjectURL(a.href)};
+$('#syncBtn').onclick=syncFromSheet;
+
+function renderAll(){renderHero();renderItinerary();renderChecklist();renderNames();renderMoney();
+  if(!APPS_SCRIPT_URL)syncStatus('💾 目前存這支手機；設定 Apps Script 後可同步試算表，點「從試算表同步」可讀取後台記帳')}
+renderAll();
+
+</script></body></html>
