@@ -393,7 +393,7 @@ body{overflow-x:hidden}
 <div class="stat"><small>記帳筆數</small><b id="mCount">0 筆</b></div></div>
 
 <div class="editbar"><b>✏️ 記帳（會變動的在試算表改）</b><p>記帳明細在試算表「expenses」分頁，也可用下方「從試算表同步」讀回來。</p><a href="https://docs.google.com/spreadsheets/d/1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4/edit" target="_blank" rel="noopener">在試算表修改「expenses」分頁 →</a></div><div class="card"><h3>成員名字</h3><p>先改成大家的名字，之後選付款人比較清楚。</p>
-<div class="names" id="nameInputs"></div><div class="btnrow"><button class="btn" id="addMemberBtn">＋ 新增成員</button><button class="btn ghost" id="delMemberBtn">－ 移除最後一位</button></div><p style="color:var(--mut);font-size:13.5px">人數不限，2 人、10 人都可以；改完會同步到試算表「成員」分頁，在試算表加減名字重新整理也會變。</p></div>
+<div class="names" id="nameInputs"></div><div class="btnrow"><button class="btn" id="addMemberBtn">＋ 新增成員</button><button class="btn ghost" id="delMemberBtn">－ 移除最後一位</button></div><button class="bigstart" id="saveMembersBtn">✅ 確定儲存成員</button><div class="savedmsg" id="memberSaveMsg"></div><p style="color:var(--mut);font-size:13.5px">人數不限，2 人、10 人都可以。打好名字後按上面「確定儲存成員」，才會同步給大家；沒按之前只存在這支手機，不會被舊名單蓋掉。</p></div>
 
 <button class="bigstart" id="startExpBtn">🧾 開始記帳</button>
 <div class="savedmsg" id="savedMsg"></div>
@@ -736,21 +736,57 @@ $('#shareBtn').onclick=async()=>{const data={title:document.title,text:trip().na
   else{try{await navigator.clipboard.writeText(location.href);alert('連結已複製')}catch(e){alert(location.href)}}};
 
 // ===== 記帳分帳（成員數依旅行而定）=====
+function memberDirty(){try{return localStorage.getItem('tripMembersDirty:'+trip().id)==='1'}catch(e){return false}}
+function setMemberDirty(v){try{v?localStorage.setItem('tripMembersDirty:'+trip().id,'1'):localStorage.removeItem('tripMembersDirty:'+trip().id);
+  if(v)localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}
+  const b=$('#saveMembersBtn');if(b)b.textContent=v?'✅ 確定儲存成員（有修改還沒存）':'✅ 確定儲存成員'}
+function collectNames(){const t=trip();
+  [...document.querySelectorAll('#nameInputs input')].forEach((inp,i)=>{t.members[i]=inp.value.trim()||('成員'+(i+1))});
+  return t.members}
 function renderNames(){
   const t=trip(),ni=$('#nameInputs');ni.innerHTML='';
   t.members.forEach((nm,i)=>{const inp=document.createElement('input');inp.value=nm;inp.placeholder='成員'+(i+1);
-    inp.onchange=()=>{t.members[i]=inp.value.trim()||('成員'+(i+1));try{localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}saveState();renderNames();renderMoney();renderHero();sheetWrite('setMembers',{members:t.members})};
+    // 打字當下就存本機（草稿），關掉重開不會消失；同步給大家要按確定儲存
+    inp.oninput=()=>{t.members[i]=inp.value;setMemberDirty(true);saveState();
+      const m=$('#memberSaveMsg');if(m){m.style.display='block';m.textContent='✏️ 已改，還沒同步：按「確定儲存成員」大家才看得到'}};
+    inp.onchange=()=>{t.members[i]=inp.value.trim()||('成員'+(i+1));inp.value=t.members[i];saveState()};
     ni.append(inp)});
+  setMemberDirty(memberDirty());
   if(typeof renderWizChips==='function')renderWizChips();
 }
-$('#addMemberBtn').onclick=()=>{const t=trip();t.members.push('朋友'+(t.members.length+1));try{localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}saveState();renderNames();renderMoney();renderHero();sheetWrite('addMember',{name:t.members[t.members.length-1],members:t.members})};
-$('#delMemberBtn').onclick=()=>{const t=trip();if(t.members.length<=1)return;const gone=t.members.length-1;
+$('#saveMembersBtn').onclick=async()=>{
+  const t=trip();collectNames();saveState();renderMoney();renderHero();
+  const btn=$('#saveMembersBtn'),msg=$('#memberSaveMsg');
+  btn.disabled=true;btn.textContent='⏳ 儲存中…';
+  const ok=await sheetWrite('setMembers',{members:t.members});
+  btn.disabled=false;
+  if(ok){setMemberDirty(false);
+    try{localStorage.setItem('tripMembersSynced:'+t.id,JSON.stringify(t.members));
+        localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}
+    msg.textContent='✅ 已儲存：'+t.members.join('、')+'（共 '+t.members.length+' 人）大家重新整理就看得到';
+  }else{setMemberDirty(true);
+    msg.textContent='⚠️ 同步失敗，名字已存在這支手機不會消失，網路好了再按一次確定儲存'}
+  msg.style.display='block';renderNames();
+};
+$('#addMemberBtn').onclick=()=>{const t=trip();collectNames();t.members.push('朋友'+(t.members.length+1));
+  setMemberDirty(true);saveState();renderNames();renderMoney();renderHero();
+  const m=$('#memberSaveMsg');m.style.display='block';m.textContent='✏️ 已新增，還沒同步：打好名字按「確定儲存成員」'};
+$('#delMemberBtn').onclick=()=>{const t=trip();if(t.members.length<=1)return;collectNames();const gone=t.members.length-1;
 if(!confirm('移除 '+t.members[gone]+'？他參與的記帳分攤會一併調整'))return;
 t.expenses=t.expenses.map(e=>{let split=e.split.filter(i=>i!==gone);let payer=e.payer===gone?0:e.payer;if(!split.length)split=[payer];return{...e,payer,split}}).filter(e=>e.split.length);
-t.members.pop();try{localStorage.setItem('tripMemberEditAt',Date.now())}catch(e){}saveState();renderNames();renderMoney();renderHero();sheetWrite('setMembers',{members:t.members})};
-async function loadMembersFromSheet(){try{if(!isDefault())return;const last=+localStorage.getItem('tripMemberEditAt')||0;if(Date.now()-last<120000)return;
-const d=await sheetReadTab(['成員']);if(d&&d.cols.some(c=>/姓名|name/i.test(c))){const names=d.rows.map(r=>r[0]).filter(Boolean);
-if(names.length&&names.join(',')!==trip().members.join(',')){trip().members=names;saveState();renderNames();renderMoney();renderHero()}}}catch(e){}}
+t.members.pop();setMemberDirty(true);saveState();renderNames();renderMoney();renderHero();
+const m=$('#memberSaveMsg');m.style.display='block';m.textContent='✏️ 已移除，還沒同步：按「確定儲存成員」大家才看得到'};
+async function loadMembersFromSheet(){try{if(!isDefault())return;
+  // 本機有未儲存修改、或本機名單跟上次同步的不同（比較新）→ 絕不被試算表舊名單蓋掉
+  if(memberDirty()){const m=$('#memberSaveMsg');if(m){m.style.display='block';
+    m.textContent='✏️ 你上次改的名字還在，按「確定儲存成員」就會同步給大家'}return}
+  let synced=null;try{synced=JSON.parse(localStorage.getItem('tripMembersSynced:'+trip().id))}catch(e){}
+  if(synced&&JSON.stringify(synced)!==JSON.stringify(trip().members))return;
+  const last=+localStorage.getItem('tripMemberEditAt')||0;if(Date.now()-last<120000)return;
+  const d=await sheetReadTab(['成員']);if(d&&d.cols.some(c=>/姓名|name/i.test(c))){const names=d.rows.map(r=>r[0]).filter(Boolean);
+  if(names.length&&names.join(',')!==trip().members.join(',')){trip().members=names;saveState();
+    try{localStorage.setItem('tripMembersSynced:'+trip().id,JSON.stringify(names))}catch(e){}
+    renderNames();renderMoney();renderHero()}}}catch(e){}}
 function renderMoney(){
   const t=trip(),names=t.members,N=names.length;const exps=t.expenses.filter(e=>e&&e.amt>0&&Array.isArray(e.split)&&e.split.length);
   const total=exps.reduce((s,e)=>s+e.amt,0);
