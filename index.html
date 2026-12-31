@@ -67,6 +67,33 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 .tripbar .btn{flex:none;padding:12px 16px}
 #syncStatus{color:var(--mut);font-size:13.5px;margin:8px 2px 0}
 @media(max-width:430px){.big .place{font-size:20px}.big .time{font-size:25px}nav.tabs button{font-size:14px}}
+
+/* fun */
+.hero{position:relative}.hero svg .train{animation:trainmove 5s ease-in-out infinite alternate}
+@keyframes trainmove{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.float{animation:floaty 3s ease-in-out infinite}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.count div{background:linear-gradient(160deg,#14707a,#0d5a63);color:#fff;border-radius:16px;padding:12px 4px}
+.count b{font-size:26px;display:block;line-height:1.1}.count small{opacity:.85}
+.funbtn{width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;background:linear-gradient(135deg,#e8873a,#b94725);color:#fff;box-shadow:0 8px 20px rgba(185,71,37,.3)}
+.funbtn:active{transform:scale(.98)}
+.lotres{text-align:center;font-size:22px;font-weight:800;padding:18px 10px 6px;min-height:64px}
+.lotres.spin{animation:shake .12s infinite}@keyframes shake{0%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}100%{transform:rotate(-1.5deg)}}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stamp{border:2px dashed var(--line);border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer;background:#fbfdfe;color:var(--mut);font-weight:700;font-size:14px}
+.stamp .ic{font-size:30px;display:block;filter:grayscale(1);opacity:.45}
+.stamp.got{border:2px solid #e8873a;background:#fff6ea;color:#8a4a12;animation:pop .35s}
+.stamp.got .ic{filter:none;opacity:1}
+@keyframes pop{0%{transform:scale(.8) rotate(-4deg)}60%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
+.mission{display:flex;gap:10px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line)}
+.mission:last-child{border-bottom:0}.mission input{width:21px;height:21px;accent-color:#e8873a;flex:none;margin-top:2px}
+.mission.done span{color:var(--mut);text-decoration:line-through}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photos figure{margin:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:6px}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt .card{margin:0}.opt .rec{border:2px solid var(--teal)}
+@media(max-width:520px){.opt{grid-template-columns:1fr}}
 @media print{nav.tabs,.btnrow{display:none}section.panel,.day{display:block}}
 </style></head><body><main>
 <header class="hero">
@@ -76,11 +103,11 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <path d="M0 205 L190 118 L360 202 L520 112 L760 196 L760 240 L0 240Z" fill="#3e7d72"/>
 <g fill="#26594f"><path d="M70 240 l16-58 16 58Z"/><path d="M120 240 l13-46 13 46Z"/><path d="M600 240 l16-60 16 60Z"/><path d="M655 240 l13-46 13 46Z"/><path d="M700 240 l15-54 15 54Z"/></g>
 <path d="M180 240 Q380 176 560 240" stroke="#5b4632" stroke-width="7" fill="none"/><path d="M180 240 Q380 176 560 240" stroke="#d9c7a7" stroke-width="2.5" stroke-dasharray="10 8" fill="none"/>
-<g><rect x="330" y="168" width="96" height="34" rx="9" fill="#b94725"/><rect x="340" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><rect x="364" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><rect x="388" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><circle cx="352" cy="206" r="8" fill="#333"/><circle cx="404" cy="206" r="8" fill="#333"/></g></svg>
+<g class="train"><rect x="330" y="168" width="96" height="34" rx="9" fill="#b94725"/><rect x="340" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><rect x="364" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><rect x="388" y="176" width="16" height="13" rx="3" fill="#ffe9c9"/><circle cx="352" cy="206" r="8" fill="#333"/><circle cx="404" cy="206" r="8" fill="#333"/></g></svg>
 <div class="hero-in"><div class="kicker" id="heroKicker">2027-01-01 – 2027-01-02</div>
 <h1 id="heroTitle">嘉義・眠月線小旅行</h1>
 <p class="sub" id="heroSub">元旦先散步吃好吃的，隔天上山走眠月線。希望能有美好回憶。</p>
-<div class="chips" id="heroChips"><span class="chip">6 人</span><span class="chip">2 台車自駕</span><span class="chip">屏東出發</span><span class="chip">許可證已通過 ✓</span><span class="chip warn">出發時間待大家確認</span></div></div></header>
+<div class="chips" id="heroChips"><span class="chip">6 人</span><span class="chip">2 台車自駕</span><span class="chip">屏東出發</span><span class="chip">許可證已通過 ✓</span><span class="chip">Day2 06:30–07:00 出發</span><span class="chip warn">集合時間二選一</span></div></div></header>
 
 
 <div class="card"><div class="tripbar"><select id="tripSel" aria-label="選擇旅行"></select>
@@ -95,8 +122,12 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <div class="btnrow"><button class="btn" id="ntCreate">建立旅行</button><button class="btn ghost" id="ntCancel">取消</button></div>
 <p style="color:var(--mut);font-size:13.5px">新旅行的行程、清單、記帳會跟其他趟分開存；設定好 Apps Script 後也會寫進試算表後台，之後一直延續用。</p>
 </div></div>
+
+<div class="card"><h3>⏰ 出發倒數 <span class="float" style="display:inline-block">🚗</span></h3>
+<div class="count" id="countdown"><div><b id="cdD">–</b><small>天</small></div><div><b id="cdH">–</b><small>小時</small></div><div><b id="cdM">–</b><small>分鐘</small></div><div><b id="cdS">–</b><small>秒</small></div></div>
+<p id="cdMsg" style="text-align:center;color:var(--mut);margin:10px 0 0"></p></div>
 <nav class="tabs" aria-label="行程分頁">
-<button data-tab="stay" class="on">🚗 住宿交通</button><button data-tab="days">🗓 每日行程</button><button data-tab="prep">🎒 行前準備</button><button data-tab="list">✅ 清單</button><button data-tab="money">🧾 記帳</button></nav>
+<button data-tab="stay" class="on">🚗 住宿交通</button><button data-tab="days">🗓 每日行程</button><button data-tab="prep">🎒 行前準備</button><button data-tab="list">✅ 清單</button><button data-tab="money">🧾 記帳</button><button data-tab="fun">🎲 好玩</button></nav>
 
 <section class="panel on" id="panel-stay"><h2>住宿交通</h2>
 <p class="lead">去程慢慢開、回程不趕路。黃色標籤＝還沒跟大家確認，先不要當定案。</p>
@@ -112,10 +143,24 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <div class="note warn">導航前先確認是哪一館、地址與停車方式，不要直接搜「旅居文旅」就開過去。</div>
 <div class="btnrow"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%E6%97%85%E5%B1%85%E6%96%87%E6%97%85%E5%98%89%E7%BE%A9%E9%A4%A8">地圖搜尋</a></div></div>
 
-<div class="card"><div class="big"><div><span class="place">嘉義</span><small>1/2 清晨出發</small><span class="time">05:30</span></div><div class="arrow">⛰️<br>→</div><div><span class="place">阿里山</span><small>沼平站起走</small><span class="time">約 08:30</span></div></div><hr class="sep">
-<div class="kv"><span>起床</span><b>04:50</b></div><div class="kv"><span>早餐</span><b>前一晚先買好，車上吃</b></div>
+<div class="card"><h3>Day 2 上山：兩個集合方案，二選一</h3>
+<p>朋友想晚一點，可以。代價是路線縮短：<b>走到眠月車站就折返，不攻石猴</b>，末班車 15:50 前留足緩衝。</p>
+<div class="opt">
+<div class="card rec"><h3>方案 A ⭐ 推薦</h3><div class="kv"><span>起床</span><b>06:00</b></div>
+<div class="kv"><span>嘉義出發</span><b>06:30</b></div><div class="kv"><span>阿里山集合</span><b>09:00</b></div>
+<div class="kv"><span>開始走</span><b>約 09:30（沼平）</b></div><div class="kv"><span>折返點</span><b>眠月車站</b></div>
+<div class="kv"><span>回沼平</span><b>約 15:00</b></div>
+<p>✅ 睡多 1 小時，還能走到眠月站，緩衝約 50 分鐘。</p></div>
+<div class="card"><h3>方案 B 睡最飽</h3><div class="kv"><span>起床</span><b>06:30</b></div>
+<div class="kv"><span>嘉義出發</span><b>07:00</b></div><div class="kv"><span>阿里山集合</span><b>09:30</b></div>
+<div class="kv"><span>開始走</span><b>約 10:00（沼平）</b></div><div class="kv"><span>折返點</span><b>眠月站前，12:30 準時折返</b></div>
+<div class="kv"><span>回沼平</span><b>約 15:00</b></div>
+<p>😴 再睡半小時，但走得慢就到不了眠月站，折返時間不能拖。</p></div></div>
+<hr class="sep">
+<div class="kv"><span>車程預留</span><b>嘉義 → 阿里山約 2.5 小時</b></div>
+<div class="kv"><span>早餐</span><b>前一晚先買好，車上吃</b></div>
 <div class="kv"><span>沼平線末班車</span><b>沼平 → 阿里山 15:50<span class="badge b-hot">最重要</span></b></div>
-<div class="note warn">回程末班是 <b>15:50</b>，不是 16:00。寧可早點折返，也不要賭最後一班。</div></div>
+<div class="note warn">不管選哪個，<b>12:30 是折返底線、15:00 回到沼平</b>。末班 15:50，不是 16:00。</div></div>
 
 <div class="card"><h3>實用連結</h3><div class="grid2">
 <a class="linkbtn" href="https://south.npm.gov.tw/">故宮南院<small>館方公告與開放時間</small></a>
@@ -135,19 +180,20 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <article class="stop"><time>17:30</time><h3>旅居文旅嘉義館入住</h3><p>放行李、休息一下。分館與停車待確認。</p></article>
 <article class="stop key"><time>18:00–19:30</time><h3>文化路夜市晚餐 🍚</h3><p>六個人分食最划算。口袋名單首選：<b>林聰明沙鍋魚頭</b>；備案慶昇小館。飲料：源興御香屋。甜點：阿娥豆漿豆花。雞肉飯可吃郭家／阿宏師。</p><p>⚠️ 元旦營業時間多半未公告，到了先看有沒有開，沒開就夜市隨意吃。</p><a class="go" href="https://www.google.com/maps/search/?api=1&query=%E6%9E%97%E8%81%B0%E6%98%8E%E6%B2%99%E9%8D%8B%E9%AD%9A%E9%A0%AD">林聰明導航 →</a></article>
 <article class="stop"><time>19:30–20:00</time><h3>超商補給</h3><p>買 1/2 早餐、飲水、登山糧食（飯糰、麵包、能量棒）。清晨不要繞進市區買早餐。</p></article>
-<article class="stop"><time>20:00 後</time><h3>回旅館，早點休息 🌙</h3><p>洗澡、整理裝備、把隔天衣服放床邊。04:50 要起床，今晚不熬夜。</p></article>
+<article class="stop"><time>20:00 後</time><h3>回旅館，早點休息 🌙</h3><p>洗澡、整理裝備、把隔天衣服放床邊。06:00／06:30 要起床，今晚不熬夜。</p></article>
 </div><div class="card"><h3>今晚住宿</h3><p>旅居文旅嘉義館（第 1 晚）</p></div></div>
 
 <div class="day" id="d2"><div class="tl">
-<article class="stop"><time>04:50</time><h3>起床、退房</h3><p>穿好保暖層，頭燈放口袋。早餐帶上車吃。</p></article>
-<article class="stop key"><time>05:30</time><h3>出發前往阿里山 ⛰️</h3><p>山路彎，怕暈車的坐前座、少滑手機。天還沒亮，開慢一點。</p></article>
-<article class="stop"><time>約 07:50–08:10</time><h3>抵達阿里山、停車</h3><p>上廁所、補水、確認許可證與證件都在身上。</p></article>
-<article class="stop key"><time>08:30–09:00</time><h3>沼平站集合，開始走眠月線</h3><p>臺灣一葉蘭自然保留區許可證已通過 ✓。把許可證副聯投進眠月線信箱，證件隨身帶。</p></article>
-<article class="stop"><time>上午</time><h3>塔山 → 眠月 → 石猴</h3><p>全程來回約 18 公里、6–8 小時，依大家體力調整。廁所在塔山、眠月、石猴站。不要走還在營運的祝山線。</p></article>
-<article class="stop key"><time>最晚 12:40</time><span class="badge b-hot">折返底線</span><h3>石猴折返</h3><p>12:40 還沒到石猴就直接折返。體力不夠的人可在塔山站先休息等大家。</p></article>
-<article class="stop key"><time>15:50</time><span class="badge b-hot">末班車</span><h3>沼平 → 阿里山末班車</h3><p>錯過就得走回去。目標 15:20 前回到沼平站，留緩衝。</p></article>
-<article class="stop"><time>傍晚</time><h3>下山、回家</h3><p>累了就中途休息吃東西，不要硬撐開車。平安到家最重要。</p></article>
-</div><div class="card"><h3>天氣提醒 ❄️</h3><p>阿里山 1/2 約 3–8°C，體感更冷，山上跟嘉義市完全是兩個世界。帽子、手套、防風防水外套、雨具都要帶。出發前一天再看一次最新預報。</p></div></div>
+<article class="stop"><time>06:00／06:30</time><h3>起床、退房</h3><p>方案 A 06:00 起、方案 B 06:30 起。穿好保暖層，頭燈放口袋，早餐帶上車。</p></article>
+<article class="stop key"><time>06:30／07:00</time><span class="badge b-wait">二選一</span><h3>嘉義出發前往阿里山 ⛰️</h3><p>A：06:30 出發 → 09:00 集合。B：07:00 出發 → 09:30 集合。山路彎，怕暈車坐前座、少滑手機。</p></article>
+<article class="stop key"><time>09:00／09:30</time><h3>阿里山集合</h3><p>停車、上廁所、補水，確認許可證與證件都在身上，兩台車人到齊再走。</p></article>
+<article class="stop key"><time>09:30／10:00</time><h3>沼平站開始走眠月線 🌲</h3><p>許可證已通過 ✓，副聯投眠月線信箱。路線縮短版：<b>眠月車站折返，不攻石猴</b>。</p></article>
+<article class="stop"><time>上午</time><h3>塔山 → 眠月車站</h3><p>慢慢走、拍照、吃行動糧。廁所在塔山、眠月站。不要走營運中的祝山線，怕高的人走中間。</p></article>
+<article class="stop key"><time>12:30</time><span class="badge b-hot">折返底線</span><h3>準時折返</h3><p>到眠月站就折返；方案 B 或走得慢，12:30 一到不管在哪都折返。</p></article>
+<article class="stop"><time>約 15:00</time><h3>回到沼平站</h3><p>休息、補水、買紀念品，留 50 分鐘緩衝。</p></article>
+<article class="stop key"><time>15:50</time><span class="badge b-hot">末班車</span><h3>沼平 → 阿里山末班車</h3><p>錯過就得走回去，所以 15:00 回沼平是目標，不要賭。</p></article>
+<article class="stop"><time>傍晚</time><h3>下山、回家</h3><p>累了中途休息吃東西，不要硬撐開車。平安到家最重要。</p></article>
+</div><div class="card"><h3>天氣提醒 ❄️</h3><p>阿里山 1/2 約 3–8°C，體感更冷。帽子、手套、防風防水外套、雨具都要帶。出發前一天再看最新預報。</p></div></div>
 
 <div class="card"><h3>我新增的行程</h3><div id="itinList"></div>
 <hr class="sep"><h3>新增行程</h3>
@@ -199,6 +245,23 @@ nav.tabs{overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{displa
 <div class="card"><h3>每人結算</h3><div id="balList"></div>
 <h3 style="margin-top:18px">誰給誰</h3><div id="settleList"><p class="empty">記帳後這裡會算好怎麼還錢</p></div></div>
 </section>
+
+<section class="panel" id="panel-fun"><h2>好玩專區 🎲</h2>
+<p class="lead">吃什麼吵不完就抽籤，走到哪就蓋章。</p>
+<div class="card"><h3>🍚 今天吃什麼？抽籤決定</h3>
+<div class="lotres" id="lotRes">按下去，命運決定晚餐</div>
+<button class="funbtn" id="lotBtn">🎲 抽一間</button>
+<p style="color:var(--mut);font-size:13.5px;text-align:center">抽到不喜歡可以重抽，抽到第三次就要接受 😏</p></div>
+
+<div class="card"><h3>🏅 打卡蓋章</h3><p>到一個點就點一下蓋章，集滿有成就感。會存在這支手機。</p>
+<div class="stamps" id="stampBox"></div><p id="stampMsg" style="text-align:center;font-weight:700"></p></div>
+
+<div class="card"><h3>🎯 每日小任務</h3><div id="missionBox"></div></div>
+
+<div class="card"><h3>📸 照片牆</h3><p>選照片放上來預覽（只存在這支手機，不會上傳）。</p>
+<div class="photos" id="photoWall"><figure>故宮南院<br>等你來拍</figure><figure>文化路夜市<br>等你來拍</figure><figure>眠月車站<br>等你來拍</figure></div>
+<div class="btnrow"><label class="btn" style="cursor:pointer">＋ 加照片<input type="file" id="photoIn" accept="image/*" multiple hidden></label></div></div>
+</section>
 <footer>行程時間為預估，依交通、天氣與大家狀況彈性調整；故宮南院開放、林鐵時刻與步道狀況以官方公告為準。黃色「待確認」項目確認後記得更新這頁。這頁可重複使用：上方「新增旅行」建立新趟，行程／清單／記帳各自獨立；後台試算表分頁為 trips、itinerary、expenses、checklist。</footer>
 </main><script>
 // ===== 後台設定 =====
@@ -232,10 +295,10 @@ function defaultTrip(){
       {date:'2027-01-01',time:'14:30–16:45',title:'故宮南院（待大家確認）',note:'1/1 免費入館日'},
       {date:'2027-01-01',time:'17:30',title:'旅居文旅嘉義館入住',note:'分館／停車待確認'},
       {date:'2027-01-01',time:'18:00–19:30',title:'文化路夜市晚餐',note:'林聰明沙鍋魚頭首選'},
-      {date:'2027-01-02',time:'05:30',title:'出發前往阿里山',note:'04:50 起床，早餐車上吃'},
-      {date:'2027-01-02',time:'08:30–09:00',title:'沼平站集合，走眠月線',note:'許可證已通過，副聯投信箱'},
-      {date:'2027-01-02',time:'最晚 12:40',title:'石猴折返底線',note:'沒到就折返'},
-      {date:'2027-01-02',time:'15:50',title:'沼平 → 阿里山末班車',note:'目標 15:20 前回沼平站'}]};
+      {date:'2027-01-02',time:'06:30／07:00',title:'嘉義出發前往阿里山',note:'A 09:00集合／B 09:30集合'},
+      {date:'2027-01-02',time:'09:30／10:00',title:'沼平站開始走，眠月站折返',note:'不攻石猴，許可證已通過'},
+      {date:'2027-01-02',time:'12:30',title:'準時折返底線',note:'不管在哪都折返'},
+      {date:'2027-01-02',time:'15:50',title:'沼平 → 阿里山末班車',note:'目標 15:00 回沼平站'}]};
 }
 let state;
 try{state=JSON.parse(localStorage.getItem('tripAppV2'))}catch(e){}
@@ -243,6 +306,10 @@ if(!state||!Array.isArray(state.trips)||!state.trips.length){
   const d=defaultTrip();state={currentId:d.id,trips:[d]};saveState();
 }
 function saveState(){try{localStorage.setItem('tripAppV2',JSON.stringify(state))}catch(e){}}
+
+// 舊版時間遷移：Day2 改晚出發
+try{const _d=state.trips.find(t=>t.id==='chiayi-mianyue-20270101');
+if(_d&&_d.itinerary.some(i=>i.time==='05:30')){_d.itinerary=defaultTrip().itinerary;saveState()}}catch(e){}
 const trip=()=>state.trips.find(t=>t.id===state.currentId)||state.trips[0];
 const isDefault=()=>trip().id==='chiayi-mianyue-20270101';
 
@@ -309,7 +376,7 @@ function renderHero(){
   $('#heroKicker').textContent=(t.start||'')+(t.end&&t.end!==t.start?' – '+t.end:'');
   $('#heroSub').textContent=isDefault()?'元旦先散步吃好吃的，隔天上山走眠月線。希望能有美好回憶。':t.members.length+' 人一起出發，行程與記帳都在這頁。';
   $('#heroChips').innerHTML='<span class="chip">'+t.members.length+' 人</span>'+
-    (isDefault()?'<span class="chip">2 台車自駕</span><span class="chip">屏東出發</span><span class="chip">許可證已通過 ✓</span><span class="chip warn">出發時間待大家確認</span>':'');
+    (isDefault()?'<span class="chip">2 台車自駕</span><span class="chip">屏東出發</span><span class="chip">許可證已通過 ✓</span><span class="chip">Day2 06:30–07:00 出發</span><span class="chip warn">集合時間二選一</span>':'');
   document.title=t.name+'｜旅行小幫手';
   // 靜態詳細時間軸只屬於預設這趟；其他旅行顯示自己新增的行程
   document.querySelectorAll('.daysel,.day').forEach(el=>el.style.display=isDefault()?'':'none');
@@ -335,7 +402,8 @@ $('#ntCreate').onclick=()=>{
   $('#newTripForm').style.display='none';
   ['ntName','ntStart','ntEnd','ntMembers'].forEach(id=>$('#'+id).value='');
   sheetWrite('addTrip',{trip:{id:t.id,name,start,end,members:members.join(',')}});
-  renderAll();
+  
+renderAll();
 };
 
 // ===== 行程（可新增，存本機＋同步試算表 itinerary 分頁）=====
@@ -464,6 +532,71 @@ $('#syncBtn').onclick=syncFromSheet;
 
 function renderAll(){renderHero();renderItinerary();renderChecklist();renderNames();renderMoney();
   if(!APPS_SCRIPT_URL)syncStatus('💾 目前存這支手機；設定 Apps Script 後可同步試算表，點「從試算表同步」可讀取後台記帳')}
+// ===== 好玩專區 =====
+(function(){
+  // 倒數到 2027-01-01 12:30（屏東出發）
+  const target=new Date('2027-01-01T12:30:00+08:00');
+  function tick(){
+    let diff=target-new Date(); const msg=$('#cdMsg');
+    if(diff<=0){$('#cdD').textContent='0';$('#cdH').textContent='0';$('#cdM').textContent='0';$('#cdS').textContent='0';
+      msg.textContent='🎉 出發啦！祝旅途愉快、平安回家';return}
+    const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
+    $('#cdD').textContent=d;$('#cdH').textContent=h;$('#cdM').textContent=m;$('#cdS').textContent=sec;
+    msg.textContent=d>0?'距離屏東出發還有 '+d+' 天，先把清單打勾 ✅':'就是今天！檢查證件、許可證、頭燈 🎒';
+  }
+  tick();setInterval(tick,1000);
+
+  // 抽籤吃什麼
+  const foods=['林聰明沙鍋魚頭 🐟','慶昇小館 🍳','郭家雞肉飯 🍚','阿宏師火雞肉飯 🦃','羅山生炒鱔魚麵 🍜','西市魯熟肉 🍖','文化路夜市隨意吃 🌃','源興御香屋先喝再說 🧋','阿娥豆漿豆花當結尾 🍮','阿岸米糕 🍙'];
+  let draws=0;
+  $('#lotBtn').onclick=()=>{
+    const res=$('#lotRes');res.classList.add('spin');let n=0;
+    const iv=setInterval(()=>{res.textContent=foods[Math.floor(Math.random()*foods.length)];n++;
+      if(n>14){clearInterval(iv);res.classList.remove('spin');draws++;
+        res.textContent=foods[Math.floor(Math.random()*foods.length)]+(draws>=3?'（第三次了，就它！😏）':'');}},70);
+  };
+
+  // 打卡蓋章
+  const spots=[['🏛️','故宮南院'],['🌃','文化路夜市'],['🧋','御香屋'],['🚂','沼平站'],['🌲','塔山站'],['🌙','眠月車站']];
+  let got=[];try{got=JSON.parse(localStorage.getItem('tripStamps'))||[]}catch(e){}
+  function renderStamps(){
+    const box=$('#stampBox');box.innerHTML='';
+    spots.forEach(([ic,nm],i)=>{
+      const d=document.createElement('div');d.className='stamp'+(got.includes(i)?' got':'');
+      d.innerHTML='<span class="ic">'+ic+'</span>'+nm+(got.includes(i)?'<br>✓ 已打卡':'');
+      d.onclick=()=>{got=got.includes(i)?got.filter(x=>x!==i):[...got,i];
+        try{localStorage.setItem('tripStamps',JSON.stringify(got))}catch(e){}renderStamps()};
+      box.append(d);
+    });
+    $('#stampMsg').textContent=got.length===spots.length?'🏆 全集滿！這趟圓滿了':('已集 '+got.length+' / '+spots.length+' 個章');
+  }
+  renderStamps();
+
+  // 每日小任務
+  const missions=['📸 幫大家拍一張全員合照','🧋 買一杯沒喝過的飲料分著喝','🌲 在眠月線找到最美的一棵樹拍照','🤝 跟怕高的人一起走完一段鐵道','🍚 晚餐每個人點一道沒吃過的','⭐ 睡前說一件今天最開心的事'];
+  let mdone=[];try{mdone=JSON.parse(localStorage.getItem('tripMissions'))||[]}catch(e){}
+  function renderMissions(){
+    const box=$('#missionBox');box.innerHTML='';
+    missions.forEach((m,i)=>{
+      const l=document.createElement('label');l.className='mission'+(mdone.includes(i)?' done':'');
+      const c=document.createElement('input');c.type='checkbox';c.checked=mdone.includes(i);
+      c.onchange=()=>{mdone=c.checked?[...mdone,i]:mdone.filter(x=>x!==i);
+        try{localStorage.setItem('tripMissions',JSON.stringify(mdone))}catch(e){}renderMissions()};
+      const sp=document.createElement('span');sp.textContent=m;l.append(c,sp);box.append(l);
+    });
+  }
+  renderMissions();
+
+  // 照片牆（本機預覽，不上傳）
+  $('#photoIn').onchange=e=>{
+    const wall=$('#photoWall');
+    [...e.target.files].slice(0,9).forEach(f=>{
+      const fig=document.createElement('figure');const img=document.createElement('img');
+      img.src=URL.createObjectURL(f);img.alt=f.name;fig.append(img);wall.prepend(fig);
+    });
+  };
+})();
+
 renderAll();
 
 </script></body></html>
