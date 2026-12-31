@@ -164,6 +164,15 @@ h2{font-size:28px}.lead{font-size:16.5px}
 .mchip{min-height:64px;border:2px solid var(--line);background:#fff;border-radius:18px;font:inherit;font-size:18px;font-weight:800;cursor:pointer;color:var(--mut);padding:12px 8px}
 .mchip.on{border-color:var(--teal);background:var(--soft);color:var(--teal2)}
 .mchip.on:before{content:"✓ "}
+.mchip small{display:block;font-size:13.5px;font-weight:700;margin-top:2px;opacity:.85}
+.mchip.locked{cursor:default;border-style:solid}
+.mchip.excluded{opacity:.45;cursor:default;background:#f3f3f3}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.modebtn{min-height:72px;border:2px solid var(--line);background:#fff;border-radius:18px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;color:var(--mut);padding:10px 8px;line-height:1.35}
+.modebtn small{display:block;font-size:13.5px;font-weight:700;margin-top:2px}
+.modebtn.on{border-color:var(--teal);background:var(--soft);color:var(--teal2)}
+.modebtn.on:before{content:"✓ "}
+.splitHint{background:#fff8ec;border:1px solid #f0d9ae;border-radius:14px;padding:12px 14px;font-size:15.5px;font-weight:700;line-height:1.55;margin:0 0 12px}
 .wiznav{display:flex;gap:10px;margin-top:16px}
 .wiznav button{flex:1;min-height:64px;border-radius:18px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--teal2)}
 .wiznav button.next{flex:2;background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -177,6 +186,73 @@ h2{font-size:28px}.lead{font-size:16.5px}
 body{overflow-x:hidden}
 @media(max-width:380px){.names{grid-template-columns:1fr}.chipgrid{grid-template-columns:1fr 1fr}.stat b{font-size:17px}.amtdisp{font-size:42px}}
 .savedmsg{background:var(--green);color:var(--greenink);border-radius:16px;padding:16px;font-weight:800;font-size:17px;margin:12px 0;display:none}
+
+/* ===== 日式工具風 redesign 2026-12-31 =====
+   和紙底 / 墨 / 藍鼠(あいねず) / 朱(しゅ)小面積 / 細線 / 小標籤 / 方角 / 數字對齊
+   原則: dense but clear, 觸控目標不縮小, 只換視覺層不動功能與同步 */
+:root{--ink:#2b2b28;--mut:#6f6d63;--teal:#35586b;--teal2:#284554;--line:#ddd8cb;--soft:#eeeae0;--amber:#f3ead3;--amberink:#7a5a14;--green:#e6eee4;--greenink:#3d6148;--red:#f6e3de;--redink:#9c3a2b;--paper:#f7f5ef;--shu:#c2402a}
+body{background:var(--paper);font-family:"Hiragino Kaku Gothic ProN","PingFang TC","Noto Sans TC",system-ui,sans-serif;font-feature-settings:"tnum" 1}
+main{max-width:720px}
+.topbar{background:rgba(247,245,239,.96);border-bottom:1px solid var(--ink)}
+.topbar b{letter-spacing:.06em;font-size:15px}
+.topbar a{background:var(--ink);border-radius:4px;min-height:44px;font-size:13px;letter-spacing:.12em}
+.hero{border:1px solid var(--ink);border-radius:6px;box-shadow:none;background:#fff}
+.hero svg{filter:saturate(.72) contrast(.96)}
+.hero-in{background:#fff;border-top:1px solid var(--line);padding:18px 20px 20px}
+.kicker{color:var(--shu);font-size:11px;letter-spacing:.34em}
+h1{font-size:clamp(27px,7vw,38px);letter-spacing:.08em;font-weight:800}
+.sub{font-size:15px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:3px;color:var(--ink);font-size:12.5px;padding:4px 9px;letter-spacing:.04em}
+.chip.warn{background:var(--amber);border-color:#d9c48d;color:var(--amberink)}
+.card,.stop,.stat,.sheetcard{border:1px solid var(--line);border-radius:6px;box-shadow:none;background:#fff}
+.card{padding:18px 18px 16px;margin:10px 0}
+.card h3{font-size:16px;letter-spacing:.08em;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:12px}
+h2{font-size:22px;letter-spacing:.14em;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:18px}
+.lead{font-size:14.5px}
+.badge,.qty,.who{border-radius:3px;font-size:11.5px;letter-spacing:.06em}
+.note,.forget,.splitHint,.settle{border-radius:4px;border:1px solid var(--line)}
+.note{background:var(--soft)} .forget{background:#fbf0ec;border-color:#e3b7ac}
+.btn,.linkbtn,.funbtn,.bigstart,.editbar a{border-radius:5px;box-shadow:none;letter-spacing:.08em}
+.btn{background:var(--teal)} .btn.ghost{background:#fff;border:1px solid var(--ink);color:var(--ink)}
+.bigstart{background:var(--shu);font-size:19px;min-height:68px}
+.funbtn{background:var(--teal);font-size:16px}
+.editbar{background:#fff;border:1px dashed #b9b2a0;border-radius:6px}
+.editbar a{background:var(--ink)}
+nav.tabs{background:rgba(255,255,255,.98);border-top:1px solid var(--ink);box-shadow:none}
+nav.tabs button{border-radius:4px;color:var(--mut);font-size:12.5px;letter-spacing:.1em}
+nav.tabs button.on{background:var(--ink);color:#fff}
+.daysel button{border-radius:5px;border-color:var(--line)}
+.daysel button.on{background:var(--teal);border-color:var(--teal)}
+.tl:before{background:var(--line);width:1px}
+.stop:before{border:2px solid var(--teal);width:9px;height:9px;left:-21px}
+.stop.key:before{background:var(--shu);border-color:var(--shu)}
+.stop time{color:var(--shu);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.progress{height:6px;border-radius:2px;background:var(--soft)} .progress i{background:var(--teal);border-radius:2px}
+label.chk,label.prepitem,.mission{border-bottom:1px solid #ebe7db}
+.field label{font-size:12px;letter-spacing:.18em;color:var(--mut)}
+.field input[type=text],.field input[type=number],.field input[type=date],.names input,.tripbar select{border:1px solid #c9c3b2;border-radius:4px;background:#fff}
+.field input:focus,.names input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.count div{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:5px}
+.count b{font-variant-numeric:tabular-nums} .count small{color:var(--mut);letter-spacing:.2em;font-size:11px}
+.stat small{font-size:11px;letter-spacing:.22em} .stat b{font-variant-numeric:tabular-nums}
+.wizsteps span{border-radius:3px;background:var(--soft);font-size:12px;letter-spacing:.06em}
+.wizsteps span.on{background:var(--ink)} .wizsteps span.done{background:var(--green)}
+.amtdisp{border:1px solid var(--ink);border-radius:6px;background:#fff;font-variant-numeric:tabular-nums}
+.keypad button{border-radius:5px;border-color:var(--line)} .keypad button:active{background:var(--soft)}
+.quickrow button{border-radius:4px;background:#fff;border-color:#c9c3b2;color:var(--ink)}
+.mchip,.modebtn{border:1px solid #c9c3b2;border-radius:5px;color:var(--ink)}
+.mchip.on,.modebtn.on{border:2px solid var(--teal);background:#eef2f3;color:var(--teal2)}
+.mchip.excluded{background:var(--soft)}
+.wiznav button{border-radius:5px;border-color:var(--ink);color:var(--ink)}
+.wiznav button.next{background:var(--shu);border-color:var(--shu)}
+.confirmsum{border:1px solid var(--ink);border-radius:6px;background:#fff}
+.fnmap button{border-radius:5px;border-color:var(--line)}
+.stamp{border:1px dashed #b9b2a0;border-radius:5px;background:#fff}
+.stamp.got{border:2px solid var(--shu);background:#fdf3ef;color:var(--redink)}
+.photos figure{border-radius:4px;border:1px solid var(--line);background:var(--soft)}
+.savedmsg{border-radius:5px;border:1px solid #b9cdbd}
+.kv{border-bottom:1px dotted var(--line)} .kv span:first-child{font-size:13px;letter-spacing:.1em}
+footer{border-top:1px solid var(--line);padding-top:12px}
 </style></head><body><main>
 <div class="topbar"><b>🚂 嘉義・眠月線小旅行</b><a href="https://docs.google.com/spreadsheets/d/1Vk7rLv_dkNrsFHH-tuhKnrzmp5nmyvBj2pWTtQ3M3A4/edit" target="_blank" rel="noopener">✏️ 改試算表</a></div>
 <header class="hero">
@@ -398,7 +474,7 @@ body{overflow-x:hidden}
 <button class="bigstart" id="startExpBtn">🧾 開始記帳</button>
 <div class="savedmsg" id="savedMsg"></div>
 <div class="card" id="expWizard" style="display:none">
-<div class="wizsteps" id="wizSteps"><span>1 金額</span><span>2 項目</span><span>3 誰付錢</span><span>4 分給誰</span><span>5 確認</span></div>
+<div class="wizsteps" id="wizSteps"><span>1 金額</span><span>2 項目</span><span>3 誰付錢</span><span>4 跟誰分</span><span>5 確認</span></div>
 
 <div class="wizpane" data-step="1"><h3>💰 多少錢？</h3>
 <div class="amtdisp"><small>NT$</small> <span id="amtDisp">0</span></div>
@@ -415,10 +491,15 @@ body{overflow-x:hidden}
 <div class="chipgrid" id="payerChips"></div>
 </div>
 
-<div class="wizpane" data-step="4"><h3>👥 幫誰付／分給誰？</h3>
-<div class="quickrow"><button id="splitAll">全選</button><button id="splitNone">全不選</button></div>
+<div class="wizpane" data-step="4"><h3>👥 跟誰平分？</h3>
+<div class="modegrid" role="group" aria-label="分帳方式">
+<button type="button" class="modebtn" id="modeSplit">🤝 大家平分<small>付款人也一起分</small></button>
+<button type="button" class="modebtn" id="modeFull">🎁 幫別人付全額<small>付款人不分，對方全還</small></button>
+</div>
+<p class="splitHint" id="splitModeHint"></p>
+<div class="quickrow"><button id="splitAll">全員平分</button><button id="splitNone">清空其他人</button></div>
 <div class="chipgrid" id="splitChips"></div>
-<p id="splitPreview" style="font-weight:800;font-size:17px;text-align:center;margin:14px 0 0"></p>
+<p id="splitPreview" aria-live="polite" style="font-weight:800;font-size:17px;text-align:center;margin:14px 0 0;line-height:1.6"></p>
 </div>
 
 <div class="wizpane" data-step="5"><h3>✅ 確認一下</h3>
@@ -795,7 +876,10 @@ function renderMoney(){
   exps.forEach((e,idx)=>{const d=document.createElement('div');d.className='exp';
     const left=document.createElement('div');const tt=document.createElement('b');tt.textContent=e.item;
     const sm=document.createElement('small');
-    sm.textContent=(names[e.payer]||'成員')+' 先付 · 分給 '+e.split.map(i=>names[i]||'成員').join('、')+'（每人 '+fmt(e.amt/e.split.length)+'）';
+    const payerIn=e.split.includes(e.payer);
+    sm.textContent=payerIn
+      ?(names[e.payer]||'成員')+' 先付 · 跟 '+e.split.map(i=>names[i]||'成員').join('、')+' 平分（共 '+e.split.length+' 人，每人 '+fmt(e.amt/e.split.length)+'）'
+      :(names[e.payer]||'成員')+' 幫 '+e.split.map(i=>names[i]||'成員').join('、')+' 付全額（付款人不分，每人還 '+fmt(e.amt/e.split.length)+'）';
     const del=document.createElement('button');del.className='del';del.textContent='刪除';
     del.onclick=()=>{const ix=t.expenses.indexOf(e);if(ix>=0)t.expenses.splice(ix,1);saveState();renderMoney()};
     left.append(tt,sm,del);
@@ -821,32 +905,92 @@ function renderMoney(){
     debt[di].amt-=pay;cred[ci].amt-=pay;
     if(debt[di].amt<0.5)di++;if(cred[ci].amt<0.5)ci++}
 }
-// ===== 記帳精靈：金額大鍵盤 → 項目 → 誰付錢 → 分給誰 → 確認 =====
+// ===== 記帳精靈：金額大鍵盤 → 項目 → 誰付錢 → 跟誰平分／幫誰付全額 → 確認 =====
+// draft.split 只存「付款人以外選到的人」；平分模式的有效分攤者永遠包含付款人，
+// 所以選 1 個其他人 = 付款人＋那個人共 2 人平分（500 元 → 每人 250），
+// 不會再變成那個人一個人承擔全部。幫別人付全額是另一個模式，付款人不分。
 let wizStep=1;
-const draft={amt:'',item:'',payer:0,split:new Set(),splitInit:false};
+const draft={amt:'',item:'',payer:0,mode:'split',split:new Set(),splitInit:false};
 function draftAmt(){return parseInt(draft.amt||'0',10)||0}
+function effectiveSplit(){
+  const others=[...draft.split].filter(i=>i!==draft.payer).sort((a,b)=>a-b);
+  return draft.mode==='full'?others:[draft.payer,...others].sort((a,b)=>a-b);
+}
+function splitSummary(){
+  const t=trip(),amt=draftAmt(),eff=effectiveSplit(),n=eff.length;
+  const payerName=t.members[draft.payer]||'付款人';
+  const others=eff.filter(i=>i!==draft.payer).map(i=>t.members[i]);
+  if(draft.mode==='full'){
+    if(!n)return '至少選一個要幫付的人';
+    return '🎁 幫 '+others.join('、')+' 付全額：'+fmt(amt)+' 由 '+others.join('、')+' 承擔'
+      +(n>1?'（'+n+' 人分，每人還 '+fmt(amt/n)+'）':'（要還 '+payerName+' '+fmt(amt)+'）')
+      +'，'+payerName+'（付款人）不分';
+  }
+  if(n===1)return '🤝 只有 '+payerName+' 自己：'+fmt(amt)+' 全由自己承擔，不用還錢。要跟別人平分，再點下面的人';
+  return '🤝 平分：'+eff.map(i=>t.members[i]).join(' ＋ ')+' 共 '+n+' 人，'
+    +fmt(amt)+' ÷ '+n+'，每人 '+fmt(amt/n)+'；'+others.join('、')+' 每人要給 '+payerName+' '+fmt(amt/n);
+}
 function renderWizChips(){
   const t=trip();
   if(draft.payer>=t.members.length)draft.payer=0;
-  draft.split=new Set([...draft.split].filter(i=>i<t.members.length));
-  if(!draft.splitInit){t.members.forEach((_,i)=>draft.split.add(i));draft.splitInit=true}
+  draft.split=new Set([...draft.split].filter(i=>i<t.members.length&&i!==draft.payer));
+  if(!draft.splitInit){t.members.forEach((_,i)=>{if(i!==draft.payer)draft.split.add(i)});draft.splitInit=true}
   const pc=$('#payerChips');if(!pc)return;pc.innerHTML='';
-  t.members.forEach((nm,i)=>{const b=document.createElement('button');b.className='mchip'+(draft.payer===i?' on':'');
-    b.textContent=nm;b.onclick=()=>{draft.payer=i;renderWizChips()};pc.append(b)});
+  t.members.forEach((nm,i)=>{const b=document.createElement('button');b.type='button';
+    b.className='mchip'+(draft.payer===i?' on':'');
+    b.textContent=nm;b.onclick=()=>{
+      if(i===draft.payer)return;
+      const old=draft.payer;
+      // 換付款人時保留原本一起分／要還錢的那群人：新付款人從名單拿掉、舊付款人補回去
+      if(draft.split.has(i)){draft.split.delete(i);draft.split.add(old)}
+      else if(draft.mode==='split'&&draft.split.size)draft.split.add(old);
+      draft.payer=i;renderWizChips()};
+    pc.append(b)});
+  // 模式按鈕與說明
+  $('#modeSplit').className='modebtn'+(draft.mode==='split'?' on':'');
+  $('#modeFull').className='modebtn'+(draft.mode==='full'?' on':'');
+  $('#modeSplit').setAttribute('aria-pressed',draft.mode==='split');
+  $('#modeFull').setAttribute('aria-pressed',draft.mode==='full');
+  const payerName=t.members[draft.payer]||'付款人';
+  $('#splitModeHint').textContent=draft.mode==='split'
+    ?'🤝 大家平分：'+payerName+'（付款人）已經算在裡面、不用再選。再點要一起分的人就好——例如只點 1 個人，就是你跟他 2 人平分。'
+    :'🎁 幫別人付全額：'+payerName+'（付款人）不分，點到的人要把錢全額還給 '+payerName+'。想一起分就切回左邊「大家平分」。';
+  $('#splitAll').textContent=draft.mode==='split'?'全員平分':'其他人全選';
+  $('#splitNone').textContent=draft.mode==='split'?'清空其他人':'全不選';
   const sc=$('#splitChips');sc.innerHTML='';
-  t.members.forEach((nm,i)=>{const b=document.createElement('button');b.className='mchip'+(draft.split.has(i)?' on':'');
-    b.textContent=nm;b.onclick=()=>{draft.split.has(i)?draft.split.delete(i):draft.split.add(i);renderWizChips()};sc.append(b)});
-  const n=draft.split.size;
-  $('#splitPreview').textContent=n?('分給 '+n+' 人，每人 '+fmt(draftAmt()/n)):'至少選一個人';
+  t.members.forEach((nm,i)=>{
+    const b=document.createElement('button');b.type='button';
+    if(i===draft.payer){
+      if(draft.mode==='split'){
+        b.className='mchip on locked';b.setAttribute('aria-pressed','true');
+        b.innerHTML=esc(nm)+'<small>付款人，也一起分 ✓</small>';
+        b.title='平分模式付款人固定一起分；不想分請切「幫別人付全額」';
+        b.onclick=()=>{$('#wizErr').textContent='平分模式付款人固定一起分；不想分就切上面「🎁 幫別人付全額」'};
+      }else{
+        b.className='mchip excluded';b.setAttribute('aria-pressed','false');
+        b.innerHTML=esc(nm)+'<small>付款人，不分</small>';
+        b.onclick=()=>{$('#wizErr').textContent='全額模式付款人不分；想一起分就切上面「🤝 大家平分」'};
+      }
+    }else{
+      const on=draft.split.has(i);
+      b.className='mchip'+(on?' on':'');b.setAttribute('aria-pressed',String(on));
+      b.innerHTML=esc(nm)+(on&&draftAmt()>0?'<small>每人 '+fmt(draftAmt()/effectiveSplit().length)+'</small>':'');
+      b.onclick=()=>{draft.split.has(i)?draft.split.delete(i):draft.split.add(i);$('#wizErr').textContent='';renderWizChips()};
+    }
+    sc.append(b)});
+  $('#splitPreview').textContent=splitSummary();
   renderConfirm();
 }
 function renderConfirm(){
-  const el=$('#confirmSum');if(!el)return;const t=trip();
+  const el=$('#confirmSum');if(!el)return;const t=trip(),eff=effectiveSplit();
   el.innerHTML='<div class="bigamt">'+fmt(draftAmt())+'</div>'
     +'<div>項目：<b>'+esc(draft.item||'（未填）')+'</b></div>'
     +'<div>誰付錢：<b>'+esc(t.members[draft.payer]||'?')+'</b> 先付</div>'
-    +'<div>分給：<b>'+esc([...draft.split].sort((a,b)=>a-b).map(i=>t.members[i]).join('、')||'（未選）')+'</b>'
-    +(draft.split.size?'（每人 '+fmt(draftAmt()/draft.split.size)+'）':'')+'</div>';
+    +'<div>分法：<b>'+(draft.mode==='full'?'🎁 幫別人付全額（付款人不分）':'🤝 大家平分（付款人也分）')+'</b></div>'
+    +'<div>'+(draft.mode==='full'?'幫誰付':'平分給誰')+'：<b>'
+    +esc(eff.map(i=>t.members[i]+(i===draft.payer?'（付款人）':'')).join('、')||'（未選）')+'</b>'
+    +(eff.length?'（共 '+eff.length+' 人，每人 '+fmt(draftAmt()/eff.length)+'）':'')+'</div>'
+    +'<div>'+esc(splitSummary())+'</div>';
 }
 function showStep(n){
   wizStep=Math.min(5,Math.max(1,n));
@@ -860,8 +1004,8 @@ function showStep(n){
   if(wizStep===5)renderConfirm();
 }
 function resetDraft(){
-  draft.amt='';draft.item='';draft.payer=0;
-  draft.split=new Set(trip().members.map((_,i)=>i));draft.splitInit=true;
+  draft.amt='';draft.item='';draft.payer=0;draft.mode='split';
+  draft.split=new Set(trip().members.map((_,i)=>i).filter(i=>i!==draft.payer));draft.splitInit=true;
   $('#amtDisp').textContent='0';$('#wizItem').value='';renderWizChips();
 }
 // 大鍵盤
@@ -884,8 +1028,10 @@ function resetDraft(){
     const b=document.createElement('button');b.textContent=x;b.type='button';
     b.onclick=()=>{$('#wizItem').value=x;draft.item=x};iq.append(b)});
   $('#wizItem').addEventListener('input',e=>draft.item=e.target.value.trim());
-  $('#splitAll').onclick=()=>{draft.split=new Set(trip().members.map((_,i)=>i));renderWizChips()};
+  $('#splitAll').onclick=()=>{draft.split=new Set(trip().members.map((_,i)=>i).filter(i=>i!==draft.payer));draft.splitInit=true;renderWizChips()};
   $('#splitNone').onclick=()=>{draft.split=new Set();draft.splitInit=true;renderWizChips()};
+  $('#modeSplit').onclick=()=>{draft.mode='split';$('#wizErr').textContent='';renderWizChips()};
+  $('#modeFull').onclick=()=>{draft.mode='full';$('#wizErr').textContent='';renderWizChips()};
 })();
 $('#startExpBtn').onclick=()=>{
   resetDraft();$('#savedMsg').style.display='none';
@@ -900,17 +1046,19 @@ $('#wizNext').onclick=()=>{
   if(wizStep===1&&!(draftAmt()>0)){err.textContent='先按金額喔';return}
   if(wizStep===2){draft.item=$('#wizItem').value.trim();
     if(!draft.item){err.textContent='填一下花在哪，或點上面快捷';return}}
-  if(wizStep===4&&!draft.split.size){err.textContent='至少選一個人分';return}
+  if(wizStep===4&&draft.mode==='full'&&!draft.split.size){err.textContent='全額模式至少選一個要幫付的人，或切回「大家平分」';return}
   if(wizStep<5){showStep(wizStep+1);return}
   // 確認存入 → 立即更新結算
   const t=trip(),amt=draftAmt(),item=draft.item,payer=draft.payer,
-        split=[...draft.split].sort((a,b)=>a-b);
+        split=effectiveSplit();
   t.expenses.push({item,amt,payer,split});saveState();renderMoney();
   sheetWrite('addExpense',{tripId:t.id,date:new Date().toISOString().slice(0,10),item,amt,
     payer:t.members[payer],split:split.map(i=>t.members[i]).join(',')});
   $('#expWizard').style.display='none';
   const msg=$('#savedMsg');
-  msg.textContent='✅ 已存入：'+item+' '+fmt(amt)+'（'+t.members[payer]+' 先付，分給 '+split.length+' 人）下面結算已更新 👇';
+  msg.textContent='✅ 已存入：'+item+' '+fmt(amt)+'（'+t.members[payer]+' 先付，'
+    +(split.includes(payer)?'跟 '+split.map(i=>t.members[i]).join('、')+' 共 '+split.length+' 人平分':'幫 '+split.map(i=>t.members[i]).join('、')+' 付全額')
+    +'，每人 '+fmt(amt/split.length)+'）下面結算已更新 👇';
   msg.style.display='block';
   $('#startExpBtn').textContent='🧾 再記一筆';
   msg.scrollIntoView({behavior:'smooth',block:'center'});
