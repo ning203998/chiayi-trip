@@ -7,7 +7,13 @@
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4f1ea;color:#26332b}
 header{padding:16px 18px 8px}h1{margin:0;font-size:24px}.sub{color:#6b7a6e;font-size:13px;margin-top:4px;line-height:1.6}
 .card{background:#fff;border:1px solid #ddd6c7;border-radius:18px;margin:12px;padding:14px;box-shadow:0 2px 10px rgba(60,50,20,.06)}
-#mapWrap{padding:6px}svg{width:100%;height:auto;display:block;touch-action:manipulation}
+#mapWrap{padding:6px}.mapStage{position:relative;border-radius:14px;overflow:hidden}
+svg{width:100%;height:auto;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+svg:active{cursor:grabbing}
+.mapCtl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mapCtl button{width:44px;height:44px;padding:0;border-radius:12px;font-size:19px;background:rgba(255,255,255,.94);color:#26332b;border:1px solid #cfc5ae;box-shadow:0 2px 8px rgba(60,50,20,.18)}
+.mapCtl button.wide{width:auto;padding:0 10px;font-size:13px;height:38px}
+.mapHint{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(38,51,43,.78);color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;pointer-events:none}
 .big{font-size:25px;font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#f7f4ec;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:#6b7a6e}
 button{border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:700;background:#2f5d46;color:#fff;cursor:pointer}
 button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
@@ -45,8 +51,17 @@ input[type=date],select{border:1px solid #cfc5ae;border-radius:14px;padding:12px
 <button class="chip alt" data-zone="zhushan">祝山・小笠原</button>
 <button class="chip alt" data-zone="mianyue">眠月線</button>
 </div>
-<svg id="svg" viewBox="0 0 400 620" role="img" aria-label="阿里山園區地圖"></svg>
-<div class="legend"><span>— 步道／鐵道示意</span><span>🔴 我在這裡</span><span>點地圖任何位置＝自己訂位子</span><span>↑ 北</span></div>
+<div class="mapStage">
+<svg id="svg" viewBox="0 0 400 620" role="img" aria-label="阿里山園區地圖，可雙指縮放、拖曳移動"></svg>
+<div class="mapCtl">
+<button id="zoomIn" aria-label="放大地圖">＋</button>
+<button id="zoomOut" aria-label="縮小地圖">－</button>
+<button id="zoomCore" class="wide">🔍 核心放大</button>
+<button id="zoomAll" class="wide">⌂ 全園</button>
+</div>
+<div class="mapHint">雙指縮放・拖曳移動・點一下訂位子</div>
+</div>
+<div class="legend"><span>— 步道／鐵道示意</span><span>🔴 我在這裡</span><span>放大後會出現更多地標名稱</span><span>↑ 北</span></div>
 </div>
 <div class="card" id="locCard">
  <div class="small">你現在在</div><div class="big" id="where">還沒定位</div>
@@ -71,6 +86,12 @@ input[type=date],select{border:1px solid #cfc5ae;border-radius:14px;padding:12px
   <button class="alt" id="compassBtn">🧭 開啟指南針</button>
  </div>
  <div class="small" id="gpsMsg" style="margin-top:8px"></div>
+ <div style="height:10px"></div>
+ <div class="row">
+  <button class="alt" id="snapBtn">🎯 校準：我就在最近地標</button>
+  <button class="alt" id="calibClearBtn" hidden>清除校準</button>
+ </div>
+ <div class="small" id="calibMsg" style="margin-top:8px">紅點偏掉時：走到地標旁（例如受鎮宮門口），按上面校準，紅點會吸附到地標，之後 GPS 自動扣掉偏差。</div>
 </div>
 
 <div class="card" id="tourCard" style="border:2px solid #2f5d46">
@@ -211,22 +232,22 @@ input[type=date],select{border:1px solid #cfc5ae;border-radius:14px;padding:12px
 <script>
 // zone: core=園區核心 zhushan=祝山 mianyue=眠月線 ; cat: station/trail/mianyue
 const LM=[
- {name:'入園售票口',toilet:true,lat:23.50360,lng:120.80060,icon:'🎟️',zone:'core',cat:'station',note:'園區入口・停車場'},
- {name:'旅客服務中心',toilet:true,lat:23.50680,lng:120.80280,icon:'ℹ️',zone:'core',cat:'station',note:'遊園車站・商店街起點'},
+ {name:'入園售票口',toilet:true,lat:23.50897,lng:120.80208,icon:'🎟️',zone:'core',cat:'station',note:'園區入口・停車場'},
+ {name:'旅客服務中心',toilet:true,lat:23.51136,lng:120.80355,icon:'ℹ️',zone:'core',cat:'station',note:'遊園車站・商店街起點'},
  {name:'阿里山車站',toilet:true,lat:23.51016,lng:120.80433,icon:'🚉',zone:'core',cat:'station',note:'沼平線・神木線・祝山線'},
- {name:'阿里山賓館・櫻王',lat:23.51180,lng:120.80780,icon:'🌸',zone:'core',cat:'trail',note:'森之道'},
- {name:'沼平車站',toilet:true,lat:23.51449,lng:120.81403,icon:'🚉',zone:'core',cat:'station',note:'廁所・末班車 15:50・眠月線起點'},
- {name:'沼平公園・櫻之道',lat:23.51388,lng:120.81268,icon:'🌸',zone:'core',cat:'trail',note:'天空步道'},
- {name:'姊妹潭',lat:23.51460,lng:120.80980,icon:'💧',zone:'core',cat:'trail',note:'環潭棧道・木蘭園'},
- {name:'受鎮宮・香林服務區',toilet:true,lat:23.51580,lng:120.80860,icon:'🏮',zone:'core',cat:'trail',note:'美食街・遊園車站・廁所'},
- {name:'三代木・舟之橋',lat:23.51660,lng:120.80720,icon:'🌲',zone:'core',cat:'trail',note:'巨木群棧道'},
- {name:'慈雲寺・博物館',lat:23.51735,lng:120.80756,icon:'🏯',zone:'core',cat:'trail',note:'香林神木・樹靈塔・觀景台'},
- {name:'神木車站・神木遺跡',toilet:true,lat:23.51916,lng:120.80669,icon:'🚉',zone:'core',cat:'station',note:'神怡流瀑・巨木群'},
- {name:'水山巨木',lat:23.51750,lng:120.81950,icon:'🌳',zone:'core',cat:'trail',note:'水山線步道・療癒步道'},
- {name:'對高岳車站',lat:23.51480,lng:120.82450,icon:'🚉',zone:'zhushan',cat:'station',note:'祝山線・對高岳步道'},
- {name:'祝山車站',toilet:true,lat:23.51620,lng:120.82880,icon:'🌅',zone:'zhushan',cat:'station',note:'日出觀景台'},
- {name:'小笠原山觀景台',lat:23.51980,lng:120.83150,icon:'🔭',zone:'zhushan',cat:'trail',note:'360度觀景・雲海晚霞'},
- {name:'十字分道・木平台',lat:23.52450,lng:120.80950,icon:'🪵',zone:'mianyue',cat:'mianyue',note:'塔山步道接回鐵道'},
+ {name:'阿里山賓館・櫻王',lat:23.51550,lng:120.81052,icon:'🌸',zone:'core',cat:'trail',note:'森之道'},
+ {name:'沼平車站',toilet:true,lat:23.51444,lng:120.81417,icon:'🚉',zone:'core',cat:'station',note:'廁所・末班車 15:50・眠月線起點'},
+ {name:'沼平公園・櫻之道',lat:23.51460,lng:120.81300,icon:'🌸',zone:'core',cat:'trail',note:'天空步道'},
+ {name:'姊妹潭',lat:23.51924,lng:120.81404,icon:'💧',zone:'core',cat:'trail',note:'環潭棧道・木蘭園'},
+ {name:'受鎮宮・香林服務區',toilet:true,lat:23.51780,lng:120.81054,icon:'🏮',zone:'core',cat:'trail',note:'美食街・遊園車站・廁所'},
+ {name:'三代木・舟之橋',lat:23.51652,lng:120.80919,icon:'🌲',zone:'core',cat:'trail',note:'巨木群棧道'},
+ {name:'慈雲寺・博物館',lat:23.51725,lng:120.80766,icon:'🏯',zone:'core',cat:'trail',note:'香林神木・樹靈塔・觀景台'},
+ {name:'神木車站・神木遺跡',toilet:true,lat:23.51917,lng:120.80722,icon:'🚉',zone:'core',cat:'station',note:'神怡流瀑・巨木群'},
+ {name:'水山巨木',lat:23.50500,lng:120.80327,icon:'🌳',zone:'core',cat:'trail',note:'水山線步道・療癒步道'},
+ {name:'對高岳車站',lat:23.51708,lng:120.81997,icon:'🚉',zone:'zhushan',cat:'station',note:'祝山線・對高岳步道'},
+ {name:'祝山車站',toilet:true,lat:23.51025,lng:120.82300,icon:'🌅',zone:'zhushan',cat:'station',note:'日出觀景台'},
+ {name:'小笠原山觀景台',lat:23.50616,lng:120.82374,icon:'🔭',zone:'zhushan',cat:'trail',note:'360度觀景・雲海晚霞'},
+ {name:'十字分道・木平台',lat:23.52660,lng:120.81600,icon:'🪵',zone:'mianyue',cat:'mianyue',note:'塔山步道接回鐵道'},
  {name:'1號明隧道・大崩壁',lat:23.53282,lng:120.80562,icon:'⛰️',zone:'mianyue',cat:'mianyue',note:'抓繩索、盡快通過不要停留'},
  {name:'塔山車站・生態廁所',toilet:true,lat:23.53491,lng:120.79567,icon:'🚻',zone:'mianyue',cat:'mianyue',note:'2號隧道出來就是・可休息'},
  {name:'13號橋・許可證信箱',lat:23.54050,lng:120.79850,icon:'🌉',zone:'mianyue',cat:'mianyue',note:'懸空鐵軌開始・投許可證'},
@@ -241,19 +262,22 @@ const TRAILS=[
  ['受鎮宮・香林服務區','阿里山賓館・櫻王'],
  ['沼平車站','水山巨木'],
  ['沼平車站','對高岳車站','祝山車站','小笠原山觀景台'],
- ['阿里山車站','對高岳車站'],
+ ['沼平車站','十字分道・木平台','對高岳車站'],
  ['沼平車站','十字分道・木平台','1號明隧道・大崩壁','塔山車站・生態廁所','13號橋・許可證信箱','19號鐵橋','眠月車站','石猴車站'],
 ];
 const VIEWS={
- all:{minLa:23.500,maxLa:23.559,minLn:120.790,maxLn:120.836},
- core:{minLa:23.501,maxLa:23.522,minLn:120.798,maxLn:120.823},
- zhushan:{minLa:23.508,maxLa:23.524,minLn:120.810,maxLn:120.836},
+ all:{minLa:23.502,maxLa:23.559,minLn:120.790,maxLn:120.828},
+ core:{minLa:23.503,maxLa:23.5215,minLn:120.800,maxLn:120.8165},
+ zhushan:{minLa:23.503,maxLa:23.521,minLn:120.811,maxLn:120.828},
  mianyue:{minLa:23.510,maxLa:23.559,minLn:120.790,maxLn:120.820},
 };
 let myPos=null,watchId=null,view='all',cat='all',heading=null,headingSrc='';
+let rawPos=null,gpsAcc=null;
+let calib=null;try{calib=JSON.parse(localStorage.getItem('alishanCalib')||'null')}catch(e){}
+let vb={x:0,y:0,w:400,h:620}; // 目前可見範圍（base 座標），縮放/平移改這個
 const $=id=>document.getElementById(id);
 const byName=n=>LM.find(p=>p.name===n);
-function bounds(){return VIEWS[view]}
+function bounds(){return VIEWS.all}
 function X(lng){const b=bounds();return 24+(lng-b.minLn)/(b.maxLn-b.minLn)*352}
 function Y(lat){const b=bounds();return 596-(lat-b.minLa)/(b.maxLa-b.minLa)*572}
 function invX(x){const b=bounds();return b.minLn+(x-24)/352*(b.maxLn-b.minLn)}
@@ -264,45 +288,92 @@ function fmtTime(m){const t=Math.round(m/1000/2.6*60);return t<60?t+' 分鐘':Ma
 function bearing(a,b){const y=Math.sin((b.lng-a.lng)*Math.PI/180)*Math.cos(b.lat*Math.PI/180);const x=Math.cos(a.lat*Math.PI/180)*Math.sin(b.lat*Math.PI/180)-Math.sin(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.cos((b.lng-a.lng)*Math.PI/180);return (Math.atan2(y,x)*180/Math.PI+360)%360}
 function dirName(d){return ['北','東北','東','東南','南','西南','西','西北'][Math.round(d/45)%8]}
 function arrowChar(d){return ['⬆️','↗️','➡️','↘️','⬇️','↙️','⬅️','↖️'][Math.round(d/45)%8]}
-function visible(p){return view==='all'||p.zone===view||(view==='core'&&p.name==='沼平車站')}
+function visible(p){return true}
+function zoomK(){return 400/vb.w}
+function clampVB(){vb.w=Math.max(52,Math.min(400,vb.w));vb.h=vb.h;vb.x=Math.max(-24,Math.min(424-vb.w,vb.x));vb.y=Math.max(-24,Math.min(644-vb.h,vb.y))}
+function applyVB(){clampVB();$('svg').setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h)}
+function presetVB(zone){if(zone==='all')return{x:0,y:0,w:400,h:620};const b=VIEWS[zone];
+ return{x:X(b.minLn)-8,y:Y(b.maxLa)-8,w:X(b.maxLn)-X(b.minLn)+16,h:Y(b.minLa)-Y(b.maxLa)+16}}
+function syncZoneBtns(){document.querySelectorAll('#zoneBtns button').forEach(x=>x.classList.toggle('alt',x.getAttribute('data-zone')!==view))}
+function setView(zone){view=zone;vb=presetVB(zone);syncZoneBtns();render()}
+function zoomBy(f,cx,cy){const nw=Math.max(52,Math.min(400,vb.w/f)),r=nw/vb.w;
+ cx=(cx==null?vb.x+vb.w/2:cx);cy=(cy==null?vb.y+vb.h/2:cy);
+ vb.x=cx-(cx-vb.x)*r;vb.y=cy-(cy-vb.y)*r;vb.w=nw;vb.h=vb.h*r;draw()}
+function centerOn(lat,lng){vb.x=X(lng)-vb.w/2;vb.y=Y(lat)-vb.h/2;draw()}
+const PRIO={'入園售票口':1,'阿里山車站':1,'沼平車站':1,'神木車站・神木遺跡':1,'祝山車站':1,'塔山車站・生態廁所':1,'眠月車站':1,'石猴車站':1,
+ '旅客服務中心':2,'姊妹潭':2,'受鎮宮・香林服務區':2,'小笠原山觀景台':2,'1號明隧道・大崩壁':2,'19號鐵橋':2,'十字分道・木平台':2};
+function prio(p){return PRIO[p.name]||3}
 function draw(){
- let s='<rect width="400" height="620" fill="#eef3e6"/>';
- for(let i=0;i<34;i++){const x=(i*67)%400,y=(i*113)%620;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(14+i%3*9)+'" fill="#dbe8cf"/>'}
- s+='<text x="378" y="26" font-size="15" font-weight="800" fill="#2f5d46">↑北</text>';
+ applyVB();
+ const u=vb.w/400,k=zoomK(); // u: 螢幕px換算成地圖單位，標籤/圓點維持固定螢幕大小
+ let s='<rect x="'+(vb.x-60)+'" y="'+(vb.y-60)+'" width="'+(vb.w+120)+'" height="'+(vb.h+120)+'" fill="#eef3e6"/>';
+ for(let i=0;i<34;i++){const x=(i*67)%400,y=(i*113)%620;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(14+i%3*9)+'" fill="#dbe8cf" opacity=".6"/>'}
  TRAILS.forEach(t=>{const pts=t.map(n=>byName(n)).filter(Boolean).map(p=>X(p.lng)+','+Y(p.lat)).join(' ');
-  s+='<polyline points="'+pts+'" fill="none" stroke="#8a6d4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
-  s+='<polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>';});
- LM.filter(visible).forEach(p=>{const x=X(p.lng),y=Y(p.lat);if(x<-10||x>410||y<-10||y>630)return;
-  const left=x>235,short=p.name.split('・')[0];
-  s+='<g data-lm="'+p.name+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#2f5d46" stroke-width="3"/>';
-  s+='<text x="'+x+'" y="'+(y+4)+'" font-size="11" text-anchor="middle">'+p.icon+'</text>';
-  s+='<text x="'+(left?x-14:x+14)+'" y="'+(y+4)+'" font-size="13" font-weight="700" fill="#26332b" text-anchor="'+(left?'end':'start')+'">'+short+'</text></g>';});
+  s+='<polyline points="'+pts+'" fill="none" stroke="#8a6d4a" stroke-width="'+(5*u)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="'+(1.8*u)+'" stroke-dasharray="'+(6*u)+' '+(6*u)+'"/>';});
+ const inVB=(x,y,m)=>x>vb.x-m&&x<vb.x+vb.w+m&&y>vb.y-m&&y<vb.y+vb.h+m;
+ const pts=LM.map(p=>({p:p,x:X(p.lng),y:Y(p.lat)})).filter(o=>inVB(o.x,o.y,30*u));
+ // 圓點先畫（小一點，不互壓）
+ pts.forEach(o=>{const r=(prio(o.p)===1?8:6.5)*u;
+  s+='<g data-lm="'+o.p.name+'" style="cursor:pointer"><circle cx="'+o.x+'" cy="'+o.y+'" r="'+(Math.max(r,13*u))+'" fill="transparent"/>';
+  s+='<circle cx="'+o.x+'" cy="'+o.y+'" r="'+r+'" fill="#fff" stroke="#2f5d46" stroke-width="'+(2.4*u)+'"/>';
+  s+='<text x="'+o.x+'" y="'+(o.y+3.2*u)+'" font-size="'+(9*u)+'" text-anchor="middle" pointer-events="none">'+o.p.icon+'</text></g>';});
+ // 標籤：依縮放層級分級顯示 + 碰撞避讓（放不下就先不顯示，放大就出現）
+ const maxPrio=k<1.45?1:(k<2.25?2:3);
+ const nearName=myPos?[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0].name:null;
+ const fs=12*u,placed=[];
+ if(myPos){const mx=X(myPos.lng),my=Y(myPos.lat),tw=4*13*u;
+  placed.push({x1:mx-tw/2,y1:my-16*u-13*u,x2:mx+tw/2,y2:my-16*u+4*u});}
+ const markerBoxes=pts.map(o=>{const r=9*u;return{x1:o.x-r,y1:o.y-r,x2:o.x+r,y2:o.y+r}});
+ const overlap=(a,b)=>a.x1<b.x2&&a.x2>b.x1&&a.y1<b.y2&&a.y2>b.y1;
+ const labelPts=pts.filter(o=>prio(o.p)<=maxPrio||o.p.name===nearName)
+   .sort((a,b)=>(prio(a.p)-prio(b.p))||((b.p.name===nearName)-(a.p.name===nearName)));
+ labelPts.forEach(o=>{
+  const short=o.p.name.split('・')[0],tw=short.length*fs*1.02,th=fs*1.25,gap=11*u;
+  const cands=[
+   {x:o.x+gap,y:o.y,anchor:'start'},{x:o.x-gap,y:o.y,anchor:'end'},
+   {x:o.x,y:o.y-gap,anchor:'middle'},{x:o.x,y:o.y+gap+fs*0.8,anchor:'middle'},
+   {x:o.x+gap*0.8,y:o.y-gap*0.8,anchor:'start'},{x:o.x-gap*0.8,y:o.y-gap*0.8,anchor:'end'},
+   {x:o.x+gap*0.8,y:o.y+gap*0.8+fs*0.6,anchor:'start'},{x:o.x-gap*0.8,y:o.y+gap*0.8+fs*0.6,anchor:'end'}];
+  for(const c of cands){
+   const x1=c.anchor==='start'?c.x:(c.anchor==='end'?c.x-tw:c.x-tw/2);
+   const box={x1:x1-2*u,y1:c.y-th/2,x2:x1+tw+2*u,y2:c.y+th/2};
+   if(box.x1<vb.x+2*u||box.x2>vb.x+vb.w-2*u||box.y1<vb.y+2*u||box.y2>vb.y+vb.h-2*u)continue;
+   if(placed.some(b=>overlap(box,b)))continue;
+   if(markerBoxes.some(b=>overlap(box,b)))continue;
+   placed.push(box);
+   s+='<text x="'+c.x+'" y="'+(c.y+fs*0.36)+'" font-size="'+fs+'" font-weight="700" fill="#26332b" text-anchor="'+c.anchor+'" pointer-events="none" style="paint-order:stroke" stroke="#eef3e6" stroke-width="'+(3.5*u)+'">'+short+'</text>';
+   break;
+  }});
+ s+='<text x="'+(vb.x+vb.w-8*u)+'" y="'+(vb.y+20*u)+'" font-size="'+(13*u)+'" font-weight="800" fill="#2f5d46" text-anchor="end" style="paint-order:stroke" stroke="#eef3e6" stroke-width="'+(3.5*u)+'">↑北</text>';
  if(savedPin){const px=X(savedPin.lng),py=Y(savedPin.lat);
-  if(px>=-20&&px<=420&&py>=-20&&py<=640){s+='<text x="'+px+'" y="'+(py+6)+'" font-size="20" text-anchor="middle">📌</text>';
-   s+='<text x="'+Math.max(42,Math.min(358,px))+'" y="'+(py-14)+'" font-size="13" font-weight="800" fill="#7a4a21" text-anchor="middle">我的存點</text>';}}
+  if(inVB(px,py,20*u)){s+='<text x="'+px+'" y="'+(py+6*u)+'" font-size="'+(17*u)+'" text-anchor="middle">📌</text>';
+   s+='<text x="'+px+'" y="'+(py-13*u)+'" font-size="'+(12*u)+'" font-weight="800" fill="#7a4a21" text-anchor="middle" style="paint-order:stroke" stroke="#eef3e6" stroke-width="'+(3.5*u)+'">我的存點</text>';}}
  if(myPos){const x=X(myPos.lng),y=Y(myPos.lat);
-  if(x>=-20&&x<=420&&y>=-20&&y<=640){
-   s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="22" fill="#c65d3a"/>';
-   if(heading!=null){const a=heading*Math.PI/180,ax=x+Math.sin(a)*34,ay=y-Math.cos(a)*34;
-    s+='<line x1="'+x+'" y1="'+y+'" x2="'+ax+'" y2="'+ay+'" stroke="#c65d3a" stroke-width="5" stroke-linecap="round"/>';
-    s+='<circle cx="'+ax+'" cy="'+ay+'" r="7" fill="#c65d3a" stroke="#fff" stroke-width="2"/>';
-    s+='<text x="'+ax+'" y="'+(ay+4)+'" font-size="10" text-anchor="middle" fill="#fff">➤</text>';}
-   s+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#c65d3a" stroke="#fff" stroke-width="3"/>';
-   s+='<text x="'+Math.max(42,Math.min(358,x))+'" y="'+(y-18)+'" font-size="15" font-weight="800" fill="#c65d3a" text-anchor="middle">我在這裡</text>';
+  if(inVB(x,y,10*u)){
+   if(gpsAcc&&gpsAcc>15){const upm=Math.abs(X(120.811)-X(120.810))/102;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+Math.min(gpsAcc*upm,140*u)+'" fill="#c65d3a" opacity=".14" stroke="#c65d3a" stroke-width="'+(1.2*u)+'" stroke-dasharray="'+(4*u)+' '+(4*u)+'" pointer-events="none"/>';}
+   s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="'+(19*u)+'" fill="#c65d3a" pointer-events="none"/>';
+   if(heading!=null){const a=heading*Math.PI/180,ax=x+Math.sin(a)*30*u,ay=y-Math.cos(a)*30*u;
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+ax+'" y2="'+ay+'" stroke="#c65d3a" stroke-width="'+(4.5*u)+'" stroke-linecap="round"/>';
+    s+='<circle cx="'+ax+'" cy="'+ay+'" r="'+(6.5*u)+'" fill="#c65d3a" stroke="#fff" stroke-width="'+(2*u)+'"/>';
+    s+='<text x="'+ax+'" y="'+(ay+3.5*u)+'" font-size="'+(9*u)+'" text-anchor="middle" fill="#fff">➤</text>';}
+   s+='<circle cx="'+x+'" cy="'+y+'" r="'+(9.5*u)+'" fill="#c65d3a" stroke="#fff" stroke-width="'+(3*u)+'" pointer-events="none"/>';
+   const lx=Math.max(vb.x+44*u,Math.min(vb.x+vb.w-44*u,x));
+   s+='<text x="'+lx+'" y="'+(y-16*u)+'" font-size="'+(13*u)+'" font-weight="800" fill="#c65d3a" text-anchor="middle" pointer-events="none" style="paint-order:stroke" stroke="#fff" stroke-width="'+(4*u)+'">我在這裡</text>';
   }else{
-   s+='<text x="200" y="40" font-size="14" font-weight="800" fill="#c65d3a" text-anchor="middle">🔴 你在這個範圍外，按「全園」或「找我」</text>';
+   s+='<text x="'+(vb.x+vb.w/2)+'" y="'+(vb.y+22*u)+'" font-size="'+(13*u)+'" font-weight="800" fill="#c65d3a" text-anchor="middle" style="paint-order:stroke" stroke="#fff" stroke-width="'+(4*u)+'">🔴 你在這個範圍外，按「全園」或「找我」</text>';
   }}
  $('svg').innerHTML=s;
- document.querySelectorAll('[data-lm]').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();const p=byName(g.getAttribute('data-lm'));setPos(p.lat,p.lng,'你自己訂在 '+p.name)}));
 }
 
 // 回阿里山站：每個地標的下一站（往車站方向）
 const NEXT={
  '入園售票口':'旅客服務中心','旅客服務中心':'阿里山車站','阿里山賓館・櫻王':'阿里山車站',
- '沼平車站':'阿里山車站','沼平公園・櫻之道':'阿里山賓館・櫻王','姊妹潭':'沼平公園・櫻之道',
+ '沼平車站':'阿里山車站','沼平公園・櫻之道':'沼平車站','姊妹潭':'沼平車站',
  '受鎮宮・香林服務區':'姊妹潭','三代木・舟之橋':'受鎮宮・香林服務區','慈雲寺・博物館':'三代木・舟之橋',
  '神木車站・神木遺跡':'慈雲寺・博物館','水山巨木':'沼平車站',
- '對高岳車站':'沼平車站','祝山車站':'對高岳車站','小笠原山觀景台':'祝山車站',
+ '對高岳車站':'十字分道・木平台','祝山車站':'對高岳車站','小笠原山觀景台':'祝山車站',
  '十字分道・木平台':'沼平車站','1號明隧道・大崩壁':'十字分道・木平台',
  '塔山車站・生態廁所':'1號明隧道・大崩壁','13號橋・許可證信箱':'塔山車站・生態廁所',
  '19號鐵橋':'13號橋・許可證信箱','眠月車站':'19號鐵橋','石猴車站':'眠月車站'
@@ -384,7 +455,7 @@ function render(){
   d.className='lm'+(near&&p.name===near.name?' near':'');
   d.innerHTML='<div><b>'+p.icon+' '+p.name+(p.toilet?' 🚻':'')+'</b><div class="small">'+p.note+'</div></div><div class="km">'+(myPos?'步行約 '+fmtDist(distM(myPos,p)*1.25)+'<br>約 '+fmtTime(distM(myPos,p)*1.25)+(myPos?' '+arrowChar(bearing(myPos,p))+' '+dirName(bearing(myPos,p))+'方':''):'點我訂位')+'</div>';
   d.onclick=()=>setPos(p.lat,p.lng,'你自己訂在 '+p.name);list.appendChild(d)});
- if(!myPos){renderFun();return}
+ if(!myPos){renderCalib();renderFun();return}
  const nd=distM(myPos,near),station=byName('阿里山車站');
  $('where').textContent=nd<120?'就在'+near.name.split('・')[0]+'附近':'離'+near.name.split('・')[0]+'約 '+fmtDist(nd);
  $('nearName').textContent=near.name.split('・')[0];
@@ -395,32 +466,102 @@ function render(){
  $('toiletName').textContent=wc.name.split('・')[0];
  $('toiletDist').textContent=fmtDist(wd)+'・約 '+fmtTime(wd);
  $('compassText').textContent=(heading!=null?arrowChar(heading)+' 朝'+dirName(heading)+' '+Math.round(heading)+'°':'方向未知')+'／廁所'+arrowChar(wb)+' '+dirName(wb)+'方';
- renderReturn();renderPin();renderPhoto();renderFun();
+ renderReturn();renderPin();renderPhoto();renderCalib();renderFun();
 }
 function setPos(lat,lng,msg){myPos={lat:lat,lng:lng};if(msg)$('whereSub').textContent=msg;render()}
-$('svg').addEventListener('click',e=>{
- const r=$('svg').getBoundingClientRect();
- const x=(e.clientX-r.left)/r.width*400,y=(e.clientY-r.top)/r.height*620;
- setPos(invY(y),invX(x),'你自己點地圖訂的位子（GPS 開著會被真實位置蓋掉）');
+function renderCalib(){
+ const btn=$('snapBtn');if(!btn)return;
+ $('calibClearBtn').hidden=!calib;
+ if(!myPos){btn.textContent='🎯 校準：我就在最近地標';return}
+ const near=[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0];
+ const d=Math.round(distM(myPos,near));
+ btn.textContent='🎯 校準：我就在'+near.name.split('・')[0]+'（吸附，差'+d+'公尺）';
+ btn.disabled=d>500;
+ if(calib)$('calibMsg').textContent='已校準：以「'+calib.name+'」為基準修正 GPS 偏差，存在這支手機。換地方覺得不準就清除重校。';
+ else if(d>500)$('calibMsg').textContent='離最近地標（'+near.name.split('・')[0]+'）超過500公尺，先不要吸附；走到地標旁再校準。';
+ else $('calibMsg').textContent='紅點偏掉時：確認你人就在'+near.name.split('・')[0]+'旁，按上面校準吸附，之後 GPS 自動扣掉偏差。';
+}
+// 地圖手勢：拖曳平移、雙指縮放、滾輪縮放；輕點（沒拖動）才訂位子
+const pointers=new Map();let dragMoved=0,dragT=0,pinchD=0,pinchMid=null;
+function svgPoint(e){const r=$('svg').getBoundingClientRect();
+ return{x:vb.x+(e.clientX-r.left)/r.width*vb.w,y:vb.y+(e.clientY-r.top)/r.height*vb.h,r:r}}
+$('svg').addEventListener('pointerdown',e=>{
+ $('svg').setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===1){dragMoved=0;dragT=Date.now()}
+ if(pointers.size===2){const a=[...pointers.values()];
+  pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+  pinchMid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};dragMoved=99}
 });
-document.querySelectorAll('#zoneBtns button').forEach(b=>b.onclick=()=>{
- view=b.getAttribute('data-zone');
- document.querySelectorAll('#zoneBtns button').forEach(x=>x.classList.toggle('alt',x!==b));render();});
+$('svg').addEventListener('pointermove',e=>{
+ if(!pointers.has(e.pointerId))return;
+ const prev=pointers.get(e.pointerId),r=$('svg').getBoundingClientRect();
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===1){
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  dragMoved+=Math.abs(dx)+Math.abs(dy);
+  if(dragMoved>4){vb.x-=dx/r.width*vb.w;vb.y-=dy/r.height*vb.h;draw()}
+ }else if(pointers.size===2){
+  const a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+  const mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+  if(pinchD>0&&d>0){
+   const c=svgPoint({clientX:mid.x,clientY:mid.y});
+   vb.x-=(mid.x-pinchMid.x)/r.width*vb.w;vb.y-=(mid.y-pinchMid.y)/r.height*vb.h;
+   zoomBy(d/pinchD,c.x,c.y);
+  }
+  pinchD=d;pinchMid=mid;
+ }
+});
+function endPointer(e){
+ const wasTap=pointers.size===1&&dragMoved<=6&&Date.now()-dragT<600;
+ pointers.delete(e.pointerId);
+ if(pointers.size<2)pinchD=0;
+ if(!wasTap||e.type==='pointercancel')return;
+ const g=e.target.closest?e.target.closest('[data-lm]'):null;
+ if(g){const p=byName(g.getAttribute('data-lm'));if(p){setPos(p.lat,p.lng,'你自己訂在 '+p.name);return}}
+ const pt=svgPoint(e);
+ setPos(invY(pt.y),invX(pt.x),'你自己點地圖訂的位子（GPS 開著會被真實位置蓋掉）');
+}
+$('svg').addEventListener('pointerup',endPointer);
+$('svg').addEventListener('pointercancel',endPointer);
+$('svg').addEventListener('wheel',e=>{e.preventDefault();
+ const pt=svgPoint(e);zoomBy(e.deltaY<0?1.18:1/1.18,pt.x,pt.y)},{passive:false});
+$('zoomIn').onclick=()=>zoomBy(1.45);
+$('zoomOut').onclick=()=>zoomBy(1/1.45);
+$('zoomCore').onclick=()=>setView('core');
+$('zoomAll').onclick=()=>setView('all');
+document.querySelectorAll('#zoneBtns button').forEach(b=>b.onclick=()=>setView(b.getAttribute('data-zone')));
 document.querySelectorAll('#catBtns button').forEach(b=>b.onclick=()=>{
  cat=b.getAttribute('data-cat');
  document.querySelectorAll('#catBtns button').forEach(x=>x.classList.toggle('alt',x!==b));render();});
 $('centerBtn').onclick=()=>{
  if(!myPos){$('gpsMsg').textContent='還沒定位，先開 GPS 或點地圖訂位子。';return}
  view=myPos.lat>23.522?'mianyue':(myPos.lng>120.822?'zhushan':'core');
- document.querySelectorAll('#zoneBtns button').forEach(x=>x.classList.toggle('alt',x.getAttribute('data-zone')!==view));
- render();window.scrollTo({top:0,behavior:'smooth'});};
+ vb=presetVB(view);syncZoneBtns();centerOn(myPos.lat,myPos.lng);
+ window.scrollTo({top:0,behavior:'smooth'});};
+$('snapBtn').onclick=()=>{
+ if(!myPos)return;
+ const near=[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0];
+ if(distM(myPos,near)>500)return;
+ if(rawPos){calib={dLat:near.lat-rawPos.lat,dLng:near.lng-rawPos.lng,name:near.name.split('・')[0]};
+  try{localStorage.setItem('alishanCalib',JSON.stringify(calib))}catch(e){}}
+ gpsAcc=null;
+ setPos(near.lat,near.lng,'已吸附到 '+near.name+(rawPos?'，之後 GPS 會自動扣掉這次偏差':''));
+};
+$('calibClearBtn').onclick=()=>{
+ calib=null;try{localStorage.removeItem('alishanCalib')}catch(e){}
+ $('calibMsg').textContent='校準已清除，紅點回到原始 GPS。';
+ if(rawPos)setPos(rawPos.lat,rawPos.lng,'校準已清除，原始 GPS 位置');else render();
+};
 $('gpsBtn').onclick=()=>{
  if(!navigator.geolocation){$('gpsMsg').textContent='這個瀏覽器不支援定位，點地圖自己訂。';return}
  if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;$('gpsBtn').textContent='📍 開啟 GPS 跟著我';$('gpsMsg').textContent='GPS 已關。';return}
  $('gpsBtn').textContent='⏸ 停止 GPS';$('gpsMsg').textContent='定位中…第一次要等一下，允許定位權限。';
  watchId=navigator.geolocation.watchPosition(pos=>{
    if(pos.coords.heading!=null&&!isNaN(pos.coords.heading)&&(pos.coords.speed==null||pos.coords.speed>0.3)){heading=pos.coords.heading;headingSrc='GPS'}
-   setPos(pos.coords.latitude,pos.coords.longitude,'GPS 即時定位（誤差約 '+Math.round(pos.coords.accuracy)+' 公尺'+(heading!=null?'・朝'+dirName(heading):'')+'）');
+   rawPos={lat:pos.coords.latitude,lng:pos.coords.longitude};gpsAcc=pos.coords.accuracy;
+   const cl=calib?{lat:rawPos.lat+calib.dLat,lng:rawPos.lng+calib.dLng}:rawPos;
+   setPos(cl.lat,cl.lng,'GPS 即時定位（誤差約 '+Math.round(pos.coords.accuracy)+' 公尺'+(calib?'・已用「'+calib.name+'」校準':'')+(heading!=null?'・朝'+dirName(heading):'')+'）'+(pos.coords.accuracy>60?'。誤差偏大，紅點可能偏，走到地標旁按下面「校準」吸附。':''));
    $('gpsMsg').textContent='更新時間 '+new Date().toLocaleTimeString('zh-TW')+'・走路時不用一直看手機，停下來再看。';
  },err=>{$('gpsMsg').textContent='定位失敗（'+err.message+'）。隧道裡沒訊號正常；或到設定允許定位，再按一次。也可以點地圖自己訂。'},
  {enableHighAccuracy:true,maximumAge:5000,timeout:20000});
@@ -819,4 +960,11 @@ function tick(){const now=new Date(),end=new Date(now);end.setHours(15,50,0,0);
  const clockTxt=m>0?'現在 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'，離沼平末班車 15:50 還有 '+Math.floor(m/60)+' 小時 '+(m%60)+' 分。':'末班車 15:50 已過，沼平回阿里山站只能步行，慢慢走注意安全。';
  $('clock').textContent=clockTxt;const c2=$('clock2');if(c2)c2.textContent=clockTxt;if(myPos)renderReturn();}
 tick();setInterval(tick,30000);render();renderPin();renderPhoto();
+// 深連結：#core / #zhushan / #mianyue 直接開該區；#core&pos=lat,lng 預先訂位（分享位置用）
+(function(){const h=location.hash.replace('#','');if(!h)return;const parts=h.split('&');
+ const zone=['core','zhushan','mianyue','all'].find(z=>parts.includes(z));
+ const posPart=parts.find(x=>x.indexOf('pos=')===0);
+ if(zone)setView(zone);
+ if(posPart){const a=posPart.slice(4).split(',').map(Number);
+  if(a.length===2&&isFinite(a[0])&&isFinite(a[1]))setPos(a[0],a[1],'分享連結訂的位置');}})();
 </script></body></html>
