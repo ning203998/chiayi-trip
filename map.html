@@ -1,135 +1,222 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>眠月線動態地圖｜我走到哪了</title>
+<title>阿里山園區動態地圖｜我走到哪了</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4f1ea;color:#26332b}
-header{padding:16px 18px 8px}h1{margin:0;font-size:24px}.sub{color:#6b7a6e;font-size:13px;margin-top:4px}
+header{padding:16px 18px 8px}h1{margin:0;font-size:24px}.sub{color:#6b7a6e;font-size:13px;margin-top:4px;line-height:1.6}
 .card{background:#fff;border:1px solid #ddd6c7;border-radius:18px;margin:12px;padding:14px;box-shadow:0 2px 10px rgba(60,50,20,.06)}
-#mapWrap{padding:6px}svg{width:100%;height:auto;display:block}
-.big{font-size:26px;font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#f7f4ec;border-radius:14px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#6b7a6e}
+#mapWrap{padding:6px}svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.big{font-size:25px;font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#f7f4ec;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:#6b7a6e}
 button{border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:700;background:#2f5d46;color:#fff;cursor:pointer}
 button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
+.chip{padding:9px 13px;font-size:14px}
 .lm{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid #eee5d3;cursor:pointer}
-.lm:last-child{border:0}.lm .km{color:#8a7a5a;font-size:13px;text-align:right}.lm.done{opacity:.45}.lm.next{background:#fff4e8;border-radius:10px;padding-left:8px;padding-right:8px}
-.bar{height:14px;background:#e9e2d2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f5d46,#7fae7a);width:0;transition:width .6s}
-input[type=range]{width:100%;height:36px}.warn{background:#fdecea;border-color:#f2c4bd}.small{font-size:13px;color:#6b7a6e;line-height:1.6}
+.lm:last-child{border:0}.lm .km{color:#8a7a5a;font-size:13px;text-align:right;white-space:nowrap}.lm.near{background:#fff4e8;border-radius:10px;padding-left:8px;padding-right:8px}
+.small{font-size:13px;color:#6b7a6e;line-height:1.6}.warn{background:#fdecea;border-color:#f2c4bd}
 .pulse{animation:p 1.6s infinite}@keyframes p{0%{opacity:.5}100%{opacity:0}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6b7a6e;padding:4px 8px 8px}
 </style></head><body>
-<header><h1>🚂 眠月線動態地圖</h1><div class="sub">沼平 → 明隧道 → 塔山車站（生態廁所）→ 眠月車站 → 石猴・不用訊號也能看路線</div></header>
-<div class="card" id="mapWrap"><svg id="svg" viewBox="0 0 400 560" role="img" aria-label="眠月線路線圖"></svg></div>
+<header><h1>🌲 阿里山園區動態地圖</h1><div class="sub">整個阿里山國家森林遊樂區：入口・阿里山站・沼平・姊妹潭・神木・祝山・水山・眠月線。紅點跟著你走，沒 GPS 也可以自己訂位子。</div></header>
+<div class="card" id="mapWrap">
+<div class="row" id="zoneBtns" style="padding:6px">
+<button class="chip" data-zone="all">全園</button>
+<button class="chip alt" data-zone="core">園區核心</button>
+<button class="chip alt" data-zone="zhushan">祝山・小笠原</button>
+<button class="chip alt" data-zone="mianyue">眠月線</button>
+</div>
+<svg id="svg" viewBox="0 0 400 620" role="img" aria-label="阿里山園區地圖"></svg>
+<div class="legend"><span>— 步道／鐵道示意</span><span>🔴 我在這裡</span><span>點地圖任何位置＝自己訂位子</span><span>↑ 北</span></div>
+</div>
 <div class="card">
  <div class="small">你現在在</div><div class="big" id="where">還沒定位</div>
  <div class="small" id="whereSub">按下面綠色按鈕，允許定位就會自己跟著你走。隧道裡沒 GPS 是正常的，出隧道會自己回來。</div>
- <div style="height:10px"></div><div class="bar"><i id="prog"></i></div>
- <div class="small" id="progText" style="margin-top:6px"></div>
  <div style="height:12px"></div>
  <div class="row">
-  <div class="stat"><b id="nextName">—</b><span>下一站</span></div>
-  <div class="stat"><b id="nextDist">—</b><span>還要走</span></div>
-  <div class="stat"><b id="nextTime">—</b><span>約需時間</span></div>
+  <div class="stat"><b id="nearName">—</b><span>最近地標</span></div>
+  <div class="stat"><b id="nearDist">—</b><span>直線距離</span></div>
+  <div class="stat"><b id="backDist">—</b><span>回阿里山站約</span></div>
  </div>
+ <div style="height:10px"></div>
+ <div class="row">
+  <div class="stat"><b id="toiletName">—</b><span>🚻 最近廁所</span></div>
+  <div class="stat"><b id="toiletDist">—</b><span>步行距離・時間估算</span></div>
+  <div class="stat"><b id="compassText">—</b><span>🧭 我的方向／廁所方位</span></div>
+ </div>
+ <div class="small" id="walkNote" style="margin-top:8px">步行估算：直線距離 ×1.25 步道係數、時速約 2.6 公里，山路實際會更久。</div>
  <div style="height:12px"></div>
  <div class="row">
   <button id="gpsBtn">📍 開啟 GPS 跟著我</button>
-  <button class="alt" id="dirBtn">方向：去程 →</button>
+  <button class="alt" id="centerBtn">🎯 找我</button>
+  <button class="alt" id="compassBtn">🧭 開啟指南針</button>
  </div>
  <div class="small" id="gpsMsg" style="margin-top:8px"></div>
 </div>
 <div class="card">
  <h3 style="margin:0 0 4px">✋ 自己訂位子（沒 GPS 時）</h3>
- <div class="small">拖滑桿，或直接點下面任何一個地標，就把你訂在那裡。</div>
- <input type="range" id="slider" min="1.3" max="9.26" step="0.01" value="1.3" aria-label="手動位置里程">
+ <div class="small">直接點上面地圖，或點下面任何一個地標，就把你訂在那裡。</div>
+ <div class="row" id="catBtns" style="margin:10px 0">
+  <button class="chip" data-cat="all">全部</button>
+  <button class="chip alt" data-cat="station">車站・入口</button>
+  <button class="chip alt" data-cat="trail">步道景點</button>
+  <button class="chip alt" data-cat="mianyue">眠月線</button>
+ </div>
  <div id="list"></div>
 </div>
-<div class="card warn"><b>⏰ 記得：12:30 折返底線・沼平末班車 15:50</b>
+<div class="card warn"><b>⏰ 沼平末班車 15:50・眠月線 12:30 折返底線</b>
 <div class="small" id="clock"></div>
-<div class="small">懸空鐵軌橋在塔山車站之後，19 號橋開始最明顯。橋上不要久停擋路，拍照到橋邊空地再拍。路線為示意圖，地標座標為公開資料近似值，不能取代現場指標與許可證規定。</div></div>
+<div class="small">懸空鐵軌橋在塔山車站之後，19 號橋開始最明顯，橋上不要久停。祝山觀日步道施工封閉期間請依現場公告改道。本圖為示意圖，地標座標為公開資料近似值、距離為直線估算，不能取代現場指標、官方地圖與許可證規定。</div></div>
 <p class="small" style="text-align:center"><a href="./">← 回嘉義小旅行</a></p>
 <script>
+// zone: core=園區核心 zhushan=祝山 mianyue=眠月線 ; cat: station/trail/mianyue
 const LM=[
- {name:'沼平車站',km:1.3,lat:23.51444,lng:120.81417,icon:'🚉',note:'出發・廁所・末班車 15:50'},
- {name:'十字分道・木平台',km:2.9,lat:23.5245,lng:120.8095,icon:'🪵',note:'塔山步道接回鐵道'},
- {name:'1號明隧道・大崩壁',km:4.4,lat:23.53282,lng:120.80562,icon:'⛰️',note:'抓繩索、盡快通過不要停留'},
- {name:'塔山車站・生態廁所',km:5.5,lat:23.53491,lng:120.79567,icon:'🚻',note:'2號隧道出來就是・可休息'},
- {name:'13號橋・許可證信箱',km:6.4,lat:23.5405,lng:120.7985,icon:'🌉',note:'懸空鐵軌開始・投許可證'},
- {name:'19號鐵橋',km:7.4,lat:23.5448,lng:120.8025,icon:'📸',note:'最明顯的懸空橋・拍照點'},
- {name:'眠月車站',km:8.0,lat:23.54750,lng:120.80528,icon:'🌙',note:'折返點・廁所'},
- {name:'石猴車站',km:9.26,lat:23.55587,lng:120.80903,icon:'🐒',note:'終點（今天不攻頂）'},
+ {name:'入園售票口',toilet:true,lat:23.50360,lng:120.80060,icon:'🎟️',zone:'core',cat:'station',note:'園區入口・停車場'},
+ {name:'旅客服務中心',toilet:true,lat:23.50680,lng:120.80280,icon:'ℹ️',zone:'core',cat:'station',note:'遊園車站・商店街起點'},
+ {name:'阿里山車站',toilet:true,lat:23.51016,lng:120.80433,icon:'🚉',zone:'core',cat:'station',note:'沼平線・神木線・祝山線'},
+ {name:'阿里山賓館・櫻王',lat:23.51180,lng:120.80780,icon:'🌸',zone:'core',cat:'trail',note:'森之道'},
+ {name:'沼平車站',toilet:true,lat:23.51449,lng:120.81403,icon:'🚉',zone:'core',cat:'station',note:'廁所・末班車 15:50・眠月線起點'},
+ {name:'沼平公園・櫻之道',lat:23.51388,lng:120.81268,icon:'🌸',zone:'core',cat:'trail',note:'天空步道'},
+ {name:'姊妹潭',lat:23.51460,lng:120.80980,icon:'💧',zone:'core',cat:'trail',note:'環潭棧道・木蘭園'},
+ {name:'受鎮宮・香林服務區',toilet:true,lat:23.51580,lng:120.80860,icon:'🏮',zone:'core',cat:'trail',note:'美食街・遊園車站・廁所'},
+ {name:'三代木・舟之橋',lat:23.51660,lng:120.80720,icon:'🌲',zone:'core',cat:'trail',note:'巨木群棧道'},
+ {name:'慈雲寺・博物館',lat:23.51735,lng:120.80756,icon:'🏯',zone:'core',cat:'trail',note:'香林神木・樹靈塔・觀景台'},
+ {name:'神木車站・神木遺跡',toilet:true,lat:23.51916,lng:120.80669,icon:'🚉',zone:'core',cat:'station',note:'神怡流瀑・巨木群'},
+ {name:'水山巨木',lat:23.51750,lng:120.81950,icon:'🌳',zone:'core',cat:'trail',note:'水山線步道・療癒步道'},
+ {name:'對高岳車站',lat:23.51480,lng:120.82450,icon:'🚉',zone:'zhushan',cat:'station',note:'祝山線・對高岳步道'},
+ {name:'祝山車站',toilet:true,lat:23.51620,lng:120.82880,icon:'🌅',zone:'zhushan',cat:'station',note:'日出觀景台'},
+ {name:'小笠原山觀景台',lat:23.51980,lng:120.83150,icon:'🔭',zone:'zhushan',cat:'trail',note:'360度觀景・雲海晚霞'},
+ {name:'十字分道・木平台',lat:23.52450,lng:120.80950,icon:'🪵',zone:'mianyue',cat:'mianyue',note:'塔山步道接回鐵道'},
+ {name:'1號明隧道・大崩壁',lat:23.53282,lng:120.80562,icon:'⛰️',zone:'mianyue',cat:'mianyue',note:'抓繩索、盡快通過不要停留'},
+ {name:'塔山車站・生態廁所',toilet:true,lat:23.53491,lng:120.79567,icon:'🚻',zone:'mianyue',cat:'mianyue',note:'2號隧道出來就是・可休息'},
+ {name:'13號橋・許可證信箱',lat:23.54050,lng:120.79850,icon:'🌉',zone:'mianyue',cat:'mianyue',note:'懸空鐵軌開始・投許可證'},
+ {name:'19號鐵橋',lat:23.54480,lng:120.80250,icon:'📸',zone:'mianyue',cat:'mianyue',note:'最明顯的懸空橋・拍照點'},
+ {name:'眠月車站',toilet:true,lat:23.54750,lng:120.80528,icon:'🌙',zone:'mianyue',cat:'mianyue',note:'折返點・廁所'},
+ {name:'石猴車站',lat:23.55587,lng:120.80903,icon:'🐒',zone:'mianyue',cat:'mianyue',note:'眠月線終點'},
 ];
-let myKm=null,dir=1,watchId=null;
+// 步道／鐵道示意線（地標名稱串接）
+const TRAILS=[
+ ['入園售票口','旅客服務中心','阿里山車站','阿里山賓館・櫻王','沼平公園・櫻之道','沼平車站'],
+ ['沼平車站','姊妹潭','受鎮宮・香林服務區','三代木・舟之橋','慈雲寺・博物館','神木車站・神木遺跡'],
+ ['受鎮宮・香林服務區','阿里山賓館・櫻王'],
+ ['沼平車站','水山巨木'],
+ ['沼平車站','對高岳車站','祝山車站','小笠原山觀景台'],
+ ['阿里山車站','對高岳車站'],
+ ['沼平車站','十字分道・木平台','1號明隧道・大崩壁','塔山車站・生態廁所','13號橋・許可證信箱','19號鐵橋','眠月車站','石猴車站'],
+];
+const VIEWS={
+ all:{minLa:23.500,maxLa:23.559,minLn:120.790,maxLn:120.836},
+ core:{minLa:23.501,maxLa:23.522,minLn:120.798,maxLn:120.823},
+ zhushan:{minLa:23.508,maxLa:23.524,minLn:120.810,maxLn:120.836},
+ mianyue:{minLa:23.510,maxLa:23.559,minLn:120.790,maxLn:120.820},
+};
+let myPos=null,watchId=null,view='all',cat='all',heading=null,headingSrc='';
 const $=id=>document.getElementById(id);
-const lats=LM.map(p=>p.lat),lngs=LM.map(p=>p.lng);
-const minLa=Math.min(...lats)-.002,maxLa=Math.max(...lats)+.002,minLn=Math.min(...lngs)-.003,maxLn=Math.max(...lngs)+.003;
-const X=lng=>30+(lng-minLn)/(maxLn-minLn)*340, Y=lat=>530-(lat-minLa)/(maxLa-minLa)*500;
-function posAtKm(km){
- if(km<=LM[0].km)return LM[0]; if(km>=LM[LM.length-1].km)return LM[LM.length-1];
- for(let i=0;i<LM.length-1;i++){const a=LM[i],b=LM[i+1];if(km>=a.km&&km<=b.km){const t=(km-a.km)/(b.km-a.km);return{lat:a.lat+(b.lat-a.lat)*t,lng:a.lng+(b.lng-a.lng)*t}}}
-}
-function nearestKm(lat,lng){
- let best=1e18,bkm=LM[0].km;
- const kx=Math.cos(lat*Math.PI/180)*111320,ky=110540;
- for(let i=0;i<LM.length-1;i++){const a=LM[i],b=LM[i+1];
-  const ax=(a.lng-lng)*kx,ay=(a.lat-lat)*ky,bx=(b.lng-lng)*kx,by=(b.lat-lat)*ky;
-  const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=Math.max(0,Math.min(1,t));
-  const px=ax+dx*t,py=ay+dy*t,d=px*px+py*py;
-  if(d<best){best=d;bkm=a.km+(b.km-a.km)*t}}
- return{km:bkm,off:Math.sqrt(best)};
-}
-function fmtDist(km){return km<1?Math.round(km*1000)+' 公尺':km.toFixed(2)+' 公里'}
-function fmtTime(km){const m=Math.round(km/2.6*60);return m<60?m+' 分鐘':Math.floor(m/60)+' 小時 '+(m%60)+' 分'}
+const byName=n=>LM.find(p=>p.name===n);
+function bounds(){return VIEWS[view]}
+function X(lng){const b=bounds();return 24+(lng-b.minLn)/(b.maxLn-b.minLn)*352}
+function Y(lat){const b=bounds();return 596-(lat-b.minLa)/(b.maxLa-b.minLa)*572}
+function invX(x){const b=bounds();return b.minLn+(x-24)/352*(b.maxLn-b.minLn)}
+function invY(y){const b=bounds();return b.minLa+(596-y)/572*(b.maxLa-b.minLa)}
+function distM(a,b){const kx=Math.cos(a.lat*Math.PI/180)*111320,ky=110540;return Math.hypot((a.lng-b.lng)*kx,(a.lat-b.lat)*ky)}
+function fmtDist(m){return m<1000?Math.round(m)+' 公尺':(m/1000).toFixed(2)+' 公里'}
+function fmtTime(m){const t=Math.round(m/1000/2.6*60);return t<60?t+' 分鐘':Math.floor(t/60)+' 小時 '+(t%60)+' 分'}
+function bearing(a,b){const y=Math.sin((b.lng-a.lng)*Math.PI/180)*Math.cos(b.lat*Math.PI/180);const x=Math.cos(a.lat*Math.PI/180)*Math.sin(b.lat*Math.PI/180)-Math.sin(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.cos((b.lng-a.lng)*Math.PI/180);return (Math.atan2(y,x)*180/Math.PI+360)%360}
+function dirName(d){return ['北','東北','東','東南','南','西南','西','西北'][Math.round(d/45)%8]}
+function arrowChar(d){return ['⬆️','↗️','➡️','↘️','⬇️','↙️','⬅️','↖️'][Math.round(d/45)%8]}
+function visible(p){return view==='all'||p.zone===view||(view==='core'&&p.name==='沼平車站')}
 function draw(){
- const pts=LM.map(p=>X(p.lng)+','+Y(p.lat)).join(' ');
- let s='<rect width="400" height="560" fill="#eef3e6"/>';
- for(let i=0;i<26;i++){const x=(i*67)%400,y=(i*113)%560;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(14+i%3*8)+'" fill="#dbe8cf"/>'}
- s+='<polyline points="'+pts+'" fill="none" stroke="#8a6d4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
- s+='<polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>';
- LM.forEach(p=>{const x=X(p.lng),y=Y(p.lat),left=x>215;
-  s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="#fff" stroke="#2f5d46" stroke-width="3"/>';
+ let s='<rect width="400" height="620" fill="#eef3e6"/>';
+ for(let i=0;i<34;i++){const x=(i*67)%400,y=(i*113)%620;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(14+i%3*9)+'" fill="#dbe8cf"/>'}
+ s+='<text x="378" y="26" font-size="15" font-weight="800" fill="#2f5d46">↑北</text>';
+ TRAILS.forEach(t=>{const pts=t.map(n=>byName(n)).filter(Boolean).map(p=>X(p.lng)+','+Y(p.lat)).join(' ');
+  s+='<polyline points="'+pts+'" fill="none" stroke="#8a6d4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>';});
+ LM.filter(visible).forEach(p=>{const x=X(p.lng),y=Y(p.lat);if(x<-10||x>410||y<-10||y>630)return;
+  const left=x>235,short=p.name.split('・')[0];
+  s+='<g data-lm="'+p.name+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#2f5d46" stroke-width="3"/>';
   s+='<text x="'+x+'" y="'+(y+4)+'" font-size="11" text-anchor="middle">'+p.icon+'</text>';
-  s+='<text x="'+(left?x-15:x+15)+'" y="'+(y+4)+'" font-size="14" font-weight="700" fill="#26332b" text-anchor="'+(left?'end':'start')+'">'+p.name.split('・')[0]+'</text>';
-  s+='<text x="'+(left?x-15:x+15)+'" y="'+(y+19)+'" font-size="11" fill="#7a8a7d" text-anchor="'+(left?'end':'start')+'">'+p.km.toFixed(1)+'K</text>';});
- if(myKm!=null){const p=posAtKm(myKm),x=X(p.lng),y=Y(p.lat);
-  s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="20" fill="#c65d3a"/>';
-  s+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#c65d3a" stroke="#fff" stroke-width="3"/>';
-  s+='<text x="'+x+'" y="'+(y-18)+'" font-size="15" font-weight="800" fill="#c65d3a" text-anchor="middle">我在這裡</text>';}
+  s+='<text x="'+(left?x-14:x+14)+'" y="'+(y+4)+'" font-size="13" font-weight="700" fill="#26332b" text-anchor="'+(left?'end':'start')+'">'+short+'</text></g>';});
+ if(myPos){const x=X(myPos.lng),y=Y(myPos.lat);
+  if(x>=-20&&x<=420&&y>=-20&&y<=640){
+   s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="22" fill="#c65d3a"/>';
+   if(heading!=null){const a=heading*Math.PI/180,ax=x+Math.sin(a)*34,ay=y-Math.cos(a)*34;
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+ax+'" y2="'+ay+'" stroke="#c65d3a" stroke-width="5" stroke-linecap="round"/>';
+    s+='<circle cx="'+ax+'" cy="'+ay+'" r="7" fill="#c65d3a" stroke="#fff" stroke-width="2"/>';
+    s+='<text x="'+ax+'" y="'+(ay+4)+'" font-size="10" text-anchor="middle" fill="#fff">➤</text>';}
+   s+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#c65d3a" stroke="#fff" stroke-width="3"/>';
+   s+='<text x="'+Math.max(42,Math.min(358,x))+'" y="'+(y-18)+'" font-size="15" font-weight="800" fill="#c65d3a" text-anchor="middle">我在這裡</text>';
+  }else{
+   s+='<text x="200" y="40" font-size="14" font-weight="800" fill="#c65d3a" text-anchor="middle">🔴 你在這個範圍外，按「全園」或「找我」</text>';
+  }}
  $('svg').innerHTML=s;
+ document.querySelectorAll('[data-lm]').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();const p=byName(g.getAttribute('data-lm'));setPos(p.lat,p.lng,'你自己訂在 '+p.name)}));
 }
 function render(){
  draw();
  const list=$('list');list.innerHTML='';
- let next=null;
- if(myKm!=null){const sorted=dir>0?LM:[...LM].reverse();next=sorted.find(p=>dir>0?p.km>myKm+0.03:p.km<myKm-0.03)||null}
- LM.forEach(p=>{const d=document.createElement('div');d.className='lm'+(myKm!=null&&((dir>0&&p.km<myKm-0.03)||(dir<0&&p.km>myKm+0.03))?' done':'')+(next&&p.name===next.name?' next':'');
-  d.innerHTML='<div><b>'+p.icon+' '+p.name+'</b><div class="small">'+p.note+'</div></div><div class="km">'+p.km.toFixed(2)+'K'+(myKm!=null?'<br>距你 '+fmtDist(Math.abs(p.km-myKm)):'')+'</div>';
-  d.onclick=()=>setKm(p.km,'你自己訂在 '+p.name);list.appendChild(d)});
- if(myKm==null)return;
- const near=[...LM].sort((a,b)=>Math.abs(a.km-myKm)-Math.abs(b.km-myKm))[0];
- $('where').textContent='約 '+myKm.toFixed(2)+'K・離'+near.name.split('・')[0]+' '+fmtDist(Math.abs(near.km-myKm));
- const pct=Math.max(0,Math.min(100,(myKm-1.3)/(9.26-1.3)*100));
- $('prog').style.width=pct+'%';
- $('progText').textContent='沼平出發已走 '+fmtDist(myKm-1.3)+'（到石猴全程 '+pct.toFixed(0)+'%）・回沼平還要 '+fmtDist(myKm-1.3)+'，約 '+fmtTime(myKm-1.3);
- if(next){$('nextName').textContent=next.name.split('・')[0];$('nextDist').textContent=fmtDist(Math.abs(next.km-myKm));$('nextTime').textContent=fmtTime(Math.abs(next.km-myKm))}
- else{$('nextName').textContent=dir>0?'已到終點':'已回沼平';$('nextDist').textContent='—';$('nextTime').textContent='—'}
- $('slider').value=myKm;
+ const near=myPos?[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0]:null;
+ LM.filter(p=>cat==='all'||p.cat===cat).forEach(p=>{const d=document.createElement('div');
+  d.className='lm'+(near&&p.name===near.name?' near':'');
+  d.innerHTML='<div><b>'+p.icon+' '+p.name+(p.toilet?' 🚻':'')+'</b><div class="small">'+p.note+'</div></div><div class="km">'+(myPos?'步行約 '+fmtDist(distM(myPos,p)*1.25)+'<br>約 '+fmtTime(distM(myPos,p)*1.25)+(myPos?' '+arrowChar(bearing(myPos,p))+' '+dirName(bearing(myPos,p))+'方':''):'點我訂位')+'</div>';
+  d.onclick=()=>setPos(p.lat,p.lng,'你自己訂在 '+p.name);list.appendChild(d)});
+ if(!myPos)return;
+ const nd=distM(myPos,near),station=byName('阿里山車站');
+ $('where').textContent=nd<120?'就在'+near.name.split('・')[0]+'附近':'離'+near.name.split('・')[0]+'約 '+fmtDist(nd);
+ $('nearName').textContent=near.name.split('・')[0];
+ $('nearDist').textContent=fmtDist(nd);
+ $('backDist').textContent=fmtDist(distM(myPos,station)*1.25)+'・'+fmtTime(distM(myPos,station)*1.25);
+ const wc=[...LM].filter(p=>p.toilet).sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0];
+ const wd=distM(myPos,wc)*1.25,wb=bearing(myPos,wc);
+ $('toiletName').textContent=wc.name.split('・')[0];
+ $('toiletDist').textContent=fmtDist(wd)+'・約 '+fmtTime(wd);
+ $('compassText').textContent=(heading!=null?arrowChar(heading)+' 朝'+dirName(heading)+' '+Math.round(heading)+'°':'方向未知')+'／廁所'+arrowChar(wb)+' '+dirName(wb)+'方';
 }
-function setKm(km,msg){myKm=Math.max(1.3,Math.min(9.26,km));if(msg)$('whereSub').textContent=msg;render()}
-$('slider').addEventListener('input',e=>setKm(+e.target.value,'手動訂位中（GPS 開著會被真實位置蓋掉）'));
-$('dirBtn').onclick=()=>{dir*=-1;$('dirBtn').textContent=dir>0?'方向：去程 →':'方向：← 回程';$('dirBtn').classList.toggle('on',dir<0);render()};
+function setPos(lat,lng,msg){myPos={lat:lat,lng:lng};if(msg)$('whereSub').textContent=msg;render()}
+$('svg').addEventListener('click',e=>{
+ const r=$('svg').getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width*400,y=(e.clientY-r.top)/r.height*620;
+ setPos(invY(y),invX(x),'你自己點地圖訂的位子（GPS 開著會被真實位置蓋掉）');
+});
+document.querySelectorAll('#zoneBtns button').forEach(b=>b.onclick=()=>{
+ view=b.getAttribute('data-zone');
+ document.querySelectorAll('#zoneBtns button').forEach(x=>x.classList.toggle('alt',x!==b));render();});
+document.querySelectorAll('#catBtns button').forEach(b=>b.onclick=()=>{
+ cat=b.getAttribute('data-cat');
+ document.querySelectorAll('#catBtns button').forEach(x=>x.classList.toggle('alt',x!==b));render();});
+$('centerBtn').onclick=()=>{
+ if(!myPos){$('gpsMsg').textContent='還沒定位，先開 GPS 或點地圖訂位子。';return}
+ view=myPos.lat>23.522?'mianyue':(myPos.lng>120.822?'zhushan':'core');
+ document.querySelectorAll('#zoneBtns button').forEach(x=>x.classList.toggle('alt',x.getAttribute('data-zone')!==view));
+ render();window.scrollTo({top:0,behavior:'smooth'});};
 $('gpsBtn').onclick=()=>{
- if(!navigator.geolocation){$('gpsMsg').textContent='這個瀏覽器不支援定位，用下面滑桿自己訂。';return}
+ if(!navigator.geolocation){$('gpsMsg').textContent='這個瀏覽器不支援定位，點地圖自己訂。';return}
  if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;$('gpsBtn').textContent='📍 開啟 GPS 跟著我';$('gpsMsg').textContent='GPS 已關。';return}
  $('gpsBtn').textContent='⏸ 停止 GPS';$('gpsMsg').textContent='定位中…第一次要等一下，允許定位權限。';
  watchId=navigator.geolocation.watchPosition(pos=>{
-   const lat=pos.coords.latitude,lng=pos.coords.longitude,accuracy=pos.coords.accuracy;
-   const r=nearestKm(lat,lng);
-   setKm(r.km,'GPS 即時定位（誤差約 '+Math.round(accuracy)+' 公尺'+(r.off>300?'・你離路線約 '+Math.round(r.off)+' 公尺，可能還沒進步道':'')+'）');
+   if(pos.coords.heading!=null&&!isNaN(pos.coords.heading)&&(pos.coords.speed==null||pos.coords.speed>0.3)){heading=pos.coords.heading;headingSrc='GPS'}
+   setPos(pos.coords.latitude,pos.coords.longitude,'GPS 即時定位（誤差約 '+Math.round(pos.coords.accuracy)+' 公尺'+(heading!=null?'・朝'+dirName(heading):'')+'）');
    $('gpsMsg').textContent='更新時間 '+new Date().toLocaleTimeString('zh-TW')+'・走路時不用一直看手機，停下來再看。';
- },err=>{$('gpsMsg').textContent='定位失敗（'+err.message+'）。隧道裡沒訊號正常；或到設定允許定位，再按一次。也可以用下面滑桿自己訂。'},
+ },err=>{$('gpsMsg').textContent='定位失敗（'+err.message+'）。隧道裡沒訊號正常；或到設定允許定位，再按一次。也可以點地圖自己訂。'},
  {enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+};
+$('compassBtn').onclick=async()=>{
+ try{
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const r=await DeviceOrientationEvent.requestPermission();
+   if(r!=='granted'){$('gpsMsg').textContent='指南針權限沒允許，GPS 移動時也會顯示方向。';return}
+  }
+  window.addEventListener('deviceorientation',e=>{
+   let h=null;
+   if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;
+   else if(e.alpha!=null)h=(360-e.alpha)%360;
+   if(h!=null){heading=h;headingSrc='指南針';if(myPos)render()}
+  });
+  $('compassBtn').textContent='🧭 指南針開著';
+  $('gpsMsg').textContent='指南針開好了，紅點箭頭是你面對的方向；停著不動也準。';
+ }catch(err){$('gpsMsg').textContent='這個瀏覽器不支援指南針，GPS 移動時會顯示方向。'}
 };
 function tick(){const now=new Date(),end=new Date(now);end.setHours(15,50,0,0);
  const m=Math.round((end-now)/60000);
- $('clock').textContent=m>0?'現在 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'，離沼平末班車 15:50 還有 '+Math.floor(m/60)+' 小時 '+(m%60)+' 分。':'末班車 15:50 已過，只能步行回阿里山站，慢慢走注意安全。';}
+ $('clock').textContent=m>0?'現在 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'，離沼平末班車 15:50 還有 '+Math.floor(m/60)+' 小時 '+(m%60)+' 分。':'末班車 15:50 已過，沼平回阿里山站只能步行，慢慢走注意安全。';}
 tick();setInterval(tick,30000);render();
 </script></body></html>
