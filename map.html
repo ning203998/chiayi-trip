@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>阿里山園區動態地圖｜我走到哪了</title>
+<title>阿里山園區動態地圖｜走到哪・廁所・回車站</title>
+<meta name="description" content="可重複使用的阿里山國家森林遊樂區動態地圖：GPS定位、自己訂位、最近廁所、方向、回阿里山車站逐步路線、ETA與火車末班提醒。">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4f1ea;color:#26332b}
 header{padding:16px 18px 8px}h1{margin:0;font-size:24px}.sub{color:#6b7a6e;font-size:13px;margin-top:4px;line-height:1.6}
@@ -15,9 +16,16 @@ button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
 .lm:last-child{border:0}.lm .km{color:#8a7a5a;font-size:13px;text-align:right;white-space:nowrap}.lm.near{background:#fff4e8;border-radius:10px;padding-left:8px;padding-right:8px}
 .small{font-size:13px;color:#6b7a6e;line-height:1.6}.warn{background:#fdecea;border-color:#f2c4bd}
 .pulse{animation:p 1.6s infinite}@keyframes p{0%{opacity:.5}100%{opacity:0}}
+.featbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 12px}.featbar a{background:#2f5d46;color:#fff;text-decoration:none;border-radius:999px;padding:9px 13px;font-size:14px;font-weight:700}
+.photoOn{background:#fff4e8!important;border:2px solid #c65d3a!important}
+.steps{margin:8px 0 0;padding-left:22px;line-height:1.75;font-size:15px}.steps li{margin:6px 0}.eta{font-size:20px;font-weight:800;color:#c65d3a}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #eee5d3;text-align:left}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6b7a6e;padding:4px 8px 8px}
 </style></head><body>
-<header><h1>🌲 阿里山園區動態地圖</h1><div class="sub">整個阿里山國家森林遊樂區：入口・阿里山站・沼平・姊妹潭・神木・祝山・水山・眠月線。紅點跟著你走，沒 GPS 也可以自己訂位子。</div></header>
+<header><h1>🌲 阿里山園區動態地圖</h1><div class="sub">獨立工具，不綁單次旅行：以後每次來阿里山都能用。入口・阿里山站・沼平・姊妹潭・神木・祝山・水山・眠月線，紅點跟著你走，沒 GPS 也可以自己訂位子，還能存停車點。建議加入手機主畫面／收藏，山上先開好頁面。</div></header>
+<nav class="featbar" aria-label="全部功能">
+<a href="#mapWrap">🗺️ 地圖</a><a href="#locCard">📍 GPS／自己訂位</a><a href="#returnCard">🏠 回阿里山站路線</a><a href="#returnCard">🚻 最近廁所</a><a href="#returnCard">🧭 方向</a><a href="#returnCard">⏱️ ETA 預估到達</a><a href="#trainCard">🚂 火車時間</a><a href="#photoCard">📸 拍照提醒</a><a href="#pinCard">📌 存停車點</a><a href="#listCard">✋ 地標訂位</a>
+</nav>
 <div class="card" id="mapWrap">
 <div class="row" id="zoneBtns" style="padding:6px">
 <button class="chip" data-zone="all">全園</button>
@@ -28,7 +36,7 @@ button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
 <svg id="svg" viewBox="0 0 400 620" role="img" aria-label="阿里山園區地圖"></svg>
 <div class="legend"><span>— 步道／鐵道示意</span><span>🔴 我在這裡</span><span>點地圖任何位置＝自己訂位子</span><span>↑ 北</span></div>
 </div>
-<div class="card">
+<div class="card" id="locCard">
  <div class="small">你現在在</div><div class="big" id="where">還沒定位</div>
  <div class="small" id="whereSub">按下面綠色按鈕，允許定位就會自己跟著你走。隧道裡沒 GPS 是正常的，出隧道會自己回來。</div>
  <div style="height:12px"></div>
@@ -52,7 +60,57 @@ button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
  </div>
  <div class="small" id="gpsMsg" style="margin-top:8px"></div>
 </div>
-<div class="card">
+<div class="card" id="photoCard">
+ <h3 style="margin:0 0 4px">📸 拍照點提醒</h3>
+ <div class="small">走到地標附近（約150公尺內）會跳提醒＋震動一次，告訴你這裡拍什麼。先開 GPS 才會自動提醒；自己訂位子也會判斷。</div>
+ <div class="big" id="photoNow" style="font-size:20px;margin-top:8px">還沒到拍照點</div>
+ <div class="small" id="photoTip">定位後顯示最近拍照點和距離。</div>
+ <div class="row" style="margin-top:10px">
+  <button class="alt" id="photoToggle">🔔 拍照提醒：開</button>
+ </div>
+ <div class="small" id="photoList" style="margin-top:8px"></div>
+</div>
+<div class="card" id="pinCard">
+ <h3 style="margin:0 0 4px">📌 存我的停車點／集合點</h3>
+ <div class="small">下車先定位，再按儲存；之後地圖會顯示離停車點多遠、往哪走。只存在這支手機，不上傳。換一趟旅行按清除重存。</div>
+ <div style="height:10px"></div>
+ <div class="row">
+  <button id="savePinBtn">📌 存目前位置</button>
+  <button class="alt" id="clearPinBtn">清除存點</button>
+  <button class="alt" id="copyLocBtn">📋 複製我的位置</button>
+ </div>
+ <div class="small" id="pinMsg" style="margin-top:8px">還沒存點。</div>
+ <div class="row" style="margin-top:10px"><div class="stat"><b id="pinDist">—</b><span>離存點（停車／集合）</span></div></div>
+</div>
+<div class="card" id="returnCard" style="border:2px solid #2f5d46">
+ <h3 style="margin:0 0 4px">🏠 回阿里山車站：一步一步走</h3>
+ <div class="small">不用猜路：先開 GPS，或在地圖／地標清單點你現在的位置，下面立刻排好回站路線、每段方向、距離、時間、沿途廁所和預估到達時間（ETA）。</div>
+ <div style="height:10px"></div>
+ <div class="row">
+  <div class="stat"><b id="etaText">先定位</b><span>⏱️ 預估到阿里山站（ETA）</span></div>
+  <div class="stat"><b id="returnTotal">—</b><span>回站總距離・總時間</span></div>
+  <div class="stat"><b id="firstDir">—</b><span>🧭 第一步往哪走</span></div>
+ </div>
+ <div style="height:10px"></div>
+ <div class="row">
+  <div class="stat"><b id="returnToilet">—</b><span>🚻 最近廁所（距離・方向）</span></div>
+  <div class="stat"><b id="trainAdvice">—</b><span>🚂 沼平火車趕得上嗎</span></div>
+ </div>
+ <ol class="steps" id="returnSteps"><li>按「📍 開啟 GPS 跟著我」允許定位；沒訊號就點地圖或下面地標，自己訂位子。</li><li>定位後這裡會出現：往哪個方向走 → 經過哪些地標 → 到沼平車站 → 搭火車或步行回阿里山車站。</li></ol>
+ <div class="small" id="routeNote" style="margin-top:8px">距離為步道估算（直線×1.25、時速約2.6公里），山路、拍照、休息都會更久；現場指標優先，不要走祝山線營運鐵軌。</div>
+</div>
+<div class="card" id="trainCard">
+ <h3 style="margin:0 0 4px">🚂 火車時間（先看末班）</h3>
+ <table>
+  <tr><th>路線</th><th>已知時間</th><th>怎麼用</th></tr>
+  <tr><td><b>沼平線</b><br>阿里山站 ⇄ 沼平站</td><td>去程首班 09:00、去程末班 15:30<br><b>回程沼平站末班 15:50</b></td><td>回站最重要看 15:50。趕不上就從沼平步行回阿里山站，約1.2公里、約28分鐘（估算）。</td></tr>
+  <tr><td>神木線</td><td>班次以神木站／阿里山站現場公告為準</td><td>在神木站附近先看站內時刻表；沒車就照上面回站路線步行。</td></tr>
+  <tr><td>祝山線</td><td>日出列車清晨開行，班次以阿里山站現場公告為準</td><td>祝山／對高岳回程先看站內公告；沒車就步行往沼平、阿里山站。</td></tr>
+ </table>
+ <div class="small" id="clock2" style="margin-top:8px"></div>
+ <div class="small">中間班次不要靠記憶猜：到站先看電子看板／問站務員，末班 15:50 是底線。</div>
+</div>
+<div class="card" id="listCard">
  <h3 style="margin:0 0 4px">✋ 自己訂位子（沒 GPS 時）</h3>
  <div class="small">直接點上面地圖，或點下面任何一個地標，就把你訂在那裡。</div>
  <div class="row" id="catBtns" style="margin:10px 0">
@@ -66,7 +124,7 @@ button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
 <div class="card warn"><b>⏰ 沼平末班車 15:50・眠月線 12:30 折返底線</b>
 <div class="small" id="clock"></div>
 <div class="small">懸空鐵軌橋在塔山車站之後，19 號橋開始最明顯，橋上不要久停。祝山觀日步道施工封閉期間請依現場公告改道。本圖為示意圖，地標座標為公開資料近似值、距離為直線估算，不能取代現場指標、官方地圖與許可證規定。</div></div>
-<p class="small" style="text-align:center"><a href="./">← 回嘉義小旅行</a></p>
+<p class="small" style="text-align:center">🌲 阿里山園區動態地圖（可重複使用）・把這頁加入主畫面，下次來直接開</p>
 <script>
 // zone: core=園區核心 zhushan=祝山 mianyue=眠月線 ; cat: station/trail/mianyue
 const LM=[
@@ -136,6 +194,9 @@ function draw(){
   s+='<g data-lm="'+p.name+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#2f5d46" stroke-width="3"/>';
   s+='<text x="'+x+'" y="'+(y+4)+'" font-size="11" text-anchor="middle">'+p.icon+'</text>';
   s+='<text x="'+(left?x-14:x+14)+'" y="'+(y+4)+'" font-size="13" font-weight="700" fill="#26332b" text-anchor="'+(left?'end':'start')+'">'+short+'</text></g>';});
+ if(savedPin){const px=X(savedPin.lng),py=Y(savedPin.lat);
+  if(px>=-20&&px<=420&&py>=-20&&py<=640){s+='<text x="'+px+'" y="'+(py+6)+'" font-size="20" text-anchor="middle">📌</text>';
+   s+='<text x="'+Math.max(42,Math.min(358,px))+'" y="'+(py-14)+'" font-size="13" font-weight="800" fill="#7a4a21" text-anchor="middle">我的存點</text>';}}
  if(myPos){const x=X(myPos.lng),y=Y(myPos.lat);
   if(x>=-20&&x<=420&&y>=-20&&y<=640){
    s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="22" fill="#c65d3a"/>';
@@ -151,6 +212,87 @@ function draw(){
  $('svg').innerHTML=s;
  document.querySelectorAll('[data-lm]').forEach(g=>g.addEventListener('click',e=>{e.stopPropagation();const p=byName(g.getAttribute('data-lm'));setPos(p.lat,p.lng,'你自己訂在 '+p.name)}));
 }
+
+// 回阿里山站：每個地標的下一站（往車站方向）
+const NEXT={
+ '入園售票口':'旅客服務中心','旅客服務中心':'阿里山車站','阿里山賓館・櫻王':'阿里山車站',
+ '沼平車站':'阿里山車站','沼平公園・櫻之道':'阿里山賓館・櫻王','姊妹潭':'沼平公園・櫻之道',
+ '受鎮宮・香林服務區':'姊妹潭','三代木・舟之橋':'受鎮宮・香林服務區','慈雲寺・博物館':'三代木・舟之橋',
+ '神木車站・神木遺跡':'慈雲寺・博物館','水山巨木':'沼平車站',
+ '對高岳車站':'沼平車站','祝山車站':'對高岳車站','小笠原山觀景台':'祝山車站',
+ '十字分道・木平台':'沼平車站','1號明隧道・大崩壁':'十字分道・木平台',
+ '塔山車站・生態廁所':'1號明隧道・大崩壁','13號橋・許可證信箱':'塔山車站・生態廁所',
+ '19號鐵橋':'13號橋・許可證信箱','眠月車站':'19號鐵橋','石猴車站':'眠月車站'
+};
+const LEGNOTE={
+ '塔山車站・生態廁所>1號明隧道・大崩壁':'先過2號隧道（開頭燈），再過明隧道大崩壁：抓繩索、踩穩、盡快通過不要停留拍照。',
+ '1號明隧道・大崩壁>十字分道・木平台':'沿舊鐵道走回木平台。',
+ '十字分道・木平台>沼平車站':'走塔山步道回沼平，不要走祝山線營運鐵軌。',
+ '19號鐵橋>13號橋・許可證信箱':'懸空鐵橋上不要久停擋路，拍照到橋邊空地。',
+ '沼平車站>阿里山車站':'有火車先搭沼平線回阿里山站；末班15:50已過就步行，沿森之道／沼平公園方向下坡回站。',
+ '神木車站・神木遺跡>慈雲寺・博物館':'或先看神木站時刻表，有神木線列車可直接回阿里山站。',
+ '祝山車站>對高岳車站':'或先看祝山站時刻表，有祝山線列車可往阿里山站。'
+};
+function legWalk(a,b){return distM(a,b)*1.25}
+function turnHint(targetBearing){
+ if(heading==null)return '';
+ let diff=((targetBearing-heading+540)%360)-180;
+ if(Math.abs(diff)<=25)return '（你現在面對的方向大致正確，直走）';
+ return diff>0?'（往你的右手邊轉約'+Math.round(diff)+'°）':'（往你的左手邊轉約'+Math.round(-diff)+'°）';
+}
+function renderReturn(){
+ const stepsEl=$('returnSteps');if(!stepsEl)return;
+ if(!myPos){return}
+ const sorted=[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b));
+ const start=sorted[0],station=byName('阿里山車站');
+ const wc=[...LM].filter(p=>p.toilet).sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0];
+ const wd=legWalk(myPos,wc),wb=bearing(myPos,wc);
+ $('returnToilet').textContent=wc.name.split('・')[0]+' '+fmtDist(wd)+'・約'+fmtTime(wd)+' '+arrowChar(wb)+dirName(wb)+'方';
+ if(start.name==='阿里山車站'&&distM(myPos,start)<200){
+  $('etaText').textContent='已經到了 🎉';$('returnTotal').textContent='0 公尺';$('firstDir').textContent='就在車站';
+  $('trainAdvice').textContent='不用搭車';stepsEl.innerHTML='<li>你已經在阿里山車站附近，找站體入口／售票處集合就好。</li>';return;
+ }
+ // build chain start -> ... -> station
+ const chain=[start];let cur=start,guard=0;
+ while(cur.name!=='阿里山車站'&&NEXT[cur.name]&&guard++<30){cur=byName(NEXT[cur.name]);chain.push(cur)}
+ let total=0;const items=[];
+ const firstD=legWalk(myPos,start),firstB=bearing(myPos,start);
+ if(distM(myPos,start)>120){
+  total+=firstD;
+  items.push('先往 <b>'+arrowChar(firstB)+' '+dirName(firstB)+'方</b> 走到 <b>'+start.name+'</b>：約 '+fmtDist(firstD)+'、約 '+fmtTime(firstD)+'。'+turnHint(firstB));
+ }else{
+  items.push('你就在 <b>'+start.name+'</b> 附近，從這裡開始回站。');
+ }
+ let etaToNumpin=null,acc=total;
+ for(let i=0;i<chain.length-1;i++){
+  const a=chain[i],b=chain[i+1],d=legWalk(a,b),bb=bearing(a,b);total+=d;acc+=d;
+  if(b.name==='沼平車站')etaToNumpin=acc;
+  const note=LEGNOTE[a.name+'>'+b.name]?' '+LEGNOTE[a.name+'>'+b.name]:'';
+  const wcMark=b.toilet?' 🚻（這裡有廁所）':'';
+  items.push('從 <b>'+a.name+'</b> 往 <b>'+arrowChar(bb)+' '+dirName(bb)+'方</b> 走到 <b>'+b.name+'</b>'+wcMark+'：約 '+fmtDist(d)+'、約 '+fmtTime(d)+'。'+note);
+ }
+ items.push('<b>到達阿里山車站</b> 🎉 先集合、補水，再去停車場／接駁。');
+ stepsEl.innerHTML=items.map(t=>'<li>'+t+'</li>').join('');
+ const mins=Math.round(total/1000/2.6*60);
+ const eta=new Date(Date.now()+mins*60000);
+ $('etaText').innerHTML='<span class="eta">'+eta.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'</span>';
+ $('returnTotal').textContent=fmtDist(total)+'・約 '+fmtTime(total);
+ const fb=distM(myPos,start)>120?firstB:bearing(chain[0],chain[1]||station);
+ $('firstDir').textContent=arrowChar(fb)+' 往'+dirName(fb)+'方 '+Math.round(fb)+'°';
+ // train advice
+ const now=new Date(),last=new Date(now);last.setHours(15,50,0,0);
+ if(etaToNumpin!=null){
+  const arriveN=new Date(Date.now()+Math.round(etaToNumpin/1000/2.6*60)*60000);
+  $('trainAdvice').textContent=arriveN<last?('趕得上：約 '+arriveN.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+' 到沼平，末班15:50'):('趕不上末班15:50（約 '+arriveN.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+' 才到沼平），步行回站');
+ }else if(chain.some(p=>p.name==='沼平車站')){
+  $('trainAdvice').textContent=now<last?'在沼平搭回程車，末班15:50':'末班15:50已過，步行回站';
+ }else{
+  $('trainAdvice').textContent='這條路線不經沼平，直接步行回阿里山站';
+ }
+ const toiletsOnRoute=chain.filter(p=>p.toilet).map(p=>p.name.split('・')[0]);
+ $('routeNote').textContent='沿途廁所：'+(toiletsOnRoute.length?toiletsOnRoute.join(' → '):'路上沒有標記廁所，先在最近廁所解決')+'。距離為步道估算（直線×1.25、時速約2.6公里），山路、拍照、休息都會更久；現場指標優先，不要走祝山線營運鐵軌。';
+}
+
 function render(){
  draw();
  const list=$('list');list.innerHTML='';
@@ -170,6 +312,7 @@ function render(){
  $('toiletName').textContent=wc.name.split('・')[0];
  $('toiletDist').textContent=fmtDist(wd)+'・約 '+fmtTime(wd);
  $('compassText').textContent=(heading!=null?arrowChar(heading)+' 朝'+dirName(heading)+' '+Math.round(heading)+'°':'方向未知')+'／廁所'+arrowChar(wb)+' '+dirName(wb)+'方';
+ renderReturn();renderPin();renderPhoto();
 }
 function setPos(lat,lng,msg){myPos={lat:lat,lng:lng};if(msg)$('whereSub').textContent=msg;render()}
 $('svg').addEventListener('click',e=>{
@@ -215,8 +358,85 @@ $('compassBtn').onclick=async()=>{
   $('gpsMsg').textContent='指南針開好了，紅點箭頭是你面對的方向；停著不動也準。';
  }catch(err){$('gpsMsg').textContent='這個瀏覽器不支援指南針，GPS 移動時會顯示方向。'}
 };
+
+// 存點（localStorage，只存本機，可重複使用）
+let savedPin=null;
+try{savedPin=JSON.parse(localStorage.getItem('alishan_saved_pin')||'null')}catch(e){}
+function renderPin(){
+ const el=$('pinMsg'),d=$('pinDist');if(!el)return;
+ if(!savedPin){el.textContent='還沒存點。下車定位後按「📌 存目前位置」。';d.textContent='—';return}
+ el.textContent='已存：'+(savedPin.label||'我的存點')+'（'+new Date(savedPin.t).toLocaleString('zh-TW')+'）';
+ if(myPos){const dd=legWalk(myPos,savedPin),bb=bearing(myPos,savedPin);
+  d.textContent=fmtDist(dd)+'・約 '+fmtTime(dd)+' '+arrowChar(bb)+' '+dirName(bb)+'方';
+ }else d.textContent='定位後顯示距離方向';
+}
+$('savePinBtn').onclick=()=>{
+ if(!myPos){$('pinMsg').textContent='還沒定位，先開 GPS 或點地圖訂位子再存。';return}
+ const near=[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0];
+ savedPin={lat:myPos.lat,lng:myPos.lng,t:Date.now(),label:'停車／集合點（近'+near.name.split('・')[0]+'）'};
+ try{localStorage.setItem('alishan_saved_pin',JSON.stringify(savedPin))}catch(e){}
+ renderPin();draw();
+};
+$('clearPinBtn').onclick=()=>{savedPin=null;try{localStorage.removeItem('alishan_saved_pin')}catch(e){}renderPin();draw()};
+$('copyLocBtn').onclick=async()=>{
+ if(!myPos){$('pinMsg').textContent='還沒定位，沒位置可複製。';return}
+ const txt='我在阿里山這裡：'+myPos.lat.toFixed(6)+', '+myPos.lng.toFixed(6)+' https://maps.google.com/?q='+myPos.lat+','+myPos.lng;
+ try{await navigator.clipboard.writeText(txt);$('pinMsg').textContent='已複製位置，可貼給朋友。'}catch(e){$('pinMsg').textContent=txt}
+};
+
+
+// 拍照點提醒
+const PHOTO={
+ '阿里山賓館・櫻王':'櫻王／賓館前拍人像，櫻花季最美；站側邊不要擋車道。',
+ '沼平公園・櫻之道':'櫻之道＋天空步道，拍步道延伸感。',
+ '姊妹潭':'潭邊棧道拍倒影，清晨光線最好。',
+ '受鎮宮・香林服務區':'受鎮宮＋美食街，補給順便拍。',
+ '三代木・舟之橋':'舟之橋上拍巨木群，人站橋邊。',
+ '慈雲寺・博物館':'觀景台拍雲海／夕陽，香林神木一起入鏡。',
+ '神木車站・神木遺跡':'神木遺跡＋車站，拍鐵道與巨木對比。',
+ '水山巨木':'巨木前拍全身，站遠一點才拍得下。',
+ '祝山車站':'日出觀景台，提早卡位拍雲海。',
+ '小笠原山觀景台':'360度觀景，拍玉山群峰／晚霞。',
+ '十字分道・木平台':'木平台拍鐵道分岔，眠月線入口紀念。',
+ '1號明隧道・大崩壁':'入口側邊拍就好，崩壁區不要停留拍照擋路。',
+ '塔山車站・生態廁所':'塔山車站牌＋舊月台，休息補水再拍。',
+ '13號橋・許可證信箱':'懸空鐵軌開始，橋邊空地拍開火車姿勢。',
+ '19號鐵橋':'最明顯懸空橋，橋邊拍，不要久停橋上。',
+ '眠月車站':'眠月車站牌全員合照，折返點紀念。',
+ '石猴車站':'終點紀念照，拍完抓時間回程。',
+ '沼平車站':'沼平車站牌＋小火車，月台邊拍。',
+ '阿里山車站':'阿里山車站大門，旅程起訖紀念。'
+};
+let photoOn=true,photoNotified={};
+function renderPhoto(){
+ const nowEl=$('photoNow');if(!nowEl)return;
+ const spots=LM.filter(p=>PHOTO[p.name]);
+ $('photoList').innerHTML='拍照點：'+spots.map(p=>'📸'+p.name.split('・')[0]).join('・');
+ if(!myPos){nowEl.textContent='還沒定位';$('photoTip').textContent='開 GPS 後，靠近拍照點會自動提醒。';return}
+ const sorted=spots.map(p=>({p:p,d:distM(myPos,p)})).sort((a,b)=>a.d-b.d);
+ const n=sorted[0];
+ if(n.d<=150){
+  nowEl.textContent='📸 到拍照點了：'+n.p.name;
+  $('photoTip').textContent=PHOTO[n.p.name]+'（離你約 '+fmtDist(n.d)+'）';
+  $('photoCard').classList.add('photoOn');
+  if(photoOn&&!photoNotified[n.p.name]){
+   photoNotified[n.p.name]=Date.now();
+   if(navigator.vibrate)navigator.vibrate([120,60,120]);
+  }
+ }else{
+  $('photoCard').classList.remove('photoOn');
+  const bb=bearing(myPos,n.p);
+  nowEl.textContent='下一個拍照點：'+n.p.name.split('・')[0];
+  $('photoTip').textContent='約 '+fmtDist(legWalk(myPos,n.p))+'、約 '+fmtTime(legWalk(myPos,n.p))+'，往 '+arrowChar(bb)+' '+dirName(bb)+'方。'+PHOTO[n.p.name];
+  // 離開範圍後重置，下一趟還會提醒
+  Object.keys(photoNotified).forEach(k=>{const pp=byName(k);if(pp&&distM(myPos,pp)>300)delete photoNotified[k]});
+ }
+}
+$('photoToggle').onclick=()=>{photoOn=!photoOn;$('photoToggle').textContent=photoOn?'🔔 拍照提醒：開':'🔕 拍照提醒：關';if(photoOn)photoNotified={}};
+
 function tick(){const now=new Date(),end=new Date(now);end.setHours(15,50,0,0);
  const m=Math.round((end-now)/60000);
- $('clock').textContent=m>0?'現在 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'，離沼平末班車 15:50 還有 '+Math.floor(m/60)+' 小時 '+(m%60)+' 分。':'末班車 15:50 已過，沼平回阿里山站只能步行，慢慢走注意安全。';}
-tick();setInterval(tick,30000);render();
+ const clockTxt=m>0?'現在 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'，離沼平末班車 15:50 還有 '+Math.floor(m/60)+' 小時 '+(m%60)+' 分。':'末班車 15:50 已過，沼平回阿里山站只能步行，慢慢走注意安全。';
+ $('clock').textContent=clockTxt;const c2=$('clock2');if(c2)c2.textContent=clockTxt;if(myPos)renderReturn();}
+tick();setInterval(tick,30000);render();renderPin();renderPhoto();
 </script></body></html>
