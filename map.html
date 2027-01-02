@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>眠月線動態地圖｜我走到哪了</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4f1ea;color:#26332b}
+header{padding:16px 18px 8px}h1{margin:0;font-size:24px}.sub{color:#6b7a6e;font-size:13px;margin-top:4px}
+.card{background:#fff;border:1px solid #ddd6c7;border-radius:18px;margin:12px;padding:14px;box-shadow:0 2px 10px rgba(60,50,20,.06)}
+#mapWrap{padding:6px}svg{width:100%;height:auto;display:block}
+.big{font-size:26px;font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#f7f4ec;border-radius:14px;padding:10px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#6b7a6e}
+button{border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:700;background:#2f5d46;color:#fff;cursor:pointer}
+button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
+.lm{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid #eee5d3;cursor:pointer}
+.lm:last-child{border:0}.lm .km{color:#8a7a5a;font-size:13px;text-align:right}.lm.done{opacity:.45}.lm.next{background:#fff4e8;border-radius:10px;padding-left:8px;padding-right:8px}
+.bar{height:14px;background:#e9e2d2;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f5d46,#7fae7a);width:0;transition:width .6s}
+input[type=range]{width:100%;height:36px}.warn{background:#fdecea;border-color:#f2c4bd}.small{font-size:13px;color:#6b7a6e;line-height:1.6}
+.pulse{animation:p 1.6s infinite}@keyframes p{0%{opacity:.5}100%{opacity:0}}
+</style></head><body>
+<header><h1>🚂 眠月線動態地圖</h1><div class="sub">沼平 → 明隧道 → 塔山車站（生態廁所）→ 眠月車站 → 石猴・不用訊號也能看路線</div></header>
+<div class="card" id="mapWrap"><svg id="svg" viewBox="0 0 400 560" role="img" aria-label="眠月線路線圖"></svg></div>
+<div class="card">
+ <div class="small">你現在在</div><div class="big" id="where">還沒定位</div>
+ <div class="small" id="whereSub">按下面綠色按鈕，允許定位就會自己跟著你走。隧道裡沒 GPS 是正常的，出隧道會自己回來。</div>
+ <div style="height:10px"></div><div class="bar"><i id="prog"></i></div>
+ <div class="small" id="progText" style="margin-top:6px"></div>
+ <div style="height:12px"></div>
+ <div class="row">
+  <div class="stat"><b id="nextName">—</b><span>下一站</span></div>
+  <div class="stat"><b id="nextDist">—</b><span>還要走</span></div>
+  <div class="stat"><b id="nextTime">—</b><span>約需時間</span></div>
+ </div>
+ <div style="height:12px"></div>
+ <div class="row">
+  <button id="gpsBtn">📍 開啟 GPS 跟著我</button>
+  <button class="alt" id="dirBtn">方向：去程 →</button>
+ </div>
+ <div class="small" id="gpsMsg" style="margin-top:8px"></div>
+</div>
+<div class="card">
+ <h3 style="margin:0 0 4px">✋ 自己訂位子（沒 GPS 時）</h3>
+ <div class="small">拖滑桿，或直接點下面任何一個地標，就把你訂在那裡。</div>
+ <input type="range" id="slider" min="1.3" max="9.26" step="0.01" value="1.3" aria-label="手動位置里程">
+ <div id="list"></div>
+</div>
+<div class="card warn"><b>⏰ 記得：12:30 折返底線・沼平末班車 15:50</b>
+<div class="small" id="clock"></div>
+<div class="small">懸空鐵軌橋在塔山車站之後，19 號橋開始最明顯。橋上不要久停擋路，拍照到橋邊空地再拍。路線為示意圖，地標座標為公開資料近似值，不能取代現場指標與許可證規定。</div></div>
+<p class="small" style="text-align:center"><a href="./">← 回嘉義小旅行</a></p>
+<script>
+const LM=[
+ {name:'沼平車站',km:1.3,lat:23.51444,lng:120.81417,icon:'🚉',note:'出發・廁所・末班車 15:50'},
+ {name:'十字分道・木平台',km:2.9,lat:23.5245,lng:120.8095,icon:'🪵',note:'塔山步道接回鐵道'},
+ {name:'1號明隧道・大崩壁',km:4.4,lat:23.53282,lng:120.80562,icon:'⛰️',note:'抓繩索、盡快通過不要停留'},
+ {name:'塔山車站・生態廁所',km:5.5,lat:23.53491,lng:120.79567,icon:'🚻',note:'2號隧道出來就是・可休息'},
+ {name:'13號橋・許可證信箱',km:6.4,lat:23.5405,lng:120.7985,icon:'🌉',note:'懸空鐵軌開始・投許可證'},
+ {name:'19號鐵橋',km:7.4,lat:23.5448,lng:120.8025,icon:'📸',note:'最明顯的懸空橋・拍照點'},
+ {name:'眠月車站',km:8.0,lat:23.54750,lng:120.80528,icon:'🌙',note:'折返點・廁所'},
+ {name:'石猴車站',km:9.26,lat:23.55587,lng:120.80903,icon:'🐒',note:'終點（今天不攻頂）'},
+];
+let myKm=null,dir=1,watchId=null;
+const $=id=>document.getElementById(id);
+const lats=LM.map(p=>p.lat),lngs=LM.map(p=>p.lng);
+const minLa=Math.min(...lats)-.002,maxLa=Math.max(...lats)+.002,minLn=Math.min(...lngs)-.003,maxLn=Math.max(...lngs)+.003;
+const X=lng=>30+(lng-minLn)/(maxLn-minLn)*340, Y=lat=>530-(lat-minLa)/(maxLa-minLa)*500;
+function posAtKm(km){
+ if(km<=LM[0].km)return LM[0]; if(km>=LM[LM.length-1].km)return LM[LM.length-1];
+ for(let i=0;i<LM.length-1;i++){const a=LM[i],b=LM[i+1];if(km>=a.km&&km<=b.km){const t=(km-a.km)/(b.km-a.km);return{lat:a.lat+(b.lat-a.lat)*t,lng:a.lng+(b.lng-a.lng)*t}}}
+}
+function nearestKm(lat,lng){
+ let best=1e18,bkm=LM[0].km;
+ const kx=Math.cos(lat*Math.PI/180)*111320,ky=110540;
+ for(let i=0;i<LM.length-1;i++){const a=LM[i],b=LM[i+1];
+  const ax=(a.lng-lng)*kx,ay=(a.lat-lat)*ky,bx=(b.lng-lng)*kx,by=(b.lat-lat)*ky;
+  const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=Math.max(0,Math.min(1,t));
+  const px=ax+dx*t,py=ay+dy*t,d=px*px+py*py;
+  if(d<best){best=d;bkm=a.km+(b.km-a.km)*t}}
+ return{km:bkm,off:Math.sqrt(best)};
+}
+function fmtDist(km){return km<1?Math.round(km*1000)+' 公尺':km.toFixed(2)+' 公里'}
+function fmtTime(km){const m=Math.round(km/2.6*60);return m<60?m+' 分鐘':Math.floor(m/60)+' 小時 '+(m%60)+' 分'}
+function draw(){
+ const pts=LM.map(p=>X(p.lng)+','+Y(p.lat)).join(' ');
+ let s='<rect width="400" height="560" fill="#eef3e6"/>';
+ for(let i=0;i<26;i++){const x=(i*67)%400,y=(i*113)%560;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(14+i%3*8)+'" fill="#dbe8cf"/>'}
+ s+='<polyline points="'+pts+'" fill="none" stroke="#8a6d4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+ s+='<polyline points="'+pts+'" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>';
+ LM.forEach(p=>{const x=X(p.lng),y=Y(p.lat),left=x>215;
+  s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="#fff" stroke="#2f5d46" stroke-width="3"/>';
+  s+='<text x="'+x+'" y="'+(y+4)+'" font-size="11" text-anchor="middle">'+p.icon+'</text>';
+  s+='<text x="'+(left?x-15:x+15)+'" y="'+(y+4)+'" font-size="14" font-weight="700" fill="#26332b" text-anchor="'+(left?'end':'start')+'">'+p.name.split('・')[0]+'</text>';
+  s+='<text x="'+(left?x-15:x+15)+'" y="'+(y+19)+'" font-size="11" fill="#7a8a7d" text-anchor="'+(left?'end':'start')+'">'+p.km.toFixed(1)+'K</text>';});
+ if(myKm!=null){const p=posAtKm(myKm),x=X(p.lng),y=Y(p.lat);
+  s+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="20" fill="#c65d3a"/>';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#c65d3a" stroke="#fff" stroke-width="3"/>';
+  s+='<text x="'+x+'" y="'+(y-18)+'" font-size="15" font-weight="800" fill="#c65d3a" text-anchor="middle">我在這裡</text>';}
+ $('svg').innerHTML=s;
+}
+function render(){
+ draw();
+ const list=$('list');list.innerHTML='';
+ let next=null;
+ if(myKm!=null){const sorted=dir>0?LM:[...LM].reverse();next=sorted.find(p=>dir>0?p.km>myKm+0.03:p.km<myKm-0.03)||null}
+ LM.forEach(p=>{const d=document.createElement('div');d.className='lm'+(myKm!=null&&((dir>0&&p.km<myKm-0.03)||(dir<0&&p.km>myKm+0.03))?' done':'')+(next&&p.name===next.name?' next':'');
+  d.innerHTML='<div><b>'+p.icon+' '+p.name+'</b><div class="small">'+p.note+'</div></div><div class="km">'+p.km.toFixed(2)+'K'+(myKm!=null?'<br>距你 '+fmtDist(Math.abs(p.km-myKm)):'')+'</div>';
+  d.onclick=()=>setKm(p.km,'你自己訂在 '+p.name);list.appendChild(d)});
+ if(myKm==null)return;
+ const near=[...LM].sort((a,b)=>Math.abs(a.km-myKm)-Math.abs(b.km-myKm))[0];
+ $('where').textContent='約 '+myKm.toFixed(2)+'K・離'+near.name.split('・')[0]+' '+fmtDist(Math.abs(near.km-myKm));
+ const pct=Math.max(0,Math.min(100,(myKm-1.3)/(9.26-1.3)*100));
+ $('prog').style.width=pct+'%';
+ $('progText').textContent='沼平出發已走 '+fmtDist(myKm-1.3)+'（到石猴全程 '+pct.toFixed(0)+'%）・回沼平還要 '+fmtDist(myKm-1.3)+'，約 '+fmtTime(myKm-1.3);
+ if(next){$('nextName').textContent=next.name.split('・')[0];$('nextDist').textContent=fmtDist(Math.abs(next.km-myKm));$('nextTime').textContent=fmtTime(Math.abs(next.km-myKm))}
+ else{$('nextName').textContent=dir>0?'已到終點':'已回沼平';$('nextDist').textContent='—';$('nextTime').textContent='—'}
+ $('slider').value=myKm;
+}
+function setKm(km,msg){myKm=Math.max(1.3,Math.min(9.26,km));if(msg)$('whereSub').textContent=msg;render()}
+$('slider').addEventListener('input',e=>setKm(+e.target.value,'手動訂位中（GPS 開著會被真實位置蓋掉）'));
+$('dirBtn').onclick=()=>{dir*=-1;$('dirBtn').textContent=dir>0?'方向：去程 →':'方向：← 回程';$('dirBtn').classList.toggle('on',dir<0);render()};
+$('gpsBtn').onclick=()=>{
+ if(!navigator.geolocation){$('gpsMsg').textContent='這個瀏覽器不支援定位，用下面滑桿自己訂。';return}
+ if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;$('gpsBtn').textContent='📍 開啟 GPS 跟著我';$('gpsMsg').textContent='GPS 已關。';return}
+ $('gpsBtn').textContent='⏸ 停止 GPS';$('gpsMsg').textContent='定位中…第一次要等一下，允許定位權限。';
+ watchId=navigator.geolocation.watchPosition(pos=>{
+   const lat=pos.coords.latitude,lng=pos.coords.longitude,accuracy=pos.coords.accuracy;
+   const r=nearestKm(lat,lng);
+   setKm(r.km,'GPS 即時定位（誤差約 '+Math.round(accuracy)+' 公尺'+(r.off>300?'・你離路線約 '+Math.round(r.off)+' 公尺，可能還沒進步道':'')+'）');
+   $('gpsMsg').textContent='更新時間 '+new Date().toLocaleTimeString('zh-TW')+'・走路時不用一直看手機，停下來再看。';
+ },err=>{$('gpsMsg').textContent='定位失敗（'+err.message+'）。隧道裡沒訊號正常；或到設定允許定位，再按一次。也可以用下面滑桿自己訂。'},
+ {enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+};
+function tick(){const now=new Date(),end=new Date(now);end.setHours(15,50,0,0);
+ const m=Math.round((end-now)/60000);
+ $('clock').textContent=m>0?'現在 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'，離沼平末班車 15:50 還有 '+Math.floor(m/60)+' 小時 '+(m%60)+' 分。':'末班車 15:50 已過，只能步行回阿里山站，慢慢走注意安全。';}
+tick();setInterval(tick,30000);render();
+</script></body></html>
