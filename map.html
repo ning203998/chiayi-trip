@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>阿里山園區動態地圖｜走到哪・廁所・回車站</title>
-<meta name="description" content="可重複使用的阿里山國家森林遊樂區動態地圖：GPS定位、自己訂位、最近廁所、方向、回阿里山車站逐步路線、ETA與火車末班提醒。">
+<title>阿里山園區動態地圖｜導航・集章・日出・美食</title>
+<meta name="description" content="可重複使用的阿里山國家森林遊樂區動態地圖：GPS定位、自己訂位、最近廁所、方向、回阿里山車站逐步路線、ETA、火車末班、集章任務、日出計畫、美食補給與多張照片上傳雲端。觀光客第一次來也能玩。">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#f4f1ea;color:#26332b}
 header{padding:16px 18px 8px}h1{margin:0;font-size:24px}.sub{color:#6b7a6e;font-size:13px;margin-top:4px;line-height:1.6}
@@ -21,10 +21,22 @@ button.alt{background:#e9e2d2;color:#26332b}button.on{background:#c65d3a}
 .steps{margin:8px 0 0;padding-left:22px;line-height:1.75;font-size:15px}.steps li{margin:6px 0}.eta{font-size:20px;font-weight:800;color:#c65d3a}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #eee5d3;text-align:left}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6b7a6e;padding:4px 8px 8px}
+.uploadBtn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:800;background:#c65d3a;color:#fff;cursor:pointer}
+.uploadBtn.disabled{opacity:.55;pointer-events:none}.nameInput{width:100%;border:1px solid #cfc5ae;border-radius:14px;padding:12px 14px;font-size:16px;background:#fffdf7;color:#26332b}
+.progressWrap{height:14px;background:#eee5d3;border-radius:999px;overflow:hidden;margin:10px 0 6px}.progressBar{height:100%;width:0;background:#2f5d46;border-radius:999px;transition:width .35s}
+.queue{display:grid;gap:8px;margin-top:10px}.qitem{display:flex;gap:10px;align-items:center;background:#f7f4ec;border:1px solid #eee5d3;border-radius:14px;padding:8px}.qitem img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#ddd6c7}.qitem .qmeta{min-width:0;flex:1}.qitem .qname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qitem .qstate{font-size:13px;color:#6b7a6e}.qitem button{padding:8px 12px;font-size:14px}
+.cloudPhotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.cloudPhotos figure{margin:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#f7f4ec;position:relative}.cloudPhotos img{width:100%;height:100%;object-fit:cover;display:block}.cloudPhotos figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(38,51,43,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.funGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stamp{border:2px dashed #cfc5ae;border-radius:16px;padding:12px 8px;text-align:center;background:#fffdf7;cursor:pointer}.stamp .ic{font-size:30px;filter:grayscale(1);opacity:.45}.stamp.got{border-style:solid;border-color:#c65d3a;background:#fff4e8}.stamp.got .ic{filter:none;opacity:1}.stamp b{display:block;font-size:14px;margin-top:4px}.stamp span{font-size:11px;color:#6b7a6e}
+.routeBtn{text-align:left;line-height:1.45}.routeBtn small{display:block;font-weight:400;opacity:.9}.quest{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid #eee5d3}.quest input{width:24px;height:24px;accent-color:#2f5d46;flex:none}.quest.done{opacity:.65}.quest.done b{text-decoration:line-through}
+.progressWrap.fun{height:18px}.badge{display:inline-block;background:#fff4e8;border:1px solid #e8b48f;color:#9a4a28;border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px;margin:2px}
+input[type=date],select{border:1px solid #cfc5ae;border-radius:14px;padding:12px;font-size:16px;background:#fffdf7;color:#26332b}
+@media(max-width:520px){.funGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cloudPhotos{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><h1>🌲 阿里山園區動態地圖</h1><div class="sub">獨立工具，不綁單次旅行：以後每次來阿里山都能用。入口・阿里山站・沼平・姊妹潭・神木・祝山・水山・眠月線，紅點跟著你走，沒 GPS 也可以自己訂位子，還能存停車點。建議加入手機主畫面／收藏，山上先開好頁面。</div></header>
+<header><h1>🌲 阿里山園區動態地圖</h1><div class="sub">獨立工具，不綁單次旅行：以後每次來阿里山都能用。入口・阿里山站・沼平・姊妹潭・神木・祝山・水山・眠月線，紅點跟著你走，沒 GPS 也可以自己訂位子，還能存停車點。第一次來先選下面「觀光客路線」，邊走邊集章、解任務、找吃的、算日出。建議加入手機主畫面／收藏，山上先開好頁面。</div></header>
 <nav class="featbar" aria-label="全部功能">
-<a href="#mapWrap">🗺️ 地圖</a><a href="#locCard">📍 GPS／自己訂位</a><a href="#returnCard">🏠 回阿里山站路線</a><a href="#returnCard">🚻 最近廁所</a><a href="#returnCard">🧭 方向</a><a href="#returnCard">⏱️ ETA 預估到達</a><a href="#trainCard">🚂 火車時間</a><a href="#photoCard">📸 拍照提醒</a><a href="#pinCard">📌 存停車點</a><a href="#listCard">✋ 地標訂位</a>
+<a href="#mapWrap">🗺️ 地圖</a><a href="#locCard">📍 GPS／自己訂位</a><a href="#returnCard">🏠 回阿里山站路線</a><a href="#returnCard">🚻 最近廁所</a><a href="#returnCard">🧭 方向</a><a href="#returnCard">⏱️ ETA 預估到達</a><a href="#trainCard">🚂 火車時間</a><a href="#photoCard">📸 拍照提醒</a><a href="#uploadCard">☁️ 多張照片上傳雲端</a><a href="#tourCard">🧭 觀光客路線</a><a href="#stampCard">🏅 集章任務</a><a href="#sunriseCard">🌅 日出計畫</a><a href="#foodCard">🍜 美食補給</a><a href="#seasonCard">🌸 季節玩法</a><a href="#pinCard">📌 存停車點</a><a href="#listCard">✋ 地標訂位</a>
 </nav>
 <div class="card" id="mapWrap">
 <div class="row" id="zoneBtns" style="padding:6px">
@@ -60,6 +72,56 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
  </div>
  <div class="small" id="gpsMsg" style="margin-top:8px"></div>
 </div>
+
+<div class="card" id="tourCard" style="border:2px solid #2f5d46">
+ <h3 style="margin:0 0 4px">🧭 觀光客第一次來：選一條路線照著走</h3>
+ <div class="small">不用做功課：依時間選一條，下面會排好順序、下一站多遠往哪走。走累了隨時看「回阿里山站路線」，不會迷路。</div>
+ <div class="row" style="margin-top:10px" id="routeBtns"></div>
+ <div class="big" id="routeTitle" style="font-size:20px;margin-top:12px"></div>
+ <div class="small" id="routeMeta"></div>
+ <ol class="steps" id="routeSteps"></ol>
+ <div class="small" id="routeNext" style="font-weight:800;margin-top:8px"></div>
+</div>
+<div class="card" id="stampCard" style="border:2px solid #c65d3a">
+ <h3 style="margin:0 0 4px">🏅 阿里山集章冊＋冒險任務</h3>
+ <div class="small">開 GPS 走到地標約180公尺內會自動蓋章（自己訂位子也會）；章和任務只存在這支手機，下次來接著集。集滿有稱號，可複製戰績分享給朋友。</div>
+ <div class="row" style="margin-top:10px;align-items:center"><div class="stat"><b id="stampCount">0 / 12</b><span>已集章</span></div><div class="stat"><b id="xpText">0 XP</b><span>冒險經驗</span></div><div class="stat"><b id="levelText">🌱 山林新手</b><span>目前稱號</span></div></div>
+ <div class="progressWrap fun"><div class="progressBar" id="stampProgress"></div></div>
+ <div class="small" id="stampMsg" aria-live="polite" style="font-weight:800">還沒蓋章，先選一條觀光客路線出發。</div>
+ <div class="funGrid" id="stampGrid" style="margin-top:10px"></div>
+ <h4 style="margin:16px 0 4px">🎲 今日冒險抽籤</h4>
+ <div class="small" id="drawQuest">按下面抽一個小任務，邊走邊玩，不用花錢。</div>
+ <div class="row" style="margin-top:10px"><button id="drawBtn">🎲 抽今日任務</button><button class="alt" id="shareScoreBtn">📋 複製我的戰績</button><button class="alt" id="resetFunBtn">重置集章任務</button></div>
+ <h4 style="margin:16px 0 4px">✅ 冒險任務清單（完成打勾加 XP）</h4>
+ <div id="questList"></div>
+</div>
+<div class="card" id="sunriseCard">
+ <h3 style="margin:0 0 4px">🌅 日出計畫：幾點起床、幾點出發</h3>
+ <div class="small">祝山太陽越過山頭的時間比平地日出晚。以下用祝山觀日平台月表估算（約±10分鐘），<b>實際日出與觀日列車發車時間，前一天16:30看林鐵／阿里山站公告</b>，不要只靠這頁。</div>
+ <div class="row" style="margin-top:10px;align-items:center"><label class="small"><b>看日出日期</b><br><input type="date" id="sunriseDate"></label>
+ <div class="stat"><b id="sunriseTime">—</b><span>祝山日出估算</span></div><div class="stat"><b id="wakeTime">—</b><span>建議起床</span></div><div class="stat"><b id="leaveTime">—</b><span>到阿里山站等車</span></div></div>
+ <ol class="steps">
+  <li>前一晚先確認觀日列車發車時間與票；沒票就提早到阿里山站排隊，或依現場公告走觀日步道／搭遊園車。</li>
+  <li>清晨山上很冷：保暖外套、帽子、手套、頭燈／手機電量、水和一點熱食先準備。</li>
+  <li>看完日出可到祝山服務區吃早餐，再搭車或步行往沼平、姊妹潭接觀光客路線。</li>
+ </ol>
+ <div class="small">範例：2027-01-02 官方公告日出07:05、觀日列車05:00發車（日期不同會變）。</div>
+</div>
+<div class="card" id="foodCard">
+ <h3 style="margin:0 0 4px">🍜 美食補給：最近哪裡有吃的</h3>
+ <div class="small">園區內先找這幾區，不用亂走：旅客服務中心商店區、香林服務區、沼平、祝山（日出後早餐）、阿里山市場商圈。營業時間與品項以現場為準。</div>
+ <div class="big" id="foodNow" style="font-size:20px;margin-top:8px">定位後顯示最近美食區</div>
+ <div class="small" id="foodTip">開 GPS 或點地圖訂位子，就會算距離、時間、方向。</div>
+ <div id="foodList" style="margin-top:8px"></div>
+ <div class="small" style="margin-top:8px">🍵 在地味這樣吃：熱湯／飯麵補體力、阿里山茶或咖啡暖手、茶葉蛋當路糧。下山順路奮起湖再吃鐵路便當、愛玉、樹番茄與山葵料理（奮起湖不在園區內，要另外安排交通）。</div>
+</div>
+<div class="card" id="seasonCard">
+ <h3 style="margin:0 0 4px">🌸 季節玩法＋出發檢查</h3>
+ <div class="row" style="align-items:center"><label class="small"><b>你來的月份</b><br><select id="seasonMonth"></select></label><div class="stat" style="flex:2"><b id="seasonTitle">—</b><span id="seasonTip">—</span></div></div>
+ <h4 style="margin:14px 0 4px">🎒 觀光客出發檢查（打勾）</h4>
+ <div id="packList"></div>
+ <div class="small">眠月線後段屬臺灣一葉蘭自然保留區，要事先申請許可；沒許可就走園區核心／祝山路線，不要硬闖。</div>
+</div>
 <div class="card" id="photoCard">
  <h3 style="margin:0 0 4px">📸 拍照點提醒</h3>
  <div class="small">走到地標附近（約150公尺內）會跳提醒＋震動一次，告訴你這裡拍什麼。先開 GPS 才會自動提醒；自己訂位子也會判斷。</div>
@@ -69,6 +131,27 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
   <button class="alt" id="photoToggle">🔔 拍照提醒：開</button>
  </div>
  <div class="small" id="photoList" style="margin-top:8px"></div>
+</div>
+
+<div class="card" id="uploadCard" style="border:2px solid #c65d3a">
+ <h3 style="margin:0 0 4px">☁️ 多張照片上傳到雲端</h3>
+ <div class="small">一次可選多張（每批最多 50 張），會自動縮到最長邊 1600px，再一張一張存進旅行頁同一個 Google Drive「旅行照片（大家上傳）」資料夾。檔名會帶日期、最近地標和上傳者，之後很好找。山上訊號弱就讓它慢慢傳，不要關頁面；失敗的會留在清單可重試。</div>
+ <div style="height:10px"></div>
+ <label class="small" for="uploaderName"><b>上傳者名字（可不填）</b></label>
+ <input class="nameInput" id="uploaderName" maxlength="24" autocomplete="name" placeholder="例如：甯">
+ <div style="height:10px"></div>
+ <div class="row">
+  <label class="uploadBtn" id="uploadLabel">📸 選多張照片上傳<input type="file" id="cloudPhotoIn" accept="image/*" multiple hidden></label>
+  <button class="alt" id="retryUploadBtn" type="button" hidden>↻ 重試失敗的</button>
+  <button class="alt" id="refreshCloudBtn" type="button">☁️ 更新雲端照片牆</button>
+  <a id="cloudFolderLink" href="#" target="_blank" rel="noopener" hidden style="align-self:center;font-weight:800;color:#2f5d46">開啟雲端資料夾</a>
+ </div>
+ <div class="progressWrap" aria-hidden="true"><div class="progressBar" id="uploadProgress"></div></div>
+ <div class="small" id="uploadStatus" aria-live="polite" style="font-weight:800">還沒選照片。點橘色按鈕，一次把想存的照片都選起來。</div>
+ <div class="queue" id="uploadQueue"></div>
+ <div class="small" id="cloudPhotoStatus" aria-live="polite" style="margin-top:12px;font-weight:800">雲端照片牆讀取中…</div>
+ <div class="cloudPhotos" id="cloudPhotoWall"></div>
+ <div class="small" style="margin-top:8px">照片連結為「知道連結的人可看」，和旅行頁照片牆相同；不要上傳身分證、許可證等私人文件。</div>
 </div>
 <div class="card" id="pinCard">
  <h3 style="margin:0 0 4px">📌 存我的停車點／集合點</h3>
@@ -301,7 +384,7 @@ function render(){
   d.className='lm'+(near&&p.name===near.name?' near':'');
   d.innerHTML='<div><b>'+p.icon+' '+p.name+(p.toilet?' 🚻':'')+'</b><div class="small">'+p.note+'</div></div><div class="km">'+(myPos?'步行約 '+fmtDist(distM(myPos,p)*1.25)+'<br>約 '+fmtTime(distM(myPos,p)*1.25)+(myPos?' '+arrowChar(bearing(myPos,p))+' '+dirName(bearing(myPos,p))+'方':''):'點我訂位')+'</div>';
   d.onclick=()=>setPos(p.lat,p.lng,'你自己訂在 '+p.name);list.appendChild(d)});
- if(!myPos)return;
+ if(!myPos){renderFun();return}
  const nd=distM(myPos,near),station=byName('阿里山車站');
  $('where').textContent=nd<120?'就在'+near.name.split('・')[0]+'附近':'離'+near.name.split('・')[0]+'約 '+fmtDist(nd);
  $('nearName').textContent=near.name.split('・')[0];
@@ -312,7 +395,7 @@ function render(){
  $('toiletName').textContent=wc.name.split('・')[0];
  $('toiletDist').textContent=fmtDist(wd)+'・約 '+fmtTime(wd);
  $('compassText').textContent=(heading!=null?arrowChar(heading)+' 朝'+dirName(heading)+' '+Math.round(heading)+'°':'方向未知')+'／廁所'+arrowChar(wb)+' '+dirName(wb)+'方';
- renderReturn();renderPin();renderPhoto();
+ renderReturn();renderPin();renderPhoto();renderFun();
 }
 function setPos(lat,lng,msg){myPos={lat:lat,lng:lng};if(msg)$('whereSub').textContent=msg;render()}
 $('svg').addEventListener('click',e=>{
@@ -433,6 +516,303 @@ function renderPhoto(){
  }
 }
 $('photoToggle').onclick=()=>{photoOn=!photoOn;$('photoToggle').textContent=photoOn?'🔔 拍照提醒：開':'🔕 拍照提醒：關';if(photoOn)photoNotified={}};
+
+
+
+// ===== 觀光客趣味：路線・集章・任務・日出・美食・季節（只存本機）=====
+const ROUTES=[
+ {id:'classic',name:'⭐ 經典2小時',meta:'第一次來・輕鬆・沼平＋姊妹潭＋巨木精華',stops:['阿里山車站','沼平車站','沼平公園・櫻之道','姊妹潭','受鎮宮・香林服務區','三代木・舟之橋','神木車站・神木遺跡'],tip:'走不動就從香林搭遊園車，或神木站看時刻表搭車回站。'},
+ {id:'halfday',name:'🌲 半日森呼吸',meta:'約3–4小時・巨木群走完整・中午香林吃飯',stops:['阿里山車站','阿里山賓館・櫻王','沼平公園・櫻之道','沼平車站','姊妹潭','受鎮宮・香林服務區','三代木・舟之橋','慈雲寺・博物館','神木車站・神木遺跡'],tip:'午餐排香林服務區；下午記得沼平末班15:50。'},
+ {id:'sunrise',name:'🌅 日出＋雲海',meta:'清晨出發・祝山日出・小笠原360度',stops:['阿里山車站','祝山車站','小笠原山觀景台','對高岳車站','沼平車站','姊妹潭'],tip:'發車時間前一天16:30看公告；看完先吃早餐再慢慢下山。'},
+ {id:'family',name:'👨‍👩‍👧 親子長輩慢遊',meta:'少爬坡・多休息・廁所補給點多',stops:['旅客服務中心','阿里山車站','沼平車站','沼平公園・櫻之道','姊妹潭','受鎮宮・香林服務區'],tip:'善用電動遊園車與火車，累了就回站，不要硬走完整圈。'},
+ {id:'mianyue',name:'🌙 眠月線挑戰',meta:'需許可・來回約18公里・早出發12:30折返',stops:['沼平車站','十字分道・木平台','1號明隧道・大崩壁','塔山車站・生態廁所','13號橋・許可證信箱','19號鐵橋','眠月車站'],tip:'沒申請一葉蘭保留區許可不要走後段；頭燈、雨具、水和糧食必帶。'}
+];
+const STAMPS=['阿里山車站','沼平車站','姊妹潭','受鎮宮・香林服務區','三代木・舟之橋','慈雲寺・博物館','神木車站・神木遺跡','水山巨木','祝山車站','小笠原山觀景台','塔山車站・生態廁所','眠月車站'];
+const QUESTS=[
+ {id:'train',xp:20,t:'搭一次森林小火車',d:'沼平線／神木線／祝山線任一線，拍車頭或車票紀念。'},
+ {id:'tree',xp:20,t:'找到三代木',d:'想一想：一棵樹怎麼會有三代？拍下年輪與新芽。'},
+ {id:'pond',xp:15,t:'姊妹潭拍倒影',d:'等水面平靜，拍樹影和天空一起入鏡。'},
+ {id:'food',xp:15,t:'吃一口在地味',d:'熱湯、茶葉蛋、阿里山茶／咖啡任選一樣，暖手又補體力。'},
+ {id:'sunrise',xp:30,t:'追一次日出或雲海',d:'祝山／小笠原／慈雲寺觀景台任一處，提早卡位。'},
+ {id:'pose',xp:10,t:'全員開火車姿勢',d:'在空地或月台邊拍，不要在橋上、鐵軌上久停。'},
+ {id:'quiet',xp:10,t:'森林靜心1分鐘',d:'停下來聽風、鳥和火車聲，手機先放下。'},
+ {id:'stamp6',xp:25,t:'集滿6個章',d:'集章冊過半，離山林達人更近一步。'}
+];
+const DRAW=['找一棵你覺得最有故事的巨木，幫它取名字拍照。','拍一張「火車＋森林」同框照。','在姊妹潭找倒影最完整的位置。','找三種不同形狀的葉子，只拍照不摘。','跟同行的人互拍一張跳躍照（空地拍，注意安全）。','找到受鎮宮，看看神明與森林的故事。','買一杯熱飲，坐在有樹蔭的地方慢慢喝。','數一數今天看到幾種鳥叫聲，聽到就比YA。','在沼平拍一張櫻之道延伸感照片。','幫旅伴拍一張最像明信片的照片。'];
+const FOODS=[
+ {name:'旅客服務中心',area:'旅客服務中心商店區',eat:'早午晚餐、伴手禮、補給最齊'},
+ {name:'受鎮宮・香林服務區',area:'香林服務區',eat:'飯麵熱湯、休息上廁所、遊園車站'},
+ {name:'沼平車站',area:'沼平服務區',eat:'小吃飲料、等火車前補給'},
+ {name:'祝山車站',area:'祝山服務區',eat:'日出後熱早餐、暖身'},
+ {name:'阿里山車站',area:'阿里山市場商圈',eat:'回站後吃飯買伴手禮'}
+];
+const SEASONS={1:['🌅 雲海日出季','清晨冷、雲海機會高，祝山日出＋巨木群最經典。'],2:['🌅 雲海＋早櫻','日出仍美，留意櫻花初開與保暖。'],3:['🌸 櫻花季','沼平櫻之道、賓館櫻王人多，早點到、善用火車。'],4:['🌸 櫻花尾聲・新綠','森林轉綠，姊妹潭與巨木步道舒服。'],5:['🌿 初夏森呼吸','避暑好時節，午後留意陣雨帶雨具。'],6:['🌿 夏日避暑','山上涼爽，步道濕滑慢走，補水防曬。'],7:['☀️ 避暑＋午後雨','早出發走經典路線，下午躲雨喝茶。'],8:['☀️ 夏日雲霧','雲霧多像仙境，拍照等雲開、注意濕滑。'],9:['🍃 秋意初起','天氣轉乾爽，適合半日森呼吸。'],10:['🍁 雲海晚霞季','小笠原晚霞、慈雲寺觀景台別錯過。'],11:['🍁 楓紅＋日出季','日出最佳季節開始，祝山提早訂票。'],12:['🌅 日出雲海旺季','清晨很冷，保暖做足，熱食先準備。']};
+const PACK=['身分證件（電子票／優惠票核銷）','保暖外套＋帽子（清晨與山上溫差大）','好走防滑鞋＋雨具','水＋路糧（茶葉蛋／餅乾）','手機電量＋行動電源','頭燈（眠月線／清晨必備）','垃圾袋（自己的垃圾自己帶走）'];
+let suppressStampUntil=0;
+let funState={stamps:{},quests:{},route:'classic',pack:{}};
+try{funState=Object.assign(funState,JSON.parse(localStorage.getItem('alishan_fun_v1')||'{}'))}catch(e){}
+function saveFun(){try{localStorage.setItem('alishan_fun_v1',JSON.stringify(funState))}catch(e){}}
+function funXP(){let xp=Object.keys(funState.stamps).length*10;QUESTS.forEach(q=>{if(funState.quests[q.id])xp+=q.xp});return xp}
+function funLevel(xp){return xp>=180?'👑 阿里山達人':xp>=120?'🌲 巨木守護者':xp>=70?'🚂 森鐵探險家':xp>=30?'🌿 步道玩家':'🌱 山林新手'}
+function renderRoutes(){
+ const box=$('routeBtns');if(!box)return;
+ box.innerHTML=ROUTES.map(r=>'<button class="routeBtn '+(funState.route===r.id?'on':'alt')+'" data-route="'+r.id+'">'+r.name+'<small>'+r.meta+'</small></button>').join('');
+ box.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{funState.route=b.getAttribute('data-route');saveFun();renderFun()});
+ const r=ROUTES.find(x=>x.id===funState.route)||ROUTES[0];
+ $('routeTitle').textContent=r.name;$('routeMeta').textContent=r.meta+'。'+r.tip;
+ $('routeSteps').innerHTML=r.stops.map((n,i)=>{const p=byName(n);const got=funState.stamps[n]?' 🏅已蓋章':'';
+  const d=myPos&&p?'（步行約 '+fmtDist(legWalk(myPos,p))+'・約 '+fmtTime(legWalk(myPos,p))+' '+arrowChar(bearing(myPos,p))+' '+dirName(bearing(myPos,p))+'方）':'';
+  return '<li><b>'+(p?p.icon+' ':'')+n+'</b>'+got+' '+d+'</li>'}).join('');
+ let startIdx=0;
+ if(myPos){let best=1e18;r.stops.forEach((n,i)=>{const p=byName(n);if(p&&distM(myPos,p)<best){best=distM(myPos,p);startIdx=i}})}
+ const next=r.stops.slice(startIdx).find(n=>!funState.stamps[n])||r.stops[r.stops.length-1];
+ const np=byName(next);
+ $('routeNext').textContent=myPos&&np?('👉 下一站建議：'+next+'，約 '+fmtDist(legWalk(myPos,np))+'、約 '+fmtTime(legWalk(myPos,np))+'，往 '+arrowChar(bearing(myPos,np))+' '+dirName(bearing(myPos,np))+'方。'):'👉 開 GPS 後會告訴你下一站多遠、往哪走。';
+}
+function renderStamps(){
+ const grid=$('stampGrid');if(!grid)return;
+ // auto stamp when near
+ let newStamp='';
+ if(myPos&&Date.now()>suppressStampUntil){STAMPS.forEach(n=>{const p=byName(n);if(p&&!funState.stamps[n]&&distM(myPos,p)<=180){funState.stamps[n]=new Date().toISOString();newStamp=n}})}
+ if(newStamp){saveFun();if(navigator.vibrate)navigator.vibrate([100,50,100])}
+ const count=Object.keys(funState.stamps).filter(n=>STAMPS.includes(n)).length;
+ if(count>=6&&!funState.quests.stamp6){funState.quests.stamp6=true;saveFun()}
+ const xp=funXP();
+ $('stampCount').textContent=count+' / '+STAMPS.length;$('xpText').textContent=xp+' XP';$('levelText').textContent=funLevel(xp);
+ $('stampProgress').style.width=Math.round(count/STAMPS.length*100)+'%';
+ $('stampMsg').textContent=newStamp?('🎉 蓋到新章：'+newStamp+'！目前 '+count+' / '+STAMPS.length+'，稱號 '+funLevel(xp)):(count===STAMPS.length?'👑 集滿12章！你是阿里山達人，複製戰績分享吧。':'走到地標附近自動蓋章；點章可看它在哪、多遠。');
+ grid.innerHTML=STAMPS.map(n=>{const p=byName(n);const got=!!funState.stamps[n];
+  const d=myPos&&p?fmtDist(legWalk(myPos,p))+'・'+dirName(bearing(myPos,p))+'方':'未定位';
+  return '<div class="stamp '+(got?'got':'')+'" data-stamp="'+n+'"><div class="ic">'+(p?p.icon:'🏅')+'</div><b>'+n.split('・')[0]+'</b><span>'+(got?'✅ '+new Date(funState.stamps[n]).toLocaleDateString('zh-TW'):d)+'</span></div>'}).join('');
+ grid.querySelectorAll('[data-stamp]').forEach(el=>el.onclick=()=>{const p=byName(el.getAttribute('data-stamp'));suppressStampUntil=Date.now()+1500;if(p)setPos(p.lat,p.lng,'你點了集章地標 '+p.name+'（示範訂位，開 GPS 會回到真實位置）')});
+ $('questList').innerHTML=QUESTS.map(q=>'<label class="quest '+(funState.quests[q.id]?'done':'')+'"><input type="checkbox" data-quest="'+q.id+'" '+(funState.quests[q.id]?'checked':'')+'><span><b>'+q.t+'</b> <span class="badge">+'+q.xp+' XP</span><div class="small">'+q.d+'</div></span></label>').join('');
+ $('questList').querySelectorAll('[data-quest]').forEach(c=>c.onchange=()=>{funState.quests[c.getAttribute('data-quest')]=c.checked;saveFun();renderFun()});
+}
+function sunriseEstimate(dateStr){
+ // 祝山觀日平台月表錨點（每月15日約略分鐘），線性插值；僅估算
+ const anchors=[[1,425],[15,425],[46,413],[74,395],[105,365],[135,335],[166,320],[196,330],[227,350],[258,365],[288,380],[319,400],[349,418],[380,425]];
+ const d=new Date(dateStr+'T12:00:00');const start=new Date(d.getFullYear(),0,0);
+ const doy=Math.floor((d-start)/86400000);
+ for(let i=0;i<anchors.length-1;i++){const a=anchors[i],b=anchors[i+1];
+  if(doy>=a[0]&&doy<=b[0])return Math.round(a[1]+(b[1]-a[1])*(doy-a[0])/(b[0]-a[0]))}
+ return 400;
+}
+function fmtClock(mins){mins=((mins%1440)+1440)%1440;return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')}
+function renderSunrise(){
+ const inp=$('sunriseDate');if(!inp)return;
+ if(!inp.value){const d=new Date();if(d.getHours()>=8)d.setDate(d.getDate()+1);
+  inp.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ const m=sunriseEstimate(inp.value);
+ $('sunriseTime').textContent='約 '+fmtClock(m);
+ $('wakeTime').textContent=fmtClock(m-150);
+ $('leaveTime').textContent=fmtClock(m-105)+' 前';
+}
+function renderFood(){
+ const list=$('foodList');if(!list)return;
+ const rows=FOODS.map(f=>{const p=byName(f.name);return {...f,p:p,d:myPos&&p?legWalk(myPos,p):null,b:myPos&&p?bearing(myPos,p):null}}).sort((a,b)=>(a.d==null?1e12:a.d)-(b.d==null?1e12:b.d));
+ if(myPos&&rows[0].p){$('foodNow').textContent='🍜 最近：'+rows[0].area;
+  $('foodTip').textContent='約 '+fmtDist(rows[0].d)+'、約 '+fmtTime(rows[0].d)+'，往 '+arrowChar(rows[0].b)+' '+dirName(rows[0].b)+'方。'+rows[0].eat+'。';
+ }else{$('foodNow').textContent='定位後顯示最近美食區';$('foodTip').textContent='開 GPS 或點地圖訂位子，就會算距離、時間、方向。'}
+ list.innerHTML=rows.map(f=>'<div class="lm" data-food="'+f.name+'"><div><b>🍜 '+f.area+'</b><div class="small">'+f.eat+'</div></div><div class="km">'+(f.d!=null?'約 '+fmtDist(f.d)+'<br>約 '+fmtTime(f.d)+' '+arrowChar(f.b)+' '+dirName(f.b)+'方':'點我訂位')+'</div></div>').join('');
+ list.querySelectorAll('[data-food]').forEach(el=>el.onclick=()=>{const p=byName(el.getAttribute('data-food'));suppressStampUntil=Date.now()+1500;if(p)setPos(p.lat,p.lng,'你點了美食區 '+p.name)});
+}
+function renderSeason(){
+ const sel=$('seasonMonth');if(!sel)return;
+ if(!sel.options.length){sel.innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'月</option>').join('');sel.value=String(new Date().getMonth()+1)}
+ const s=SEASONS[+sel.value];$('seasonTitle').textContent=s[0];$('seasonTip').textContent=s[1];
+ $('packList').innerHTML=PACK.map((t,i)=>'<label class="quest '+(funState.pack[i]?'done':'')+'"><input type="checkbox" data-pack="'+i+'" '+(funState.pack[i]?'checked':'')+'><span><b>'+t+'</b></span></label>').join('');
+ $('packList').querySelectorAll('[data-pack]').forEach(c=>c.onchange=()=>{funState.pack[c.getAttribute('data-pack')]=c.checked;saveFun();renderSeason()});
+}
+function renderFun(){renderRoutes();renderStamps();renderSunrise();renderFood();renderSeason()}
+$('drawBtn').onclick=()=>{const q=DRAW[Math.floor(Math.random()*DRAW.length)];$('drawQuest').innerHTML='🎲 <b>今日任務：</b>'+q;if(navigator.vibrate)navigator.vibrate(80)};
+$('shareScoreBtn').onclick=async()=>{const count=Object.keys(funState.stamps).filter(n=>STAMPS.includes(n)).length;
+ const txt='🌲 我在阿里山集了 '+count+' / '+STAMPS.length+' 個章，'+funXP()+' XP，稱號「'+funLevel(funXP())+'」！地圖：'+location.href.split('?')[0];
+ try{await navigator.clipboard.writeText(txt);$('stampMsg').textContent='已複製戰績，貼給朋友一起玩。'}catch(e){$('stampMsg').textContent=txt}};
+$('resetFunBtn').onclick=()=>{if(confirm('確定重置集章、任務和檢查清單？')){funState={stamps:{},quests:{},route:funState.route||'classic',pack:{}};saveFun();renderFun()}};
+$('sunriseDate').addEventListener('change',renderSunrise);
+$('seasonMonth').addEventListener('change',renderSeason);
+
+// ===== 多張照片上傳雲端（共用旅行頁既有 Apps Script / Drive，不需重新部署）=====
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxfzY2gNcWCHWBccFJ9jVKAbcaoiO4OxWjLotU6-vSoRYPrU-E807Xo-qhImiJO4sFL/exec';
+const uploadQueue=[];let uploadBusy=false,uploadSeq=0,cloudFolderUrl='';
+function uploadEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tripUploaderName(){
+ try{
+  const saved=localStorage.getItem('alishan_photo_uploader')||'';
+  if(saved)return saved;
+  const state=JSON.parse(localStorage.getItem('tripAppV2')||'null');
+  if(state&&state.currentId)return localStorage.getItem('tripCurrentUser:'+state.currentId)||'';
+ }catch(e){}
+ return '';
+}
+function nearestLandmarkName(){
+ if(!myPos)return '阿里山';
+ const p=[...LM].sort((a,b)=>distM(myPos,a)-distM(myPos,b))[0];
+ return p?p.name.split('・')[0]:'阿里山';
+}
+function safePhotoPart(x){return String(x||'').replace(/[\\/:*?"<>|#%{}[\]]/g,'-').replace(/\s+/g,'').slice(0,36)}
+function makeCloudPhotoName(file,index){
+ const d=new Date(),pad=n=>String(n).padStart(2,'0');
+ const stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+ const who=safePhotoPart($('uploaderName').value.trim());
+ const base=safePhotoPart(file.name.replace(/\.[^.]+$/,''))||'photo';
+ return ['阿里山',stamp,safePhotoPart(nearestLandmarkName()),who,String(index+1).padStart(2,'0'),base].filter(Boolean).join('_')+'.jpg';
+}
+function setUploadStatus(msg){const el=$('uploadStatus');if(el)el.textContent=msg}
+function renderUploadQueue(){
+ const box=$('uploadQueue');if(!box)return;
+ box.innerHTML=uploadQueue.map((it,i)=>
+  '<div class="qitem"><img src="'+it.preview+'" alt="">'+
+  '<div class="qmeta"><div class="qname">'+uploadEsc(it.cloudName)+'</div>'+
+  '<div class="qstate">'+uploadEsc(it.stateText)+'</div></div>'+
+  ((it.state==='failed'||it.state==='unconfirmed')?'<button class="alt" type="button" data-retry="'+i+'">重試</button>':'')+
+  (it.state==='waiting'?'<button class="alt" type="button" data-remove="'+i+'">移除</button>':'')+
+  '</div>').join('');
+ box.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>{const it=uploadQueue[+b.getAttribute('data-retry')];if(it){it.state='waiting';it.stateText='等待重試…';renderUploadQueue();processUploadQueue()}});
+ box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const i=+b.getAttribute('data-remove');const it=uploadQueue[i];if(it&&it.state==='waiting'){URL.revokeObjectURL(it.preview);uploadQueue.splice(i,1);renderUploadQueue();updateUploadProgress()}});
+ const failed=uploadQueue.filter(x=>x.state==='failed'||x.state==='unconfirmed').length;
+ $('retryUploadBtn').hidden=!failed;
+ updateUploadProgress();
+}
+function updateUploadProgress(){
+ const total=uploadQueue.length;
+ const done=uploadQueue.filter(x=>x.state==='confirmed').length;
+ const sent=uploadQueue.filter(x=>x.state==='sent'||x.state==='verifying'||x.state==='confirmed').length;
+ const pct=total?Math.round((done+ (sent-done)*0.65)/total*100):0;
+ $('uploadProgress').style.width=pct+'%';
+ if(total&&!uploadBusy){
+  const failed=uploadQueue.filter(x=>x.state==='failed').length;
+  const unconfirmed=uploadQueue.filter(x=>x.state==='unconfirmed').length;
+  if(done===total)setUploadStatus('✅ 全部完成：'+done+' / '+total+' 張已確認存進雲端。');
+  else if(failed||unconfirmed)setUploadStatus('已確認 '+done+' / '+total+' 張；'+(failed?failed+' 張失敗':'')+(failed&&unconfirmed?'、':'')+(unconfirmed?unconfirmed+' 張尚未在照片牆看到（先按更新確認，避免重複）':'')+'。');
+ }
+}
+async function compressCloudPhoto(file){
+ let bmp=null;
+ try{
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}
+  catch(e){bmp=await createImageBitmap(file)}
+  const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0,c.width,c.height);
+  if(bmp.close)bmp.close();
+  return c.toDataURL('image/jpeg',0.82).split(',')[1];
+ }catch(e){
+  if(bmp&&bmp.close)bmp.close();
+  if(file.size>8*1024*1024)throw new Error('這張無法壓縮且超過 8MB，請先轉 JPG');
+  return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error('讀不到這張照片'));r.readAsDataURL(file)});
+ }
+}
+function fetchCloudPhotos(timeoutMs){
+ return new Promise((resolve,reject)=>{
+  const cb='__alishanPhotos'+Date.now()+'_'+Math.floor(Math.random()*1e6);
+  const sc=document.createElement('script');let done=false;
+  const timer=setTimeout(()=>finish(new Error('雲端照片牆讀取逾時')),timeoutMs||15000);
+  function finish(err,data){if(done)return;done=true;clearTimeout(timer);try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove();err?reject(err):resolve(data)}
+  window[cb]=data=>finish(null,data||{});
+  sc.onerror=()=>finish(new Error('雲端照片牆讀取失敗'));
+  sc.src=APPS_SCRIPT_URL+'?action=photos&callback='+cb+'&t='+Date.now();
+  document.body.append(sc);
+ });
+}
+function renderCloudPhotos(data){
+ const photos=(data&&data.photos)||[];
+ cloudFolderUrl=(data&&data.folderUrl)||cloudFolderUrl;
+ const link=$('cloudFolderLink');
+ if(cloudFolderUrl){link.href=cloudFolderUrl;link.hidden=false}
+ $('cloudPhotoStatus').textContent=photos.length?('☁️ 雲端共 '+photos.length+' 張，最新在最前面（點照片開原圖）'):'☁️ 雲端還沒有照片，選多張上傳後會出現在這裡。';
+ $('cloudPhotoWall').innerHTML=photos.slice().reverse().slice(0,60).map(ph=>{
+  const url=ph.url||ph.thumb||'',thumb=ph.thumb||ph.url||'';
+  return '<figure><a href="'+uploadEsc(url)+'" target="_blank" rel="noopener"><img src="'+uploadEsc(thumb)+'" alt="'+uploadEsc(ph.name||'阿里山照片')+'" loading="lazy"></a><figcaption>'+uploadEsc(ph.name||'')+'</figcaption></figure>';
+ }).join('');
+ return photos;
+}
+async function refreshCloudPhotos(showError){
+ try{const data=await fetchCloudPhotos();return renderCloudPhotos(data)}
+ catch(e){if(showError)$('cloudPhotoStatus').textContent='⚠️ '+e.message+'，訊號好一點再按「更新雲端照片牆」。';return null}
+}
+async function verifyUploadedPhotos(items){
+ if(!items.length)return;
+ items.forEach(it=>{if(it.state==='sent'){it.state='verifying';it.stateText='已送出，正在雲端照片牆確認…'}});
+ renderUploadQueue();
+ for(let attempt=0;attempt<6;attempt++){
+  await new Promise(r=>setTimeout(r,attempt?3500:2200));
+  const photos=await refreshCloudPhotos(false);
+  if(photos){
+   const names=new Set(photos.map(p=>String(p.name||'')));
+   items.forEach(it=>{if(names.has(it.cloudName)){it.state='confirmed';it.stateText='✅ 已確認存進雲端'}});
+   renderUploadQueue();
+   if(items.every(it=>it.state==='confirmed'))return;
+  }
+ }
+ items.forEach(it=>{if(it.state!=='confirmed'){it.state='unconfirmed';it.stateText='⚠️ 已送出但照片牆還沒看到；先按更新確認，不要急著重傳'}});
+ renderUploadQueue();
+}
+async function processUploadQueue(){
+ if(uploadBusy)return;
+ uploadBusy=true;
+ try{
+  while(true){
+   const item=uploadQueue.find(x=>x.state==='waiting');
+   if(!item)break;
+   if(navigator.onLine===false){
+    item.stateText='📴 目前沒網路，連上後自動繼續…';renderUploadQueue();
+    await new Promise(r=>window.addEventListener('online',r,{once:true}));
+   }
+   const pos=uploadQueue.indexOf(item)+1;
+   try{
+    item.state='compressing';item.stateText='壓縮中…';renderUploadQueue();
+    setUploadStatus('☁️ 上傳中：第 '+pos+' / '+uploadQueue.length+' 張，不要關頁面。');
+    const b64=await compressCloudPhoto(item.file);
+    item.state='sending';item.stateText='傳送到 Google Drive…';renderUploadQueue();
+    await fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+     body:JSON.stringify({action:'uploadPhoto',name:item.cloudName,uploader:$('uploaderName').value.trim(),uploadedBy:$('uploaderName').value.trim(),mime:'image/jpeg',data:b64,trip:'阿里山園區地圖',location:nearestLandmarkName()})});
+    item.state='sent';item.stateText='已送出，等待雲端確認…';
+   }catch(e){
+    item.state='failed';item.stateText='⚠️ 失敗：'+(e&&e.message?e.message:'網路不穩，稍後重試');
+   }
+   renderUploadQueue();
+  }
+ }finally{
+  uploadBusy=false;renderUploadQueue();
+  const sent=uploadQueue.filter(x=>x.state==='sent');
+  if(sent.length)verifyUploadedPhotos(sent);
+ }
+}
+$('uploaderName').value=tripUploaderName();
+$('uploaderName').addEventListener('input',e=>{try{localStorage.setItem('alishan_photo_uploader',e.target.value.trim())}catch(err){}});
+$('cloudPhotoIn').addEventListener('change',e=>{
+ const files=[...e.target.files].filter(f=>!f.type||f.type.startsWith('image/'));
+ e.target.value='';
+ if(!files.length)return;
+ const room=Math.max(0,50-uploadQueue.filter(x=>x.state!=='confirmed').length);
+ const take=files.slice(0,room);
+ if(!take.length){setUploadStatus('⚠️ 佇列已有 50 張未完成，先等這批傳完再選下一批。');return}
+ take.forEach(f=>{
+  uploadQueue.push({id:++uploadSeq,file:f,preview:URL.createObjectURL(f),cloudName:makeCloudPhotoName(f,uploadSeq-1),state:'waiting',stateText:'等待上傳…'});
+ });
+ renderUploadQueue();
+ setUploadStatus('已選 '+take.length+' 張'+(files.length>take.length?'（超過每批上限，先傳前 '+take.length+' 張）':'')+'，開始上傳到雲端…');
+ processUploadQueue();
+});
+$('retryUploadBtn').onclick=()=>{
+ uploadQueue.forEach(it=>{if(it.state==='failed'||it.state==='unconfirmed'){it.state='waiting';it.stateText='等待重試…'}});
+ renderUploadQueue();processUploadQueue();
+};
+$('refreshCloudBtn').onclick=async()=>{
+ $('cloudPhotoStatus').textContent='☁️ 更新雲端照片牆中…';
+ const photos=await refreshCloudPhotos(true);
+ if(photos){
+  const names=new Set(photos.map(p=>String(p.name||'')));
+  uploadQueue.forEach(it=>{if(names.has(it.cloudName)){it.state='confirmed';it.stateText='✅ 已確認存進雲端'}});
+  renderUploadQueue();
+ }
+};
+window.addEventListener('beforeunload',e=>{
+ if(uploadQueue.some(x=>['waiting','compressing','sending','sent','verifying'].includes(x.state))){e.preventDefault();e.returnValue='照片還在上傳，離開可能中斷。'}
+});
+refreshCloudPhotos(false);
 
 function tick(){const now=new Date(),end=new Date(now);end.setHours(15,50,0,0);
  const m=Math.round((end-now)/60000);
